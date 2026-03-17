@@ -84,7 +84,7 @@ export default function Header() {
               styles.phoneButton
             )}
           >
-            <span className={styles.phoneIcon} aria-hidden="true">📞</span>
+
             <span className={styles.phoneText}>Позвонить</span>
           </a>
         </div>
@@ -115,60 +115,63 @@ export default function Header() {
           <div className={styles.mobileMenuContent}>
             <nav>
               <ul role="list">
-                <li role="listitem">
+                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.1s' } as React.CSSProperties}>
                   <Link
                     href="/"
                     onClick={closeMobileMenu}
                     className={styles.mobileMenuLink}
                   >
-                    Главная
+                    <span className={styles.menuText}>Главная</span>
                   </Link>
                 </li>
-                <li role="listitem">
+                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.2s' } as React.CSSProperties}>
                   <Link
                     href="/services"
                     onClick={closeMobileMenu}
                     className={styles.mobileMenuLink}
                   >
-                    Услуги
+                    <span className={styles.menuText}>Услуги</span>
                   </Link>
                 </li>
-                <li role="listitem">
+                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.3s' } as React.CSSProperties}>
                   <Link
                     href="/gallery"
                     onClick={closeMobileMenu}
                     className={styles.mobileMenuLink}
                   >
-                    Галерея
+                    <span className={styles.menuText}>Галерея</span>
                   </Link>
                 </li>
-                <li role="listitem">
+                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.4s' } as React.CSSProperties}>
                   <Link
                     href="/order"
                     onClick={closeMobileMenu}
                     className={styles.mobileMenuLink}
                   >
-                    О нас
+                    <span className={styles.menuText}>О нас</span>
                   </Link>
                 </li>
-                <li role="listitem">
+                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.5s' } as React.CSSProperties}>
                   <Link
                     href="/contacts"
                     onClick={closeMobileMenu}
                     className={styles.mobileMenuLink}
                   >
-                    Заказать праздник
+                    <span className={styles.menuText}>Заказать праздник</span>
                   </Link>
                 </li>
               </ul>
-              <a
-                href="tel:+79058620690"
-                className={styles.mobilePhone}
-                aria-label="Позвонить по телефону +7 (905) 862-06-90"
-                onClick={closeMobileMenu}
-              >
-                📞 +7 (905) 862-06-90
-              </a>
+
+              <div className={styles.mobileMenuFooter}>
+                <a
+                  href="tel:+79058620690"
+                  className={styles.mobilePhone}
+                  aria-label="Позвонить по телефону +7 (905) 862-06-90"
+                  onClick={closeMobileMenu}
+                >
+                  +7 (905) 862-06-90
+                </a>
+              </div>
             </nav>
           </div>
         </div>

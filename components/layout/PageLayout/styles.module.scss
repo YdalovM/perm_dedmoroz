@@ -1,5 +1,9 @@
 .main {
   &__container {
     padding-top: 5.5rem;
+
+    @media (max-width: 768px) {
+      padding-top: 2rem; // Account for desktop header height
+    }
   }
 }

@@ -17,7 +17,7 @@
   }
 
   @media (min-width: 1024px) {
-    padding-top: 5.5rem; // Account for desktop header height
+    padding-top: 4rem; // Account for desktop header height
     min-height: 93vh;
   }
 
@@ -89,6 +89,10 @@
     @media (min-width: 768px) {
       width: 90%;
       padding: 0 var(--tablet-padding);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
       gap: 2rem; // Немного увеличил для планшетов
     }
 
@@ -98,6 +102,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 2.5rem; // Уменьшил с 3rem до 2.5rem
       text-align: left;
+      display: grid;
     }
   }
 
@@ -177,11 +182,10 @@
     flex-direction: column;
     gap: 0.75rem; // Уменьшил gap
     margin-bottom: 1.5rem; // Уменьшил margin
-    align-items: center;
 
-    @media (min-width: 768px) {
-      flex-direction: row;
+    @media (max-width: 768px) {
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
       gap: 1.25rem; // Уменьшил gap
       margin-bottom: 2rem; // Уменьшил margin
@@ -194,9 +198,15 @@
       font-size: clamp(0.875rem, 2.5vw, 1rem);
       color: var(--text);
       min-height: var(--touch-target-min);
+      justify-content: left;
 
       @media (min-width: 768px) {
         gap: 0.875rem;
+        justify-content: center;
+      }
+
+      @media (min-width: 1024px) {
+        justify-content: left;
       }
 
       .icon {
