@@ -58,7 +58,7 @@
       radial-gradient(1px 1px at 50% 20%, rgba(212, 168, 83, 0.5), transparent),
       radial-gradient(1px 1px at 30% 80%, rgba(139, 32, 32, 0.4), transparent),
       radial-gradient(1px 1px at 70% 40%, rgba(212, 168, 83, 0.3), transparent);
-    background-size: 200px 88px;
+    background-size: 200px 100%;
     animation: headerSparkles 4s ease-in-out infinite alternate;
     pointer-events: none;
     z-index: 1;
@@ -249,35 +249,35 @@
     transform: translateX(100%);
     transition: transform 0.3s ease;
     overflow-y: auto;
+  }
 
-    .mobileMenuOpen & {
-      transform: translateX(0);
+  .mobileMenu.mobileMenuOpen .mobileMenuContent {
+    transform: translateX(0);
+  }
+
+  .mobileMenuContent nav {
+    padding: calc(5.5rem + 20px) 20px 20px;
+
+    @media (max-width: 768px) {
+      padding-top: calc(4.5rem + 20px);
     }
 
-    nav {
-      padding: calc(5.5rem + 20px) 20px 20px;
+    @media (max-width: 480px) {
+      padding-top: calc(4rem + 20px);
+    }
 
-      @media (max-width: 768px) {
-        padding-top: calc(4.5rem + 20px);
-      }
+    ul {
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 30px;
+      list-style: none;
 
-      @media (max-width: 480px) {
-        padding-top: calc(4rem + 20px);
-      }
+      li {
+        width: 100%;
+        border-bottom: 1px solid var(--gold-opacity);
 
-      ul {
-        flex-direction: column;
-        gap: 0;
-        margin-bottom: 30px;
-        list-style: none;
-
-        li {
-          width: 100%;
-          border-bottom: 1px solid var(--gold-opacity);
-
-          &:last-child {
-            border-bottom: none;
-          }
+        &:last-child {
+          border-bottom: none;
         }
       }
     }

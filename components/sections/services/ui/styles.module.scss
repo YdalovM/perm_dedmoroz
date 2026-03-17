@@ -6,14 +6,14 @@
     border: 2px solid var(--gold-opacity);
     border-radius: 1.5rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    min-height: clamp(12rem, 25vw, 13.5rem);
-    max-height: clamp(12rem, 25vw, 13.5rem);
+    min-height: clamp(14rem, 28vw, 15rem);
+    max-height: clamp(14rem, 28vw, 15rem);
     overflow: hidden;
     background: linear-gradient(135deg, var(--bg-mid) 0%, rgba(44, 24, 16, 0.3) 100%);
 
     @media (min-width: 768px) {
-      min-height: 13.5rem;
-      max-height: 13.5rem;
+      min-height: 15rem;
+      max-height: 15rem;
     }
 
     // Добавляем магический блеск только для текущей карточки
@@ -153,11 +153,11 @@
       background: linear-gradient(135deg, var(--bg-mid) 0%, rgba(26, 18, 21, 0.8) 100%);
       backdrop-filter: blur(10px);
       z-index: 1;
-      min-height: clamp(12rem, 25vw, 13.4rem);
+      min-height: clamp(14rem, 28vw, 15rem); // Увеличил высоту для кнопки
       transition: all 0.4s ease;
 
       @media (min-width: 768px) {
-        min-height: 13.4rem;
+        min-height: 15rem; // Увеличил высоту для десктопа
       }
     }
 
