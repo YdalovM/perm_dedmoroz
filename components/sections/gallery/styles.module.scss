@@ -125,16 +125,62 @@
     position: relative;
     aspect-ratio: 4/3;
     overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
 
     img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
       transition: transform 0.3s ease;
+      scale: 1.4;
+      margin-top: 3rem;
     }
 
     &:hover img {
-      transform: scale(1.1);
+      transform: scale(1.05);
+    }
+
+    .placeholderImage {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #dee2e6;
+      position: relative;
+
+      .placeholderContent {
+        text-align: center;
+        color: #6c757d;
+        padding: 2rem;
+
+        .placeholderIcon {
+          font-size: 4rem;
+          margin-bottom: 1rem;
+          opacity: 0.7;
+        }
+
+        .placeholderText {
+          h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin: 0;
+          }
+        }
+      }
     }
 
     .overlay {

@@ -5,39 +5,59 @@ import { Divider } from '@/components/ui'
 const galleryImages = [
   {
     id: 1,
-    src: '/gallery/birthday-1.jpg',
-    alt: 'День рождения с аниматорами',
-    title: 'День рождения Маши, 6 лет',
+    src: '/album/photo1.jpg',
+    alt: 'Дед Мороз и Снегурочка держатся за руки - новогодняя программа',
+    title: 'Новогодняя пара',
+    placeholder: false
   },
   {
     id: 2,
-    src: '/gallery/new-year-1.jpg',
-    alt: 'Новогодняя программа Дед Мороз и Снегурочка',
-    title: 'Новогодний корпоратив',
+    src: '/album/photo2.jpg',
+    alt: 'Девушка в русском народном костюме - масленичная программа',
+    title: 'Масленица - русские традиции',
+    placeholder: false
   },
   {
     id: 3,
-    src: '/gallery/corporate-1.jpg',
-    alt: 'Корпоративное мероприятие с аниматорами',
-    title: 'Семейный праздник',
+    src: '/album/photo3.jpg',
+    alt: 'Снегурочка с шариком "С Новым Годом!" - праздничное поздравление',
+    title: 'Новогоднее поздравление',
+    placeholder: false
   },
   {
     id: 4,
-    src: '/gallery/theme-party-1.jpg',
-    alt: 'Тематическая вечеринка',
-    title: 'Пиратская вечеринка',
+    src: '/album/photo4.jpg',
+    alt: 'Дед Мороз и Снегурочка с письмами у елки - новогодняя программа',
+    title: 'Чтение новогодних писем',
+    placeholder: false
   },
   {
     id: 5,
-    src: '/gallery/kids-show-1.jpg',
-    alt: 'Детское шоу программа',
-    title: 'Шоу мыльных пузырей',
+    src: '/album/photo5.jpg',
+    alt: 'Детская программа с белым медведем - развлечения для детей',
+    title: 'Детский праздник с мишкой',
+    placeholder: false
   },
   {
     id: 6,
-    src: '/gallery/maslenitsa-1.jpg',
-    alt: 'Масленица с аниматорами',
-    title: 'Масленица в детском саду',
+    src: '/album/photo6.jpg',
+    alt: 'Детская программа с белым медведем и цветами - праздничное мероприятие',
+    title: 'Праздничная программа с медведем',
+    placeholder: false
+  },
+  {
+    id: 7,
+    src: '/album/photo7.jpg',
+    alt: 'Дед Мороз и Снегурочка с письмами - новогодние поздравления',
+    title: 'Новогодние поздравления',
+    placeholder: false
+  },
+  {
+    id: 8,
+    src: '/album/photo8.jpg',
+    alt: 'Снегурочка в белоснежном костюме - зимняя сказка',
+    title: 'Зимняя сказка - Снегурочка',
+    placeholder: false
   },
 ]
 

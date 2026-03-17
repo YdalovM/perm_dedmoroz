@@ -73,42 +73,50 @@ const Hero: React.FC = () => {
         <div className={styles.imageSection}>
           <div className={styles.photoGallery}>
             <div className={styles.mainPhoto}>
-              <div className={styles.photoPlaceholder}>
-                <div className={styles.photoContent}>
-                  <div className={styles.cameraIcon}>📸</div>
-                  <div className={styles.photoText}>
-                    <div className={styles.photoTitle}>Дед Мороз и Снегурочка</div>
-                    <div className={styles.photoSubtitle}>Профессиональные костюмы</div>
-                  </div>
+              <img
+                src="/album/photo7.jpg"
+                alt="Дед Мороз и Снегурочка - профессиональные костюмы"
+                className={styles.mainPhotoImage}
+              />
+              <div className={styles.photoOverlay}>
+                <div className={styles.photoText}>
+                  <div className={styles.photoTitle}>Дед Мороз и Снегурочка</div>
+                  <div className={styles.photoSubtitle}>Профессиональные костюмы</div>
                 </div>
               </div>
             </div>
 
             <div className={styles.smallPhotos}>
               <div className={styles.smallPhoto}>
-                <div className={styles.photoPlaceholder}>
-                  <div className={styles.smallPhotoContent}>
-                    <div className={styles.smallCameraIcon}>📸</div>
-                    <div className={styles.smallPhotoText}>Детский праздник</div>
-                  </div>
+                <img
+                  src="/album/photo5.jpg"
+                  alt="Детский праздник с белым медведем"
+                  className={styles.smallPhotoImage}
+                />
+                <div className={styles.smallPhotoOverlay}>
+                  <div className={styles.smallPhotoText}>Детский праздник</div>
                 </div>
               </div>
 
               <div className={styles.smallPhoto}>
-                <div className={styles.photoPlaceholder}>
-                  <div className={styles.smallPhotoContent}>
-                    <div className={styles.smallCameraIcon}>📸</div>
-                    <div className={styles.smallPhotoText}>Корпоратив</div>
-                  </div>
+                <img
+                  src="/album/photo2.jpg"
+                  alt="Масленичная программа в русском костюме"
+                  className={styles.smallPhotoImage}
+                />
+                <div className={styles.smallPhotoOverlay}>
+                  <div className={styles.smallPhotoText}>Масленица</div>
                 </div>
               </div>
 
               <div className={styles.smallPhoto}>
-                <div className={styles.photoPlaceholder}>
-                  <div className={styles.smallPhotoContent}>
-                    <div className={styles.smallCameraIcon}>📸</div>
-                    <div className={styles.smallPhotoText}>Масленица</div>
-                  </div>
+                <img
+                  src="/album/photo3.jpg"
+                  alt="Новогоднее поздравление со Снегурочкой"
+                  className={styles.smallPhotoImage}
+                />
+                <div className={styles.smallPhotoOverlay}>
+                  <div className={styles.smallPhotoText}>Новогодняя программа</div>
                 </div>
               </div>
             </div>

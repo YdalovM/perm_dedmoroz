@@ -9,12 +9,22 @@ export default function ServicesPage() {
             <Divider />
             <div className={styles.servicesPage}>
                 <div className={styles.container}>
-                    <div className={styles.pageHeader}>
-                        <h1>Наши программы</h1>
-                        <p className={styles.pageDescription}>
-                            Выберите идеальную программу для вашего праздника.
-                            Каждое представление создано с душой и адаптируется под возраст детей и ваши пожелания.
-                        </p>
+                    {/* Добавляем баннер с заглушкой */}
+                    <div className={styles.heroBanner}>
+                        <div className={styles.bannerImage}>
+                            <div className={styles.bannerPlaceholder}>
+                                <div className={styles.bannerPlaceholderContent}>
+                                    <div className={styles.bannerIcon}>🎭</div>
+                                    <div className={styles.bannerPlaceholderText}>
+                                        <h1>Наши программы</h1>
+                                        <p className={styles.bannerDescription}>
+                                            Выберите идеальную программу для вашего праздника.
+                                            Каждое представление создано с душой и адаптируется под возраст детей и ваши пожелания.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div className={styles.programsGrid}>
