@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: 'https://dedmoroz-perm.ru',
+    url: 'https://prazdnikiperm.ru',
     siteName: 'Дуэт Снигиревых - Аниматоры Пермь',
     title: 'Дуэт Снигиревых - Лучшие аниматоры в Перми',
     description:
