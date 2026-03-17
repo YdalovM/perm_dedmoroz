@@ -1,0 +1,43 @@
+// Main SCSS file for mobile-first responsive styles
+
+// Abstracts - Variables, functions, mixins
+@import 'abstracts/variables';
+@import 'abstracts/functions';
+@import 'abstracts/mixins';
+
+// Base - Reset, typography, base elements
+@import 'base/typography';
+
+// Export CSS custom properties for use in components
+:root {
+  // Responsive spacing scale
+  --spacing-xs: #{spacing('xs')};
+  --spacing-sm: #{spacing('sm')};
+  --spacing-md: #{spacing('md')};
+  --spacing-lg: #{spacing('lg')};
+  --spacing-xl: #{spacing('xl')};
+  --spacing-2xl: #{spacing('2xl')};
+  --spacing-3xl: #{spacing('3xl')};
+  --spacing-4xl: #{spacing('4xl')};
+
+  // Touch target sizes
+  --touch-min: #{touch-size('min-size')};
+  --touch-comfortable: #{touch-size('comfortable-size')};
+  --touch-large: #{touch-size('large-size')};
+  --touch-spacing: #{touch-size('min-spacing')};
+
+  // Responsive breakpoints (for JS usage)
+  --breakpoint-mobile: #{breakpoint('mobile')};
+  --breakpoint-tablet: #{breakpoint('tablet')};
+  --breakpoint-desktop: #{breakpoint('desktop')};
+
+  // Animation values
+  --duration-fast: #{duration('fast')};
+  --duration-normal: #{duration('normal')};
+  --duration-slow: #{duration('slow')};
+
+  // Container widths
+  --container-mobile: #{container-width('mobile')};
+  --container-tablet: #{container-width('tablet')};
+  --container-desktop: #{container-width('desktop')};
+}

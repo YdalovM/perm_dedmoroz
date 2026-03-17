@@ -1,0 +1,177 @@
+// Mobile-First Responsive Mixins
+// Breakpoints
+$mobile-small: 320px;
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;
+$desktop-large: 1200px;
+
+// Mobile-First Media Query Mixins
+@mixin mobile-small-up {
+  @media (min-width: $mobile-small) {
+    @content;
+  }
+}
+
+@mixin mobile-up {
+  @media (min-width: $mobile) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin desktop-large-up {
+  @media (min-width: $desktop-large) {
+    @content;
+  }
+}
+
+// Max-width mixins for specific ranges
+@mixin mobile-only {
+  @media (max-width: #{$tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-only {
+  @media (min-width: $tablet) and (max-width: #{$desktop - 1px}) {
+    @content;
+  }
+}
+
+// Touch-friendly target sizes
+@mixin touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+}
+
+// Container mixins
+@mixin container-mobile {
+  width: 95%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@mixin container-tablet {
+  width: 90%;
+  max-width: 768px;
+  padding: 0 1.5rem;
+}
+
+@mixin container-desktop {
+  width: 85%;
+  max-width: 1200px;
+  padding: 0 2rem;
+}
+
+// Responsive container
+@mixin responsive-container {
+  @include container-mobile;
+
+  @include tablet-up {
+    @include container-tablet;
+  }
+
+  @include desktop-up {
+    @include container-desktop;
+  }
+}
+
+// Typography mixins
+@mixin responsive-text($mobile-size, $desktop-size, $line-height: 1.5) {
+  font-size: $mobile-size;
+  line-height: $line-height;
+
+  @include tablet-up {
+    font-size: calc(
+      #{$mobile-size} + (#{$desktop-size} - #{$mobile-size}) *
+        ((100vw - #{$tablet}) / (#{$desktop} - #{$tablet}))
+    );
+  }
+
+  @include desktop-up {
+    font-size: $desktop-size;
+  }
+}
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column-mobile {
+  display: flex;
+  flex-direction: column;
+
+  @include tablet-up {
+    flex-direction: row;
+  }
+}
+
+// Grid utilities
+@mixin responsive-grid($mobile-cols: 1, $tablet-cols: 2, $desktop-cols: 3, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat($mobile-cols, 1fr);
+  gap: $gap;
+
+  @include tablet-up {
+    grid-template-columns: repeat($tablet-cols, 1fr);
+    gap: calc($gap * 1.5);
+  }
+
+  @include desktop-up {
+    grid-template-columns: repeat($desktop-cols, 1fr);
+    gap: calc($gap * 2);
+  }
+}
+
+// Animation performance
+@mixin hardware-acceleration {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Focus styles for accessibility
+@mixin focus-visible {
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// High contrast support
+@mixin high-contrast {
+  @media (prefers-contrast: high) {
+    @content;
+  }
+}

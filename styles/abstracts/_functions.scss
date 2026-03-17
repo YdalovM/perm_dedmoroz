@@ -1,0 +1,88 @@
+// Responsive utility functions
+
+// Get breakpoint value
+@function breakpoint($name) {
+  @return map-get($breakpoints, $name);
+}
+
+// Get spacing value
+@function spacing($size) {
+  @return map-get($spacing, $size);
+}
+
+// Get font size for device
+@function font-size($size, $device: 'mobile') {
+  $font-map: map-get($font-sizes, $size);
+  @return map-get($font-map, $device);
+}
+
+// Fluid typography function
+@function fluid-size($min-size, $max-size, $min-width: 320px, $max-width: 1200px) {
+  @return clamp(
+    #{$min-size},
+    #{$min-size} + (#{$max-size} - #{$min-size}) *
+      ((100vw - #{$min-width}) / (#{$max-width} - #{$min-width})),
+    #{$max-size}
+  );
+}
+
+// Convert px to rem
+@function rem($pixels, $base: 16px) {
+  @return ($pixels / $base) * 1rem;
+}
+
+// Convert px to em
+@function em($pixels, $base: 16px) {
+  @return ($pixels / $base) * 1em;
+}
+
+// Get z-index value
+@function z-index($layer) {
+  @return map-get($z-index, $layer);
+}
+
+// Get animation duration
+@function duration($speed) {
+  @return map-get($durations, $speed);
+}
+
+// Get easing function
+@function easing($type) {
+  @return map-get($easings, $type);
+}
+
+// Container width function
+@function container-width($device) {
+  @return map-get($container-widths, $device);
+}
+
+// Container max-width function
+@function container-max-width($device) {
+  @return map-get($container-max-widths, $device);
+}
+
+// Touch target size function
+@function touch-size($size) {
+  @return map-get($touch-targets, $size);
+}
+
+// Responsive value function - returns different values for different breakpoints
+@function responsive-value($mobile, $tablet: null, $desktop: null) {
+  @if $desktop {
+    @return clamp(
+      #{$mobile},
+      #{$mobile} + (#{$desktop} - #{$mobile}) *
+        ((100vw - #{breakpoint('mobile')}) / (#{breakpoint('desktop')} - #{breakpoint('mobile')})),
+      #{$desktop}
+    );
+  } @else if $tablet {
+    @return clamp(
+      #{$mobile},
+      #{$mobile} + (#{$tablet} - #{$mobile}) *
+        ((100vw - #{breakpoint('mobile')}) / (#{breakpoint('tablet')} - #{breakpoint('mobile')})),
+      #{$tablet}
+    );
+  } @else {
+    @return $mobile;
+  }
+}

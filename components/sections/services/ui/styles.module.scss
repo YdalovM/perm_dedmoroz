@@ -2,14 +2,19 @@
   &__card {
     position: relative;
     justify-content: center;
-    width: 30%;
+    width: 100%;
     border: 2px solid var(--gold-opacity);
     border-radius: 1.5rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    min-height: 13.5rem;
-    max-height: 13.5rem;
+    min-height: clamp(12rem, 25vw, 13.5rem);
+    max-height: clamp(12rem, 25vw, 13.5rem);
     overflow: hidden;
     background: linear-gradient(135deg, var(--bg-mid) 0%, rgba(44, 24, 16, 0.3) 100%);
+
+    @media (min-width: 768px) {
+      min-height: 13.5rem;
+      max-height: 13.5rem;
+    }
 
     // Добавляем магический блеск только для текущей карточки
     &::before {
@@ -56,16 +61,33 @@
     }
 
     &:hover {
-      transform: translateY(-15px) scale(1.05);
+      transform: translateY(-8px) scale(1.02);
       box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.4),
-        0 0 30px rgba(212, 168, 83, 0.3),
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(212, 168, 83, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
       border: 2px solid var(--gold);
       z-index: 2;
 
       &::after {
         opacity: 1;
+      }
+
+      @media (min-width: 768px) {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(212, 168, 83, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    // Touch-friendly active state for mobile
+    &:active {
+      transform: translateY(-4px) scale(1.01);
+
+      @media (min-width: 768px) {
+        transform: translateY(-8px) scale(1.03);
       }
     }
 
@@ -80,48 +102,63 @@
 
     .price {
       color: var(--gold);
-      font-size: 1.8rem;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
       transition: all 0.3s ease;
+      // Responsive font size
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
     }
 
     .programa {
       color: var(--text);
-      font-size: 1.4rem;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 500;
       margin: 0rem 0rem 0.5rem;
       transition: all 0.3s ease;
+      // Responsive font size
+      font-size: clamp(1.125rem, 3.5vw, 1.4rem);
     }
 
     .descript {
       color: var(--text-muted);
-      font-size: 1rem;
       font-weight: 400;
       line-height: 1.4;
       transition: all 0.3s ease;
+      // Responsive font size
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
     }
 
     .price__pay {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      @media (max-width: 480px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
     }
 
     &__content {
-      padding: 2rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: clamp(1rem, 3vw, 1.5rem);
       position: relative;
       border-radius: 1.6rem;
       background: linear-gradient(135deg, var(--bg-mid) 0%, rgba(26, 18, 21, 0.8) 100%);
       backdrop-filter: blur(10px);
       z-index: 1;
-      min-height: 13.4rem;
+      min-height: clamp(12rem, 25vw, 13.4rem);
       transition: all 0.4s ease;
+
+      @media (min-width: 768px) {
+        min-height: 13.4rem;
+      }
     }
 
     &:hover &__content {
@@ -130,7 +167,11 @@
 
     &:hover .price {
       color: #f4d03f;
-      transform: scale(1.1);
+      transform: scale(1.05);
+
+      @media (min-width: 768px) {
+        transform: scale(1.1);
+      }
     }
 
     &:hover .programa {
@@ -144,9 +185,13 @@
     &:hover .logo {
       top: -10rem;
       z-index: 0;
-      transform: translateZ(0) scale(1.1);
+      transform: translateZ(0) scale(1.05);
       opacity: 1;
       filter: brightness(1.2) contrast(1.1);
+
+      @media (min-width: 768px) {
+        transform: translateZ(0) scale(1.1);
+      }
     }
   }
 }
@@ -181,9 +226,7 @@
 .orderButton {
   background: linear-gradient(135deg, #dc2626, #ef4444);
   color: white;
-  padding: 8px 16px;
   border-radius: 8px;
-  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -191,7 +234,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 80px;
+  min-height: var(--touch-target-min);
+
+  // Responsive padding and font size
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px);
+  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  min-width: clamp(70px, 15vw, 80px);
+
+  @media (max-width: 480px) {
+    width: 100%;
+    max-width: 120px;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
 
   &:hover {
     transform: translateY(-2px);
