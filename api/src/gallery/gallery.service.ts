@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { unlink } from 'fs/promises'
 import { join } from 'path'
+import type { Express } from 'express'
 
 import { GalleryItem, GalleryCategory } from './entities/gallery-item.entity'
 import { CreateGalleryItemDto } from './dto/create-gallery-item.dto'

@@ -17,6 +17,7 @@ import { FileInterceptor } from '@nestjs/platform-express'
 import { diskStorage } from 'multer'
 import { extname } from 'path'
 import { v4 as uuidv4 } from 'uuid'
+import type { Express } from 'express'
 
 import { GalleryService } from './gallery.service'
 import { CreateGalleryItemDto } from './dto/create-gallery-item.dto'
