@@ -4,6 +4,7 @@ import { organizationSchema } from '@/lib/structured-data'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://prazdnikiperm.ru'),
   title: {
     default: 'Дуэт Снигиревых - Аниматоры в Перми №1 | Детские праздники и шоу-программы',
     template: '%s | Дуэт Снигиревых - Аниматоры Пермь',
@@ -60,11 +61,6 @@ export const metadata: Metadata = {
     title: 'Дуэт Снигиревых - Аниматоры Пермь',
     description: 'Лучшие детские праздники и анимационные программы в Перми',
     images: ['/og-animators-perm.jpg'],
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
   },
   verification: {
     google: 'google-site-verification-code',

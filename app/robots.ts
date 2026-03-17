@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://dedmoroz-perm.ru/sitemap.xml',
+    sitemap: 'https://prazdnikiperm.ru/sitemap.xml',
   }
 }
