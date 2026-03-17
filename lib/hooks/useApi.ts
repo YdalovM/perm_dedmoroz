@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
+import { GalleryItem, ApiReview, ReviewStats } from '../../types'
 
 export function useGallery(category?: string) {
-  const [data, setData] = useState([])
+  const [data, setData] = useState<GalleryItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -31,7 +32,7 @@ export function useReviews(filters?: {
   featured?: boolean
   limit?: number
 }) {
-  const [data, setData] = useState([])
+  const [data, setData] = useState<ApiReview[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -55,7 +56,7 @@ export function useReviews(filters?: {
 }
 
 export function useReviewStats() {
-  const [data, setData] = useState(null)
+  const [data, setData] = useState<ReviewStats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 

@@ -1,3 +1,5 @@
+import { GalleryItem, ApiReview, ReviewStats } from '../types'
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
 
 class ApiClient {
@@ -26,12 +28,12 @@ class ApiClient {
   }
 
   // Галерея
-  async getGallery(category?: string) {
+  async getGallery(category?: string): Promise<GalleryItem[]> {
     const params = category ? `?category=${category}` : ''
-    return this.request(`/gallery${params}`)
+    return this.request<GalleryItem[]>(`/gallery${params}`)
   }
 
-  async uploadPhoto(formData: FormData) {
+  async uploadPhoto(formData: FormData): Promise<GalleryItem> {
     const response = await fetch(`${this.baseURL}/gallery`, {
       method: 'POST',
       body: formData,
@@ -45,7 +47,7 @@ class ApiClient {
     eventType?: string
     featured?: boolean
     limit?: number
-  }) {
+  }): Promise<ApiReview[]> {
     const params = new URLSearchParams()
     if (filters?.type) params.append('type', filters.type)
     if (filters?.eventType) params.append('eventType', filters.eventType)
@@ -53,18 +55,18 @@ class ApiClient {
     if (filters?.limit) params.append('limit', filters.limit.toString())
 
     const query = params.toString() ? `?${params.toString()}` : ''
-    return this.request(`/reviews${query}`)
+    return this.request<ApiReview[]>(`/reviews${query}`)
   }
 
-  async createReview(reviewData: any) {
-    return this.request('/reviews', {
+  async createReview(reviewData: any): Promise<ApiReview> {
+    return this.request<ApiReview>('/reviews', {
       method: 'POST',
       body: JSON.stringify(reviewData),
     })
   }
 
-  async getReviewStats() {
-    return this.request('/reviews/stats')
+  async getReviewStats(): Promise<ReviewStats> {
+    return this.request<ReviewStats>('/reviews/stats')
   }
 
   // Заказы
