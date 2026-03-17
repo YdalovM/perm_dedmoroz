@@ -1,0 +1,44 @@
+{
+  "name": "Component Optimizer",
+  "description": "Оптимизация React компонентов при сохранении",
+  "trigger": {
+    "type": "file_save",
+    "pattern": "components/**/*.{tsx,jsx}",
+    "debounce": 3000
+  },
+  "actions": [
+    {
+      "type": "react_optimization",
+      "optimizations": [
+        "add_react_memo",
+        "optimize_useCallback",
+        "optimize_useMemo",
+        "lazy_load_heavy_components"
+      ]
+    },
+    {
+      "type": "accessibility_enhancement",
+      "improvements": [
+        "add_aria_labels",
+        "improve_semantic_html",
+        "add_keyboard_navigation",
+        "check_color_contrast"
+      ]
+    },
+    {
+      "type": "performance_check",
+      "metrics": ["render_count", "prop_drilling", "unnecessary_rerenders"],
+      "suggestImprovements": true
+    },
+    {
+      "type": "generate_component_tests",
+      "testTypes": ["render", "interactions", "accessibility"],
+      "includeStorybook": true
+    }
+  ],
+  "enabled": true,
+  "conditions": {
+    "minFileSize": "100 bytes",
+    "skipIfTesting": false
+  }
+}

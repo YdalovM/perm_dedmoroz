@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "mode": "supervised",
+  "autoApprove": ["format_code", "fix_imports", "add_types", "optimize_performance"],
+  "schedule": {
+    "nightlyOptimization": {
+      "enabled": true,
+      "time": "02:00",
+      "tasks": [
+        "analyze_codebase",
+        "suggest_improvements",
+        "update_dependencies",
+        "run_full_test_suite"
+      ]
+    }
+  },
+  "learningMode": {
+    "enabled": true,
+    "trackPatterns": true,
+    "adaptToFeedback": true
+  }
+}

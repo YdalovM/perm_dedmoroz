@@ -1,0 +1,27 @@
+{
+  "name": "Автообработчик задач",
+  "description": "Автоматически обрабатывает новые задачи из папки tasks",
+  "trigger": {
+    "type": "file_created",
+    "pattern": "tasks/**/*.md"
+  },
+  "actions": [
+    {
+      "type": "agent_execution",
+      "workflow": "process_task",
+      "steps": [
+        "parse_task_requirements",
+        "analyze_codebase_impact",
+        "create_feature_branch",
+        "implement_solution",
+        "fill_logic_gaps",
+        "optimize_performance",
+        "write_tests",
+        "run_full_test_suite",
+        "create_pull_request"
+      ]
+    }
+  ],
+  "enabled": true,
+  "autoApprove": false
+}

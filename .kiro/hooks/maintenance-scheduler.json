@@ -1,0 +1,37 @@
+{
+  "name": "Weekly Maintenance",
+  "description": "Еженедельное обслуживание проекта - зависимости, безопасность, оптимизация",
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 2 * * 1",
+    "timezone": "Europe/Moscow"
+  },
+  "actions": [
+    {
+      "type": "dependency_audit",
+      "checks": ["outdated_packages", "security_vulnerabilities", "unused_dependencies"],
+      "autoUpdate": "patch",
+      "createPR": true
+    },
+    {
+      "type": "codebase_analysis",
+      "scans": ["dead_code", "duplicate_code", "complex_functions", "large_files"],
+      "generateReport": true
+    },
+    {
+      "type": "performance_audit",
+      "metrics": ["bundle_size", "lighthouse_score", "build_time"],
+      "optimizationSuggestions": true
+    },
+    {
+      "type": "test_maintenance",
+      "actions": ["update_snapshots", "remove_obsolete_tests", "improve_coverage"],
+      "targetCoverage": 85
+    }
+  ],
+  "enabled": true,
+  "notifications": {
+    "onCompletion": true,
+    "onIssuesFound": true
+  }
+}

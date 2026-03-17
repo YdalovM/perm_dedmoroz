@@ -1,0 +1,347 @@
+.contacts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 -30px 60px rgba(44, 24, 16, 0.3),
+    0 -15px 40px rgba(139, 32, 32, 0.15);
+
+  // Создаем теплый уютный фон с глубиной
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(ellipse at 30% 30%, rgba(212, 168, 83, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 70%, rgba(139, 32, 32, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(44, 24, 16, 0.8) 0%, transparent 40%),
+      radial-gradient(ellipse at 90% 20%, rgba(212, 168, 83, 0.1) 0%, transparent 45%),
+      linear-gradient(
+        135deg,
+        rgba(44, 24, 16, 0.4) 0%,
+        transparent 50%,
+        rgba(139, 32, 32, 0.2) 100%
+      );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Добавляем теплые огоньки как от камина
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(4px 4px at 20% 40%, rgba(212, 168, 83, 0.7), transparent),
+      radial-gradient(3px 3px at 80% 20%, rgba(139, 32, 32, 0.5), transparent),
+      radial-gradient(2px 2px at 60% 80%, rgba(212, 168, 83, 0.6), transparent),
+      radial-gradient(3px 3px at 40% 15%, rgba(212, 168, 83, 0.4), transparent),
+      radial-gradient(2px 2px at 85% 70%, rgba(139, 32, 32, 0.6), transparent);
+    background-size:
+      400px 300px,
+      350px 250px,
+      300px 400px,
+      450px 200px,
+      250px 350px;
+    animation: warmGlow 5s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      width: 95%;
+    }
+  }
+
+  .aboutSection {
+    .aboutCard {
+      background: var(--bg-mid);
+      border-radius: 20px;
+      border: 2px solid var(--gold-pale);
+      padding: 2rem;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: var(--gold);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .cardHeader {
+        margin-bottom: 1.5rem;
+
+        .logoSection {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .logoCircle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), #e6b85c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+
+            .logoText {
+              color: var(--bg-dark);
+              font-size: 20px;
+              font-weight: 700;
+              font-family: 'Cormorant Garamond', serif;
+            }
+          }
+
+          .logoInfo {
+            h2 {
+              color: var(--text);
+              font-size: 1.8rem;
+              font-family: 'Cormorant Garamond', serif;
+              font-weight: 600;
+              margin: 0 0 0.25rem 0;
+              background: linear-gradient(135deg, var(--gold), #f4d03f);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+
+            p {
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              margin: 0;
+            }
+          }
+        }
+      }
+
+      .cardContent {
+        .aboutText {
+          color: var(--text-muted);
+          font-size: 1rem;
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+          hyphens: auto;
+
+          @media (max-width: 768px) {
+            font-size: 0.9rem;
+            line-height: 1.5;
+          }
+        }
+
+        .quickStats {
+          display: flex;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+
+          .quickStat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 0.5rem;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            border: 1px solid var(--gold-pale);
+            flex: 1;
+            min-width: 90px;
+            max-width: 120px;
+
+            .statIcon {
+              font-size: 1.2rem;
+              flex-shrink: 0;
+            }
+
+            div {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              min-width: 0;
+              flex: 1;
+
+              .statNumber {
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: var(--gold);
+                line-height: 1;
+                white-space: nowrap;
+              }
+
+              .statLabel {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .bookingSection {
+    .bookingCard {
+      background: var(--bg-mid);
+      border-radius: 20px;
+      border: 2px solid var(--red-shadow);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--red), var(--gold));
+      }
+
+      .urgencyBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--red), #ef4444);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+
+        .urgencyIcon {
+          font-size: 1.1rem;
+        }
+      }
+
+      h1 {
+        color: var(--text);
+        font-size: 2rem;
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+
+        @media (max-width: 768px) {
+          font-size: 1.6rem;
+        }
+      }
+
+      .periodWarning {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(212, 168, 83, 0.1);
+        padding: 1rem;
+        border-radius: 12px;
+        border-left: 4px solid var(--gold);
+        margin-bottom: 2rem;
+
+        .warningIcon {
+          font-size: 1.5rem;
+        }
+
+        p {
+          color: var(--text-muted);
+          margin: 0;
+          font-size: 1rem;
+
+          strong {
+            color: var(--gold);
+            font-weight: 600;
+          }
+        }
+      }
+
+      .managerInfo {
+        h3 {
+          color: var(--text);
+          font-size: 1.2rem;
+          margin-bottom: 1rem;
+          font-weight: 600;
+        }
+
+        .checkList {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+
+          .checkItem {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            border: 1px solid var(--gold-pale);
+            transition: all 0.3s ease;
+
+            &:hover {
+              border-color: var(--gold);
+              transform: translateX(5px);
+            }
+
+            .checkIcon {
+              font-size: 1.2rem;
+              width: 24px;
+              text-align: center;
+            }
+
+            span:last-child {
+              color: var(--text-muted);
+              font-size: 0.95rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+// Анимация теплого свечения
+@keyframes warmGlow {
+  0% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+}

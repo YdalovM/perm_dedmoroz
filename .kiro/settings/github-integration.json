@@ -1,0 +1,25 @@
+{
+  "github": {
+    "enabled": true,
+    "repository": "YdalovM/perm_dedmoroz",
+    "defaultBranch": "main",
+    "branchPrefix": "kiro/",
+    "pullRequest": {
+      "template": ".kiro/templates/pr-template.md",
+      "autoAssignReviewers": true,
+      "defaultReviewers": ["YdalovM"],
+      "labels": ["kiro-generated", "auto-pr"],
+      "draft": false
+    },
+    "commits": {
+      "prefix": "[Kiro]",
+      "signOff": true,
+      "conventionalCommits": true
+    }
+  },
+  "notifications": {
+    "onPRCreated": true,
+    "onTestsFailed": true,
+    "onTaskCompleted": true
+  }
+}

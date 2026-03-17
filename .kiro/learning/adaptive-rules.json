@@ -1,0 +1,37 @@
+{
+  "learnedRules": {
+    "codingStyle": {
+      "preferArrowFunctions": true,
+      "useDestructuring": true,
+      "preferConst": true,
+      "maxLineLength": 100,
+      "confidence": 0.9
+    },
+    "architecture": {
+      "componentStructure": "feature-based",
+      "stateManagement": "hooks",
+      "errorHandling": "try-catch-with-toast",
+      "confidence": 0.8
+    },
+    "testing": {
+      "preferIntegrationTests": true,
+      "mockExternalAPIs": true,
+      "testFileNaming": "*.test.ts",
+      "confidence": 0.85
+    }
+  },
+  "adaptationHistory": [
+    {
+      "date": "2024-03-15",
+      "change": "Learned to prefer arrow functions",
+      "source": "code_review_feedback",
+      "confidence": 0.7
+    },
+    {
+      "date": "2024-03-16",
+      "change": "Updated error handling pattern",
+      "source": "user_correction",
+      "confidence": 0.9
+    }
+  ]
+}

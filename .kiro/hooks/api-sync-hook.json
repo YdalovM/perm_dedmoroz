@@ -1,0 +1,36 @@
+{
+  "name": "API Changes Sync",
+  "description": "Синхронизация при изменении API - типы, документация, тесты",
+  "trigger": {
+    "type": "file_save",
+    "pattern": "**/api/**/*.{ts,js}",
+    "includePattern": ["lib/**/*api*", "app/api/**/*"]
+  },
+  "actions": [
+    {
+      "type": "generate_types",
+      "source": "api_endpoints",
+      "output": "types/api.ts",
+      "includeValidation": true
+    },
+    {
+      "type": "update_documentation",
+      "targets": ["README.md", "docs/API.md"],
+      "generateOpenAPI": true
+    },
+    {
+      "type": "sync_frontend_types",
+      "updateComponents": true,
+      "addErrorHandling": true
+    },
+    {
+      "type": "generate_api_tests",
+      "testTypes": ["unit", "integration"],
+      "mockExternalServices": true
+    }
+  ],
+  "enabled": true,
+  "conditions": {
+    "skipIfNoChanges": true
+  }
+}

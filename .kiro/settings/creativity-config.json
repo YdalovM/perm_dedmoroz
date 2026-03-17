@@ -1,0 +1,27 @@
+{
+  "creativityLevel": {
+    "innovation": 0.8,
+    "riskTaking": 0.6,
+    "experimentalFeatures": 0.7,
+    "userExperienceFocus": 0.9
+  },
+  "decisionMaking": {
+    "considerMultipleOptions": true,
+    "explainReasoning": true,
+    "proposeAlternatives": true,
+    "seekFeedbackBeforeImplementing": false
+  },
+  "inspirationSources": [
+    "modern-web-apps",
+    "mobile-first-design",
+    "accessibility-best-practices",
+    "performance-optimization",
+    "developer-experience"
+  ],
+  "constraints": {
+    "respectExistingArchitecture": true,
+    "maintainCodeQuality": true,
+    "ensureTestability": true,
+    "considerMaintenance": true
+  }
+}

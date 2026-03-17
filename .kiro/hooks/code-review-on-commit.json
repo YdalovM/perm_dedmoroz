@@ -1,0 +1,45 @@
+{
+  "name": "Pre-Commit Quality Gate",
+  "description": "Полная проверка качества перед коммитом",
+  "trigger": {
+    "type": "pre_commit"
+  },
+  "actions": [
+    {
+      "type": "comprehensive_review",
+      "scope": "staged_files",
+      "checks": [
+        "security_vulnerabilities",
+        "performance_bottlenecks",
+        "accessibility_compliance",
+        "code_complexity",
+        "test_coverage"
+      ]
+    },
+    {
+      "type": "auto_improvements",
+      "fixes": [
+        "add_missing_types",
+        "optimize_imports",
+        "add_error_handling",
+        "improve_naming",
+        "add_jsdoc_comments"
+      ]
+    },
+    {
+      "type": "test_validation",
+      "command": "npm run test -- --run --coverage",
+      "minCoverage": 80,
+      "createMissingTests": true
+    },
+    {
+      "type": "lint_and_format",
+      "command": "npm run lint -- --fix && npm run format"
+    }
+  ],
+  "enabled": true,
+  "conditions": {
+    "blockCommitOnFailure": true,
+    "requireTestsForNewCode": true
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: snigirev-duo-api
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/gallery
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_PATH
+        value: ./database.sqlite
+      - key: FRONTEND_URL
+        value: https://permdedmoroz.vercel.app

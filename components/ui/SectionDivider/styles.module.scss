@@ -1,0 +1,207 @@
+.sectionDivider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+  position: relative;
+  z-index: 100;
+  overflow: visible;
+  background: transparent;
+
+  // Простой фон без теней
+  &::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    bottom: -25px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(44, 24, 16, 0.08) 5%,
+      rgba(26, 18, 21, 0.12) 15%,
+      rgba(44, 24, 16, 0.18) 25%,
+      rgba(26, 18, 21, 0.22) 35%,
+      rgba(44, 24, 16, 0.25) 45%,
+      rgba(26, 18, 21, 0.28) 50%,
+      rgba(44, 24, 16, 0.25) 55%,
+      rgba(26, 18, 21, 0.22) 65%,
+      rgba(44, 24, 16, 0.18) 75%,
+      rgba(26, 18, 21, 0.12) 85%,
+      rgba(44, 24, 16, 0.08) 95%,
+      transparent 100%
+    );
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s;
+  }
+
+  // Убираем второй слой
+  &::after {
+    display: none;
+  }
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+
+    &::before {
+      opacity: 1;
+    }
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  // Золотая линия для базового варианта
+  .goldLine {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 168, 83, 0.3) 20%,
+      rgba(212, 168, 83, 0.8) 50%,
+      rgba(212, 168, 83, 0.3) 80%,
+      transparent 100%
+    );
+    transform: translate(-50%, -50%) scaleX(0);
+    transition: transform 1s ease;
+    pointer-events: none;
+    z-index: 12;
+  }
+
+  &.visible .goldLine {
+    transform: translate(-50%, -50%) scaleX(1);
+  }
+
+  // Мерцающие точки как отдельный элемент
+  .sparkles {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 20px;
+    background-image:
+      radial-gradient(2px 2px at 30% 50%, rgba(212, 168, 83, 0.8), transparent),
+      radial-gradient(1px 1px at 70% 50%, rgba(212, 168, 83, 0.6), transparent),
+      radial-gradient(3px 3px at 50% 50%, rgba(212, 168, 83, 0.4), transparent);
+    background-size:
+      80px 20px,
+      60px 20px,
+      100px 20px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: gentleSparkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 11;
+    transition: opacity 0.8s ease 1s;
+  }
+
+  &.visible .sparkles {
+    opacity: 1;
+  }
+
+  // Вариант с точками
+  &.dots {
+    .dots {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+      z-index: 3;
+
+      span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold-pale);
+        transition: all 0.4s ease;
+        transform: scale(0);
+
+        &:nth-child(1) {
+          transition-delay: 0.2s;
+        }
+        &:nth-child(2) {
+          transition-delay: 0.4s;
+        }
+        &:nth-child(3) {
+          transition-delay: 0.6s;
+        }
+      }
+    }
+
+    &.visible .dots span {
+      transform: scale(1);
+      background: var(--gold);
+      box-shadow: 0 0 20px rgba(212, 168, 83, 0.8);
+    }
+  }
+
+  // Вариант с линией
+  &.line {
+    .line {
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 1s ease;
+      box-shadow: 0 0 15px rgba(212, 168, 83, 0.6);
+      border-radius: 2px;
+      position: relative;
+      z-index: 3;
+    }
+
+    &.visible .line {
+      transform: scaleX(1);
+    }
+  }
+
+  // Вариант с волной
+  &.wave {
+    .wave {
+      width: 100px;
+      height: 30px;
+      color: var(--gold-pale);
+      transition: color 0.8s ease;
+      position: relative;
+      z-index: 12;
+
+      path {
+        stroke-dasharray: 150;
+        stroke-dashoffset: 150;
+        transition: all 1.2s ease;
+        stroke-width: 3;
+        filter: url(#glow);
+      }
+    }
+
+    &.visible .wave {
+      color: var(--gold);
+
+      path {
+        stroke-dashoffset: 0;
+        stroke-width: 4;
+      }
+    }
+  }
+}
+// Мягкая анимация мерцания
+@keyframes gentleSparkle {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,309 @@
+.footer {
+  width: 100%;
+  padding: 4rem 0 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+
+  // Создаем атмосферный фон для футера
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(212, 168, 83, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 0%, rgba(139, 32, 32, 0.12) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(44, 24, 16, 0.8) 0%, transparent 60%),
+      linear-gradient(0deg, rgba(44, 24, 16, 0.9) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Добавляем тлеющие угольки
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(2px 2px at 25% 20%, rgba(139, 32, 32, 0.7), transparent),
+      radial-gradient(3px 3px at 75% 30%, rgba(212, 168, 83, 0.5), transparent),
+      radial-gradient(1px 1px at 40% 60%, rgba(139, 32, 32, 0.6), transparent),
+      radial-gradient(2px 2px at 60% 80%, rgba(212, 168, 83, 0.4), transparent),
+      radial-gradient(1px 1px at 15% 70%, rgba(139, 32, 32, 0.5), transparent);
+    background-size:
+      400px 150px,
+      300px 200px,
+      500px 120px,
+      250px 180px,
+      350px 160px;
+    animation: emberGlow 6s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1200px;
+    gap: 3rem;
+    padding-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+
+    .footerMain {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      width: 100%;
+      align-items: start;
+
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .brandSection {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .logoSection {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          @media (max-width: 1024px) {
+            justify-content: center;
+          }
+
+          .logoCircle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), #e6b85c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 168, 83, 0.4);
+
+            .logoText {
+              color: var(--bg-dark);
+              font-size: 20px;
+              font-weight: 700;
+              font-family: 'Cormorant Garamond', serif;
+            }
+          }
+
+          .logoInfo {
+            h3 {
+              font-size: 1.9rem;
+              font-weight: 600;
+              color: var(--gold);
+              font-family: 'Cormorant Garamond', serif;
+              margin: 0;
+              background: linear-gradient(135deg, var(--gold), #f4d03f);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+
+            p {
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              margin: 0;
+            }
+          }
+        }
+
+        .brandDescription {
+          color: var(--text-muted);
+          font-size: 0.95rem;
+          line-height: 1.6;
+          max-width: 300px;
+
+          @media (max-width: 1024px) {
+            max-width: none;
+          }
+        }
+      }
+
+      .contactSection {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        h4 {
+          color: var(--text);
+          font-size: 1.2rem;
+          font-weight: 600;
+          margin: 0;
+          font-family: 'Cormorant Garamond', serif;
+        }
+
+        .contactMethods {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+
+          .contactMethod {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-mid);
+            border: 2px solid var(--gold-pale);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+
+            &:hover {
+              border-color: var(--gold);
+              transform: translateY(-2px);
+              box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .contactIcon {
+              font-size: 1.5rem;
+              width: 40px;
+              text-align: center;
+            }
+
+            .contactInfo {
+              .contactLabel {
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                margin-bottom: 0.25rem;
+              }
+
+              .contactValue {
+                color: var(--text);
+                font-weight: 600;
+                font-size: 1rem;
+              }
+            }
+          }
+        }
+      }
+
+      .servicesSection {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        h4 {
+          color: var(--text);
+          font-size: 1.2rem;
+          font-weight: 600;
+          margin: 0;
+          font-family: 'Cormorant Garamond', serif;
+        }
+
+        .servicesList {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+
+          .serviceItem {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: var(--gold);
+            }
+
+            .serviceIcon {
+              font-size: 1rem;
+              width: 20px;
+              text-align: center;
+            }
+          }
+        }
+      }
+    }
+
+    .footerBottom {
+      width: 100%;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gold-pale);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .copyright {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .socialLinks {
+        display: flex;
+        gap: 1rem;
+
+        .socialLink {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          background: var(--bg-mid);
+          border: 2px solid var(--gold-pale);
+          border-radius: 50%;
+          text-decoration: none;
+          transition: all 0.3s ease;
+
+          &:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+          }
+
+          .socialIcon {
+            font-size: 1.2rem;
+          }
+        }
+      }
+    }
+  }
+}
+// Анимация тлеющих угольков
+@keyframes emberGlow {
+  0% {
+    opacity: 0.3;
+    transform: translateY(0px) scale(1);
+  }
+  33% {
+    opacity: 0.6;
+    transform: translateY(-2px) scale(1.01);
+  }
+  66% {
+    opacity: 0.8;
+    transform: translateY(-4px) scale(0.99);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translateY(1px) scale(1.02);
+  }
+}

@@ -1,36 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Modern Web Application
 
-## Getting Started
+Современное веб-приложение на Next.js с TypeScript, Tailwind CSS и полным набором инструментов для разработки.
 
-First, run the development server:
+## 🚀 Технологический стек
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS + SCSS
+- **Testing**: Vitest + Testing Library
+- **Linting**: ESLint + Prettier
+- **Git Hooks**: Husky + lint-staged
+- **Package Manager**: npm/yarn
+
+## 📦 Установка
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Клонирование репозитория
+git clone <repository-url>
+cd <project-name>
+
+# Установка зависимостей
+npm install
+
+# Настройка git hooks
+npm run prepare
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Команды разработки
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Запуск в режиме разработки
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Сборка для продакшена
+npm run build
 
-## Learn More
+# Запуск продакшен сервера
+npm start
 
-To learn more about Next.js, take a look at the following resources:
+# Линтинг и форматирование
+npm run lint          # Проверка и исправление
+npm run lint:check    # Только проверка
+npm run format        # Форматирование кода
+npm run format:check  # Проверка форматирования
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Тестирование
+npm run test          # Запуск тестов
+npm run test:watch    # Тесты в watch режиме
+npm run test:ui       # UI для тестов
+npm run test:coverage # Покрытие кода
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Проверка типов
+npm run type-check
+```
 
-## Deploy on Vercel
+## 📁 Структура проекта
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+├── app/                    # Next.js App Router
+│   ├── globals.css        # Глобальные стили
+│   ├── layout.tsx         # Корневой layout
+│   └── page.tsx           # Главная страница
+├── components/            # React компоненты
+│   ├── layout/           # Layout компоненты
+│   ├── sections/         # Секции страниц
+│   └── ui/               # UI компоненты
+├── lib/                  # Утилиты и хуки
+│   ├── hooks.ts          # Custom React hooks
+│   └── utils.ts          # Вспомогательные функции
+├── types/                # TypeScript типы
+├── public/               # Статические файлы
+└── __tests__/            # Тесты
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 Стилизация
+
+Проект использует комбинацию Tailwind CSS и SCSS:
+
+- **Tailwind CSS**: Для быстрой разработки UI
+- **CSS переменные**: Для темизации
+- **SCSS модули**: Для компонент-специфичных стилей
+
+### Цветовая схема
+
+```css
+:root {
+  --bg-dark: #1a1215;
+  --bg-mid: #241a1d;
+  --gold: #d4a853;
+  --text: #f8f4f0;
+  /* ... другие переменные */
+}
+```
+
+## 🧪 Тестирование
+
+Настроено полное тестовое окружение:
+
+- **Vitest**: Быстрый тест-раннер
+- **Testing Library**: Тестирование React компонентов
+- **Coverage**: Отчеты о покрытии кода
+- **Mocks**: Готовые моки для Next.js
+
+### Написание тестов
+
+```typescript
+import { render, screen } from '@testing-library/react'
+import { MyComponent } from '@/components/MyComponent'
+
+describe('MyComponent', () => {
+  it('should render correctly', () => {
+    render(<MyComponent />)
+    expect(screen.getByText('Hello')).toBeInTheDocument()
+  })
+})
+```
+
+## 📝 Соглашения по коду
+
+- **Именование файлов**: PascalCase для компонентов, camelCase для утилит
+- **Импорты**: Абсолютные пути с алиасом `@/`
+- **Типизация**: Строгая типизация TypeScript
+- **Форматирование**: Prettier + ESLint
+
+## 🔧 Конфигурация
+
+### TypeScript
+
+Настроена строгая типизация с дополнительными проверками:
+
+```json
+{
+  "strict": true,
+  "noUncheckedIndexedAccess": true,
+  "noImplicitReturns": true,
+  "noFallthroughCasesInSwitch": true
+}
+```
+
+### Next.js
+
+Оптимизированная конфигурация для производительности:
+
+- Оптимизация изображений
+- Минификация
+- Сжатие
+- Оптимизация импортов
+
+## 🚀 Деплой
+
+```bash
+# Сборка проекта
+npm run build
+
+# Проверка сборки локально
+npm start
+```
+
+## 📚 Полезные ресурсы
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [Vitest](https://vitest.dev/)
+- [Testing Library](https://testing-library.com/)
+
+## 🤝 Участие в разработке
+
+1. Форкните репозиторий
+2. Создайте feature ветку
+3. Внесите изменения
+4. Добавьте тесты
+5. Создайте Pull Request
+
+## 📄 Лицензия
+
+MIT License

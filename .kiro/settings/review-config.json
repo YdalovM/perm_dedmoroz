@@ -1,0 +1,22 @@
+{
+  "reviewOutput": {
+    "location": ".kiro/reviews/",
+    "format": "markdown",
+    "includeChanges": true,
+    "includeSuggestions": true
+  },
+  "notifications": {
+    "onCompletion": true,
+    "onErrors": true,
+    "channels": ["file", "git-commit"]
+  },
+  "approval": {
+    "requireApproval": ["major-changes", "new-features"],
+    "autoApprove": ["formatting", "imports", "types"]
+  },
+  "tracking": {
+    "logFile": ".kiro/logs/activity.log",
+    "includeMetrics": true,
+    "trackLearning": true
+  }
+}

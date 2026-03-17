@@ -1,0 +1,35 @@
+{
+  "name": "Release Preparation",
+  "description": "Подготовка к релизу - финальные проверки и оптимизации",
+  "trigger": {
+    "type": "git_tag",
+    "pattern": "v*.*.*"
+  },
+  "actions": [
+    {
+      "type": "final_quality_check",
+      "checks": ["all_tests_pass", "no_console_logs", "no_todo_comments", "proper_error_handling"]
+    },
+    {
+      "type": "performance_optimization",
+      "optimizations": [
+        "bundle_analysis",
+        "image_optimization",
+        "code_splitting_review",
+        "lazy_loading_audit"
+      ]
+    },
+    {
+      "type": "security_audit",
+      "scans": ["dependency_vulnerabilities", "sensitive_data_exposure", "authentication_checks"]
+    },
+    {
+      "type": "generate_release_assets",
+      "assets": ["changelog", "build_artifacts", "documentation_update", "migration_guide"]
+    }
+  ],
+  "enabled": true,
+  "conditions": {
+    "blockReleaseOnFailure": true
+  }
+}

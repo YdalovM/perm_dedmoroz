@@ -1,0 +1,118 @@
+.parallaxDivider {
+  position: relative;
+  height: 150px;
+  z-index: 100;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--bg-dark) 0%,
+    rgba(26, 18, 21, 0.95) 30%,
+    rgba(26, 18, 21, 0.95) 70%,
+    var(--bg-dark) 100%
+  );
+
+  // Золотая фоновая линия
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 168, 83, 0.3) 20%,
+      rgba(212, 168, 83, 0.8) 50%,
+      rgba(212, 168, 83, 0.3) 80%,
+      transparent 100%
+    );
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Мерцающие точки
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 30px;
+    background-image:
+      radial-gradient(2px 2px at 30% 50%, rgba(212, 168, 83, 0.8), transparent),
+      radial-gradient(1px 1px at 70% 50%, rgba(212, 168, 83, 0.6), transparent),
+      radial-gradient(3px 3px at 50% 50%, rgba(212, 168, 83, 0.4), transparent);
+    background-size:
+      100px 30px,
+      80px 30px,
+      120px 30px;
+    transform: translate(-50%, -50%);
+    animation: gentleSparkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+  }
+
+  // Вариант с точками
+  &.dots {
+    .dots {
+      display: flex;
+      gap: 1rem;
+
+      span {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 20px rgba(212, 168, 83, 0.8);
+      }
+    }
+  }
+
+  // Вариант с линией
+  &.line {
+    .line {
+      width: 140px;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 20px rgba(212, 168, 83, 0.6);
+      border-radius: 3px;
+    }
+  }
+
+  // Вариант с волной
+  &.wave {
+    .wave {
+      width: 120px;
+      height: 35px;
+      color: var(--gold);
+
+      path {
+        stroke-width: 5;
+        filter: url(#glow);
+      }
+    }
+  }
+}
+
+// Анимация мерцания
+@keyframes gentleSparkle {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Smart Development Assistant",
+  "description": "Умный помощник при разработке - тесты, оптимизация, код-ревью",
+  "trigger": {
+    "type": "file_save",
+    "pattern": "**/*.{ts,tsx,js,jsx}",
+    "debounce": 2000
+  },
+  "actions": [
+    {
+      "type": "code_analysis",
+      "checks": ["typescript_errors", "eslint_issues", "performance_issues"]
+    },
+    {
+      "type": "auto_fix",
+      "fixes": ["imports", "types", "formatting", "simple_optimizations"]
+    },
+    {
+      "type": "test_related_files",
+      "command": "npm run test -- --run --related",
+      "createMissingTests": true
+    },
+    {
+      "type": "accessibility_check",
+      "autoFix": true
+    }
+  ],
+  "enabled": true,
+  "conditions": {
+    "skipIfErrors": false,
+    "maxExecutionTime": "30s"
+  }
+}
