@@ -1,7 +1,7 @@
 {
-  "name": "Современное веб-приложение",
-  "short_name": "WebApp",
-  "description": "Профессиональное веб-приложение на Next.js",
+  "name": "Дуэт Снигиревых - Аниматоры Пермь",
+  "short_name": "Дуэт Снигиревых",
+  "description": "Лучшие аниматоры в Перми. Детские праздники, Дед Мороз и Снегурочка",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a1215",
@@ -9,22 +9,22 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/logo-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/android-chrome-192x192.png",
+      "src": "/duet_logo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/android-chrome-512x512.png",
+      "src": "/duet_logo.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/duet_logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
-  "categories": ["business", "productivity"],
+  "categories": ["entertainment", "business"],
   "lang": "ru"
 }
