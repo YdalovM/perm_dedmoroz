@@ -62,6 +62,7 @@ export default function Hero() {
                   src="/album/photo7.jpg"
                   alt="Дед Мороз и Снегурочка - Дуэт Снигиревых"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                   priority
                   loading="eager"

@@ -68,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ru" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="ru" className={`${inter.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <head>
         <link rel="icon" href="/duet_logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/duet_logo.png" />
