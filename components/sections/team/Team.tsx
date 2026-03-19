@@ -1,143 +1,165 @@
-'use client'
+import Link from 'next/link'
+import Image from 'next/image'
 
-import styles from './styles.module.scss'
+const stats = [
+  { number: '1000+', label: 'Праздников' },
+  { number: '5.0', label: 'Рейтинг' },
+  { number: '11', label: 'Лет опыта' },
+  { number: '15+', label: 'Программ' },
+]
+
+const features = [
+  {
+    title: 'Авторские программы',
+    description: 'Каждая программа разработана с учетом возраста детей и особенностей мероприятия',
+  },
+  {
+    title: 'Профессиональные костюмы',
+    description: 'Качественные костюмы от известных производителей, регулярно обновляемые',
+  },
+  {
+    title: 'Живое общение',
+    description: 'Импровизируем и адаптируемся под каждую аудиторию',
+  },
+  {
+    title: 'Индивидуальный подход',
+    description: 'Учитываем все пожелания, создавая уникальный праздник',
+  },
+]
+
+const team = [
+  {
+    name: 'Александр Снигирев',
+    role: 'Ведущий аниматор, Дед Мороз',
+    description: '11 лет опыта в событийной сфере. Специализируется на новогодних программах и корпоративных мероприятиях.',
+    initials: 'АС',
+  },
+  {
+    name: 'Елена Снигирева',
+    role: 'Ведущий аниматор, Снегурочка',
+    description: 'Педагог по образованию. Создает теплую атмосферу и находит общий язык с самыми застенчивыми детьми.',
+    initials: 'ЕС',
+  },
+]
 
 export default function Team() {
   return (
-    <section className={styles.team}>
-      <div className={styles.container}>
-        {/* Статистика */}
-        <div className={styles.statsGrid}>
-          <div className={styles.statCard}>
-            <div className={styles.statNumber}>1000+</div>
-            <div className={styles.statLabel}>Счастливых праздников</div>
-          </div>
-          <div className={styles.statCard}>
-            <div className={styles.statNumber}>5.0</div>
-            <div className={styles.statLabel}>Средний рейтинг</div>
-          </div>
-          <div className={styles.statCard}>
-            <div className={styles.statNumber}>10</div>
-            <div className={styles.statLabel}>Лет опыта</div>
-          </div>
-          <div className={styles.statCard}>
-            <div className={styles.statNumber}>15+</div>
-            <div className={styles.statLabel}>Уникальных программ</div>
-          </div>
+    <section className="section-lg">
+      <div className="container">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+            О нас
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
+            Дуэт Снигиревых
+          </h1>
+          <p className="text-lg text-[var(--color-muted)]">
+            Профессиональные аниматоры, которые искренне любят свое дело
+          </p>
         </div>
 
-        {/* Наша история */}
-        <div className={styles.storySection}>
-          <div className={styles.storyContent}>
-            <h2 className={styles.sectionTitle}>Наша история</h2>
-            <div className={styles.storyText}>
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+          {stats.map((stat, index) => (
+            <div key={index} className="text-center p-6 bg-white rounded-xl">
+              <p className="text-3xl sm:text-4xl font-serif font-medium mb-1">{stat.number}</p>
+              <p className="text-sm text-[var(--color-muted)]">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Story */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+          <div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-6">Наша история</h2>
+            <div className="space-y-4 text-[var(--color-muted)]">
               <p>
-                Все началось с простой мечты — дарить детям настоящую радость.
-                В 2014 году мы провели свой первый праздник, и с тех пор каждое
+                Все началось с простой мечты — дарить детям настоящую радость. 
+                В 2014 году мы провели свой первый праздник, и с тех пор каждое 
                 мероприятие стало для нас особенным.
               </p>
               <p>
-                За годы работы мы собрали уникальную коллекцию костюмов,
-                разработали авторские программы и создали команду профессионалов,
+                За годы работы мы собрали уникальную коллекцию костюмов, 
+                разработали авторские программы и создали команду профессионалов, 
                 которые искренне любят свое дело.
               </p>
             </div>
           </div>
-          <div className={styles.storyImage}>
-            <div className={styles.imagePlaceholder}>
-              <div className={styles.imageContent}>
-                <span className={styles.imageText}>Фото команды</span>
-              </div>
-            </div>
+          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--color-secondary)]">
+            <Image
+              src="/album/photo4.jpg"
+              alt="Дуэт Снигиревых"
+              fill
+              className="object-cover"
+            />
           </div>
         </div>
 
-        {/* Что нас отличает */}
-        <div className={styles.featuresSection}>
-          <h2 className={styles.sectionTitle}>Что нас отличает</h2>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}>
-              <h3>Авторские программы</h3>
-              <p>Каждая программа разработана нами с учетом возраста детей и особенностей мероприятия</p>
-            </div>
-            <div className={styles.featureCard}>
-              <h3>Профессиональные костюмы</h3>
-              <p>Качественные костюмы от известных производителей, регулярно обновляемые и ухоженные</p>
-            </div>
-            <div className={styles.featureCard}>
-              <h3>Живое общение</h3>
-              <p>Никаких заученных текстов — мы импровизируем и адаптируемся под каждую аудиторию</p>
-            </div>
-            <div className={styles.featureCard}>
-              <h3>Индивидуальный подход</h3>
-              <p>Учитываем все пожелания и особенности, создавая уникальный праздник для каждого клиента</p>
-            </div>
+        {/* Features */}
+        <div className="mb-20">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-8 text-center">
+            Что нас отличает
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <div key={index} className="bg-white p-6 rounded-xl">
+                <div className="w-10 h-10 rounded-full bg-[var(--color-secondary)] flex items-center justify-center mb-4">
+                  <svg className="w-5 h-5 text-[var(--color-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 className="font-medium mb-2">{feature.title}</h3>
+                <p className="text-sm text-[var(--color-muted)]">{feature.description}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Команда */}
-        <div className={styles.teamSection}>
-          <h2 className={styles.sectionTitle}>Познакомьтесь с нами</h2>
-          <div className={styles.teamGrid}>
-            <div className={styles.memberCard}>
-              <div className={styles.memberPhoto}>
-                <div className={styles.photoPlaceholder}>
-                  <span className={styles.photoText}>АС</span>
+        {/* Team */}
+        <div className="mb-20">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-8 text-center">
+            Познакомьтесь с нами
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {team.map((member, index) => (
+              <div key={index} className="bg-white p-8 rounded-xl">
+                <div className="flex items-start gap-6">
+                  <div className="w-16 h-16 rounded-full bg-[var(--color-secondary)] flex items-center justify-center flex-shrink-0">
+                    <span className="text-lg font-medium text-[var(--color-muted)]">{member.initials}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl font-medium mb-1">{member.name}</h3>
+                    <p className="text-sm text-[var(--color-primary)] mb-3">{member.role}</p>
+                    <p className="text-sm text-[var(--color-muted)]">{member.description}</p>
+                  </div>
                 </div>
               </div>
-              <div className={styles.memberInfo}>
-                <h3>Александр Снигирев</h3>
-                <p className={styles.memberRole}>Ведущий аниматор, Дед Мороз</p>
-                <p className={styles.memberDescription}>
-                  10 лет опыта в событийной сфере. Специализируется на новогодних программах
-                  и корпоративных мероприятиях. Умеет найти подход к любой аудитории.
-                </p>
-              </div>
-            </div>
-            <div className={styles.memberCard}>
-              <div className={styles.memberPhoto}>
-                <div className={styles.photoPlaceholder}>
-                  <span className={styles.photoText}>ЕС</span>
-                </div>
-              </div>
-              <div className={styles.memberInfo}>
-                <h3>Елена Снигирева</h3>
-                <p className={styles.memberRole}>Ведущий аниматор, Снегурочка</p>
-                <p className={styles.memberDescription}>
-                  Педагог по образованию с опытом работы с детьми разных возрастов.
-                  Создает теплую атмосферу и находит общий язык с самыми застенчивыми детьми.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Контакты */}
-        <div className={styles.contactSection}>
-          <div className={styles.contactCard}>
-            <h2>Готовы создать незабываемый праздник?</h2>
-            <p>Свяжитесь с нами любым удобным способом</p>
-            <div className={styles.contactMethods}>
-              <a href="tel:+79058620690" className={styles.contactMethod}>
-                <div>
-                  <div className={styles.contactLabel}>Телефон</div>
-                  <div className={styles.contactValue}>+7 (905) 862-06-90</div>
-                </div>
-              </a>
-              <a href="https://vk.com/duetsnigirevs" className={styles.contactMethod} target="_blank" rel="noopener noreferrer">
-                <div>
-                  <div className={styles.contactLabel}>ВКонтакте</div>
-                  <div className={styles.contactValue}>duetsnigirevs</div>
-                </div>
-              </a>
-            </div>
+        {/* CTA */}
+        <div className="bg-white rounded-2xl p-8 sm:p-12 text-center">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-4">
+            Готовы создать незабываемый праздник?
+          </h2>
+          <p className="text-[var(--color-muted)] mb-8 max-w-lg mx-auto">
+            Свяжитесь с нами любым удобным способом
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="tel:+79058620690" className="btn btn-primary">
+              +7 905 862-06-90
+            </a>
+            <a
+              href="https://vk.com/duetsnigirevs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              Написать ВКонтакте
+            </a>
           </div>
-        </div>
-
-        {/* Минималистичный индикатор прокрутки */}
-        <div className={styles.scrollIndicator} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <div className={styles.scrollLine}></div>
-          <span className={styles.scrollText}>Вернуться наверх</span>
         </div>
       </div>
     </section>

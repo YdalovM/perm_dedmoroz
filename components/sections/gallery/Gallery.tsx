@@ -1,106 +1,73 @@
-import React from 'react'
-import styles from './styles.module.scss'
-import { Divider } from '@/components/ui'
+import Image from 'next/image'
 
 const galleryImages = [
-  {
-    id: 1,
-    src: '/album/photo1.jpg',
-    alt: 'Дед Мороз и Снегурочка держатся за руки - новогодняя программа',
-    title: 'Новогодняя пара',
-    placeholder: false
-  },
-  {
-    id: 2,
-    src: '/album/photo2.jpg',
-    alt: 'Девушка в русском народном костюме - масленичная программа',
-    title: 'Масленица - русские традиции',
-    placeholder: false
-  },
-  {
-    id: 3,
-    src: '/album/photo3.jpg',
-    alt: 'Снегурочка с шариком "С Новым Годом!" - праздничное поздравление',
-    title: 'Новогоднее поздравление',
-    placeholder: false
-  },
-  {
-    id: 4,
-    src: '/album/photo4.jpg',
-    alt: 'Дед Мороз и Снегурочка с письмами у елки - новогодняя программа',
-    title: 'Чтение новогодних писем',
-    placeholder: false
-  },
-  {
-    id: 5,
-    src: '/album/photo5.jpg',
-    alt: 'Детская программа с белым медведем - развлечения для детей',
-    title: 'Детский праздник с мишкой',
-    placeholder: false
-  },
-  {
-    id: 6,
-    src: '/album/photo6.jpg',
-    alt: 'Детская программа с белым медведем и цветами - праздничное мероприятие',
-    title: 'Праздничная программа с медведем',
-    placeholder: false
-  },
-  {
-    id: 7,
-    src: '/album/photo7.jpg',
-    alt: 'Дед Мороз и Снегурочка с письмами - новогодние поздравления',
-    title: 'Новогодние поздравления',
-    placeholder: false
-  },
-  {
-    id: 8,
-    src: '/album/photo8.jpg',
-    alt: 'Снегурочка в белоснежном костюме - зимняя сказка',
-    title: 'Зимняя сказка - Снегурочка',
-    placeholder: false
-  },
+  { id: 1, src: '/album/photo1.jpg', alt: 'Дед Мороз и Снегурочка - новогодняя программа', title: 'Новогодняя пара' },
+  { id: 2, src: '/album/photo2.jpg', alt: 'Масленичная программа в русском костюме', title: 'Масленица' },
+  { id: 3, src: '/album/photo3.jpg', alt: 'Снегурочка - праздничное поздравление', title: 'Новогоднее поздравление' },
+  { id: 4, src: '/album/photo4.jpg', alt: 'Дед Мороз и Снегурочка у елки', title: 'Чтение писем' },
+  { id: 5, src: '/album/photo5.jpg', alt: 'Детская программа с медведем', title: 'Детский праздник' },
+  { id: 6, src: '/album/photo6.jpg', alt: 'Праздничное мероприятие', title: 'Праздничная программа' },
+  { id: 7, src: '/album/photo7.jpg', alt: 'Новогодние поздравления', title: 'Поздравления' },
+  { id: 8, src: '/album/photo8.jpg', alt: 'Снегурочка в белом костюме', title: 'Зимняя сказка' },
 ]
 
-const Gallery: React.FC = () => {
+export default function Gallery() {
   return (
-    <>
-      <Divider />
-      <section className={styles.gallery}>
-        <div className={styles.container}>
-          <div className={styles.header}>
-            <h3>Наши работы</h3>
-            <h2>Галерея счастливых моментов</h2>
-            <p>Посмотрите, как проходят наши праздники - море улыбок и радости!</p>
-          </div>
+    <section className="section-lg">
+      <div className="container">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+            Галерея
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
+            Наши праздники
+          </h1>
+          <p className="text-lg text-[var(--color-muted)]">
+            Посмотрите, как проходят наши мероприятия — море улыбок и радости
+          </p>
+        </div>
 
-          <div className={styles.grid}>
-            {galleryImages.map(image => (
-              <div key={image.id} className={styles.imageCard}>
-                <div className={styles.imageWrapper}>
-                  <img src={image.src} alt={image.alt} loading="lazy" />
-                  <div className={styles.overlay}>
-                    <h4>{image.title}</h4>
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {galleryImages.map((image, index) => (
+            <div
+              key={image.id}
+              className={`group relative overflow-hidden rounded-xl bg-[var(--color-secondary)] ${
+                index === 0 || index === 5 ? 'col-span-2 row-span-2' : ''
+              }`}
+            >
+              <div className={`relative ${index === 0 || index === 5 ? 'aspect-square' : 'aspect-[4/3]'}`}>
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <p className="text-white text-sm font-medium">{image.title}</p>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-
-          <div className={styles.cta}>
-            <p>Хотите увидеть больше фото с наших мероприятий?</p>
-            <a
-              href="https://vk.com/duetsnigirevs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.vkLink}
-            >
-              Смотреть все фото ВКонтакте
-            </a>
-          </div>
+            </div>
+          ))}
         </div>
-      </section>
-    </>
+
+        {/* CTA */}
+        <div className="mt-12 text-center">
+          <p className="text-[var(--color-muted)] mb-4">Хотите увидеть больше фото?</p>
+          <a
+            href="https://vk.com/duetsnigirevs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+          >
+            Смотреть все в ВКонтакте
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }
-
-export default Gallery

@@ -1,8 +1,6 @@
 import { PropsWithChildren } from 'react'
 import Header from '../Header/Header'
-import { Footer } from '@/components/sections'
-import { PageTransition } from '@/components/ui'
-import styles from './styles.module.scss'
+import Footer from '../footer/Footer'
 
 export interface IPageLayout extends PropsWithChildren {
   className?: string
@@ -10,14 +8,12 @@ export interface IPageLayout extends PropsWithChildren {
 
 export function PageLayout({ children, className = '' }: IPageLayout) {
   return (
-    <main className={className}>
+    <div className={`min-h-screen flex flex-col ${className}`}>
       <Header />
-      <PageTransition>
-        <div className={styles.main__container}>
-          {children}
-          <Footer />
-        </div>
-      </PageTransition>
-    </main>
+      <main className="flex-1">
+        {children}
+      </main>
+      <Footer />
+    </div>
   )
 }
