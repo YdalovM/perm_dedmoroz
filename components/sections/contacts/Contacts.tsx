@@ -17,12 +17,12 @@ const features = [
 
 export default function Contacts() {
   return (
-    <section className="section-lg bg-[var(--color-foreground)] text-white">
+    <section className="section-lg bg-stone-900 text-white">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Content */}
           <div>
-            <p className="text-sm font-medium text-[var(--color-accent)] mb-4 tracking-wide uppercase">
+            <p className="text-sm font-medium text-amber-400 mb-4 tracking-wide uppercase">
               Свяжитесь с нами
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-white">
@@ -41,7 +41,7 @@ export default function Contacts() {
               {features.map((feature, index) => (
                 <div key={index} className="flex items-start gap-4">
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <svg className="w-4 h-4 text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
@@ -56,7 +56,7 @@ export default function Contacts() {
             {/* Warning */}
             <div className="bg-white/5 border border-white/10 rounded-lg p-4 mb-8">
               <p className="text-sm text-white/80">
-                <span className="font-medium text-[var(--color-accent)]">Важно:</span>{' '}
+                <span className="font-medium text-amber-400">Важно:</span>{' '}
                 Количество выездов ограничено, особенно в период с 25 по 31 декабря. 
                 Бронируйте заранее!
               </p>
@@ -64,7 +64,7 @@ export default function Contacts() {
           </div>
 
           {/* Contact Card */}
-          <div className="bg-white rounded-2xl p-8 sm:p-10 text-[var(--color-foreground)]">
+          <div className="bg-white rounded-2xl p-8 sm:p-10 text-stone-900">
             <h3 className="font-serif text-2xl font-medium mb-6">
               Закажите праздник
             </h3>
@@ -72,16 +72,16 @@ export default function Contacts() {
             {/* Phone */}
             <a
               href="tel:+79058620690"
-              className="flex items-center gap-4 p-4 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-border)] transition-colors mb-4"
+              className="flex items-center gap-4 p-4 rounded-xl bg-stone-100 hover:bg-stone-200 transition-colors mb-4"
             >
-              <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-rose-800 flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </div>
               <div>
-                <p className="text-sm text-[var(--color-muted)]">Позвоните нам</p>
-                <p className="text-xl font-medium">+7 905 862-06-90</p>
+                <p className="text-sm text-stone-500">Позвоните нам</p>
+                <p className="text-xl font-medium text-stone-900">+7 905 862-06-90</p>
               </div>
             </a>
 
@@ -90,7 +90,7 @@ export default function Contacts() {
               href="https://vk.com/duetsnigirevs"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 p-4 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-border)] transition-colors mb-6"
+              className="flex items-center gap-4 p-4 rounded-xl bg-stone-100 hover:bg-stone-200 transition-colors mb-6"
             >
               <div className="w-12 h-12 rounded-full bg-[#0077FF] flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -98,18 +98,18 @@ export default function Contacts() {
                 </svg>
               </div>
               <div>
-                <p className="text-sm text-[var(--color-muted)]">Напишите в ВК</p>
-                <p className="font-medium">duetsnigirevs</p>
+                <p className="text-sm text-stone-500">Напишите в ВК</p>
+                <p className="font-medium text-stone-900">duetsnigirevs</p>
               </div>
             </a>
 
             {/* Divider */}
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[var(--color-border)]" />
+                <div className="w-full border-t border-stone-200" />
               </div>
               <div className="relative flex justify-center">
-                <span className="px-4 bg-white text-sm text-[var(--color-muted)]">или</span>
+                <span className="px-4 bg-white text-sm text-stone-500">или</span>
               </div>
             </div>
 
@@ -121,7 +121,7 @@ export default function Contacts() {
               Оставить заявку
             </Link>
 
-            <p className="text-xs text-center text-[var(--color-muted)] mt-4">
+            <p className="text-xs text-center text-stone-500 mt-4">
               Ответим в течение 30 минут
             </p>
           </div>

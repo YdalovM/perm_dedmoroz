@@ -12,13 +12,13 @@ const navigation = [
   { href: '/', label: 'Главная' },
   { href: '/services', label: 'Услуги' },
   { href: '/gallery', label: 'Галерея' },
-  { href: '/order', label: 'О нас' },
+  { href: '/about', label: 'О нас' },
   { href: '/contacts', label: 'Контакты' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-[var(--color-foreground)] text-white">
+    <footer className="bg-stone-900 text-white">
       <div className="container">
         {/* Main Footer */}
         <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -78,7 +78,7 @@ export default function Footer() {
             <div className="space-y-4">
               <a
                 href="tel:+79058620690"
-                className="block text-lg font-medium hover:text-[var(--color-accent)] transition-colors"
+                className="block text-lg font-medium hover:text-amber-400 transition-colors"
               >
                 +7 905 862-06-90
               </a>
