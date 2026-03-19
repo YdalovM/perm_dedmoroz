@@ -1,27 +1,19 @@
 import { Metadata } from 'next'
 import { PageLayout } from '@/components/layout'
-import { Team } from '@/components/sections'
-import { ScrollProgress, SectionDivider } from '@/components/ui'
+import { Team, Contacts } from '@/components/sections'
 
 export const metadata: Metadata = {
-  title: 'О нас - Дуэт Снигиревых | Профессиональные аниматоры в Перми',
+  title: 'О нас',
   description:
-    'Познакомьтесь с командой Дуэт Снигиревых - профессиональными аниматорами с многолетним опытом. Контакты, информация о команде и наши достижения.',
-  keywords: [
-    'дуэт снигиревых команда',
-    'аниматоры пермь о нас',
-    'профессиональные аниматоры',
-    'контакты аниматоров пермь',
-  ],
+    'Познакомьтесь с командой Дуэт Снигиревых — профессиональными аниматорами с 11-летним опытом в Перми.',
 }
 
 export default function OrderPage() {
   return (
     <PageLayout>
-      <ScrollProgress />
       <div className="pt-20">
         <Team />
-        <SectionDivider variant="wave" />
+        <Contacts />
       </div>
     </PageLayout>
   )

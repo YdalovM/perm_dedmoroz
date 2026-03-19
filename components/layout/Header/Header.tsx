@@ -1,180 +1,158 @@
 'use client'
 
-import styles from './styles.module.scss'
-import buttonStyles from '@/components/ui/Button/styles.module.scss'
-import cn from 'classnames'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { HeaderLink } from './ui/HeaderLink/HeaderLink'
+
+const navLinks = [
+  { href: '/', label: 'Главная' },
+  { href: '/services', label: 'Услуги' },
+  { href: '/gallery', label: 'Галерея' },
+  { href: '/about', label: 'О нас' },
+  { href: '/contacts', label: 'Контакты' },
+]
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
 
-  // Close mobile menu when clicking outside or on escape
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsMobileMenuOpen(false)
-      }
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20)
     }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
-      if (isMobileMenuOpen && !target.closest(`.${styles.header}`)) {
-        setIsMobileMenuOpen(false)
-      }
-    }
-
-    if (isMobileMenuOpen) {
-      document.addEventListener('keydown', handleEscape)
-      document.addEventListener('click', handleClickOutside)
-      // Prevent body scroll when menu is open
+  useEffect(() => {
+    if (isOpen) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = 'unset'
     }
-
     return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.removeEventListener('click', handleClickOutside)
       document.body.style.overflow = 'unset'
     }
-  }, [isMobileMenuOpen])
-
-  const closeMobileMenu = () => setIsMobileMenuOpen(false)
+  }, [isOpen])
 
   return (
-    <header className={styles.header}>
-      <div className={styles.header__container}>
-        <Link href="/" className={styles.logo} onClick={closeMobileMenu}>
-          <h1>Дуэт Снигиревых</h1>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-stone-50/95 backdrop-blur-sm shadow-sm'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="container flex items-center justify-between h-20">
+        {/* Logo */}
+        <Link
+          href="/"
+          className="font-serif text-xl font-medium tracking-tight text-stone-900"
+          onClick={() => setIsOpen(false)}
+        >
+          Дуэт Снигиревых
         </Link>
 
-        <nav className={styles.desktopNav} aria-label="Основная навигация">
-          <ul className={styles.header__navList}>
-            <HeaderLink text="Главная" path="/" />
-            <HeaderLink text="Услуги" path="/services" />
-            <HeaderLink text="Галерея" path="/gallery" />
-            <HeaderLink text="О нас" path="/order" />
-            <HeaderLink text="Контакты" path="/contacts" />
-          </ul>
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-stone-500 hover:text-stone-900 transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className={styles.headerActions}>
-          <Link
-            href="/contacts"
-            className={cn(
-              buttonStyles.button,
-              buttonStyles.primary,
-              buttonStyles.md,
-              styles.actionButton
-            )}
-            onClick={closeMobileMenu}
-          >
-            Заказать
-          </Link>
+        {/* Desktop CTA */}
+        <div className="hidden md:flex items-center gap-4">
           <a
             href="tel:+79058620690"
-            aria-label="Позвонить по телефону +7 (905) 862-06-90"
-            className={cn(
-              buttonStyles.button,
-              buttonStyles.opacity,
-              buttonStyles.md,
-              styles.actionButton,
-              styles.phoneButton
-            )}
+            className="text-sm font-medium text-stone-900 hover:text-rose-800 transition-colors"
           >
-
-            <span className={styles.phoneText}>Позвонить</span>
+            +7 905 862-06-90
           </a>
+          <Link href="/contacts" className="btn btn-primary text-sm py-2.5 px-5">
+            Заказать
+          </Link>
         </div>
 
+        {/* Mobile Menu Button */}
         <button
-          className={cn(styles.mobileMenuButton,
-            isMobileMenuOpen ? styles.mobileMenuButtonOpen : ''
-          )}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label={isMobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-menu"
+          className="md:hidden relative w-10 h-10 flex items-center justify-center"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
+          aria-expanded={isOpen}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <div
-          className={cn(styles.mobileMenu,
-            isMobileMenuOpen ? styles.mobileMenuOpen : ''
-          )}
-          id="mobile-menu"
-          role="navigation"
-          aria-label="Мобильная навигация"
-        >
-          <div className={styles.mobileMenuOverlay} onClick={closeMobileMenu} />
-          <div className={styles.mobileMenuContent}>
-            <nav>
-              <ul role="list">
-                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.1s' } as React.CSSProperties}>
-                  <Link
-                    href="/"
-                    onClick={closeMobileMenu}
-                    className={styles.mobileMenuLink}
-                  >
-                    <span className={styles.menuText}>Главная</span>
-                  </Link>
-                </li>
-                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.2s' } as React.CSSProperties}>
-                  <Link
-                    href="/services"
-                    onClick={closeMobileMenu}
-                    className={styles.mobileMenuLink}
-                  >
-                    <span className={styles.menuText}>Услуги</span>
-                  </Link>
-                </li>
-                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.3s' } as React.CSSProperties}>
-                  <Link
-                    href="/gallery"
-                    onClick={closeMobileMenu}
-                    className={styles.mobileMenuLink}
-                  >
-                    <span className={styles.menuText}>Галерея</span>
-                  </Link>
-                </li>
-                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.4s' } as React.CSSProperties}>
-                  <Link
-                    href="/order"
-                    onClick={closeMobileMenu}
-                    className={styles.mobileMenuLink}
-                  >
-                    <span className={styles.menuText}>О нас</span>
-                  </Link>
-                </li>
-                <li role="listitem" className={styles.menuItem} style={{ '--delay': '0.5s' } as React.CSSProperties}>
-                  <Link
-                    href="/contacts"
-                    onClick={closeMobileMenu}
-                    className={styles.mobileMenuLink}
-                  >
-                    <span className={styles.menuText}>Заказать праздник</span>
-                  </Link>
-                </li>
-              </ul>
-
-              <div className={styles.mobileMenuFooter}>
-                <a
-                  href="tel:+79058620690"
-                  className={styles.mobilePhone}
-                  aria-label="Позвонить по телефону +7 (905) 862-06-90"
-                  onClick={closeMobileMenu}
-                >
-                  +7 (905) 862-06-90
-                </a>
-              </div>
-            </nav>
+          <div className="flex flex-col gap-1.5">
+            <span
+              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+                isOpen ? 'rotate-45 translate-y-2' : ''
+              }`}
+            />
+            <span
+              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+                isOpen ? 'opacity-0' : ''
+              }`}
+            />
+            <span
+              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+                isOpen ? '-rotate-45 -translate-y-2' : ''
+              }`}
+            />
           </div>
-        </div>
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div
+        className={`fixed inset-0 top-20 bg-stone-50 transition-all duration-300 md:hidden ${
+          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+        }`}
+      >
+        <nav className="container py-8">
+          <ul className="flex flex-col gap-1">
+            {navLinks.map((link, index) => (
+              <li
+                key={link.href}
+                className={`transform transition-all duration-300 ${
+                  isOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                }`}
+                style={{ transitionDelay: isOpen ? `${index * 50}ms` : '0ms' }}
+              >
+                <Link
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="block py-4 text-2xl font-serif text-stone-900 border-b border-stone-200 hover:text-rose-800 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className={`mt-8 transform transition-all duration-300 ${
+              isOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+            }`}
+            style={{ transitionDelay: isOpen ? '250ms' : '0ms' }}
+          >
+            <a
+              href="tel:+79058620690"
+              className="block text-xl font-medium text-stone-900 mb-4"
+            >
+              +7 905 862-06-90
+            </a>
+            <Link
+              href="/contacts"
+              onClick={() => setIsOpen(false)}
+              className="btn btn-primary w-full"
+            >
+              Заказать праздник
+            </Link>
+          </div>
+        </nav>
       </div>
     </header>
   )

@@ -1,18 +1,11 @@
 import { Metadata } from 'next'
 import { PageLayout } from '@/components/layout'
-import { Team, Fact, Reviews } from '@/components/sections'
-import { SectionDivider } from '@/components/ui'
+import { Team, Reviews, Contacts } from '@/components/sections'
 
 export const metadata: Metadata = {
-  title: 'О нас - Дуэт Снигиревых | Профессиональные аниматоры Перми',
+  title: 'О нас',
   description:
-    'Познакомьтесь с Дуэтом Снигиревых - профессиональными аниматорами с многолетним опытом. Более 1000 проведенных праздников в Перми и крае.',
-  keywords: [
-    'дуэт снигиревых',
-    'о нас аниматоры',
-    'опыт работы аниматоров',
-    'профессиональные аниматоры Пермь',
-  ],
+    'Познакомьтесь с Дуэтом Снигиревых — профессиональными аниматорами с 11-летним опытом. Более 1000 проведенных праздников в Перми.',
 }
 
 export default function AboutPage() {
@@ -20,11 +13,8 @@ export default function AboutPage() {
     <PageLayout>
       <div className="pt-20">
         <Team />
-        <SectionDivider variant="dots" />
-        <Fact />
-        <SectionDivider variant="line" />
         <Reviews />
-        <SectionDivider variant="wave" />
+        <Contacts />
       </div>
     </PageLayout>
   )
