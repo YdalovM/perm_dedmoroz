@@ -76,11 +76,9 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <head>
-        <link rel="icon" href="/duet_logo.png" type="image/png" />
-        <link rel="icon" href="/duet_logo.png" sizes="32x32" type="image/png" />
-        <link rel="icon" href="/duet_logo.png" sizes="16x16" type="image/png" />
-        <link rel="apple-touch-icon" href="/duet_logo.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/duet_logo.png" />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icon.svg" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#1a1215" />
         <script

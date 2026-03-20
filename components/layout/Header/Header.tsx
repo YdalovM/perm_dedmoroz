@@ -47,6 +47,9 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.header__container}>
         <Link href="/" className={styles.logo} onClick={closeMobileMenu}>
+          <div className={styles.logoImageWrapper}>
+            <img src="/duet_logo.png" alt="Дуэт Снигиревых логотип" className={styles.logoImage} />
+          </div>
           <h1>Дуэт Снигиревых</h1>
         </Link>
 

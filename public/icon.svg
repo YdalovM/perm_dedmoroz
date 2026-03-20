@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Коричневый фон в стиле сайта -->
+  <rect width="32" height="32" rx="6" fill="#1a1215"/>
+  
+  <!-- Градиентный средний слой -->
+  <rect width="28" height="28" x="2" y="2" rx="4" fill="#241a1d" opacity="0.8"/>
+  
+  <!-- Элегантная снежинка в центре -->
+  <g transform="translate(16,16)">
+    <!-- Основные лучи снежинки -->
+    <path d="M0,-7 L0,7 M-7,0 L7,0 M-5,-5 L5,5 M-5,5 L5,-5" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    
+    <!-- Центральный кристалл -->
+    <circle cx="0" cy="0" r="1.5" fill="#d4a853"/>
+    
+    <!-- Декоративные точки на концах -->
+    <circle cx="0" cy="-5" r="0.8" fill="#f8f4f0"/>
+    <circle cx="5" cy="0" r="0.8" fill="#f8f4f0"/>
+    <circle cx="0" cy="5" r="0.8" fill="#f8f4f0"/>
+    <circle cx="-5" cy="0" r="0.8" fill="#f8f4f0"/>
+  </g>
+  
+  <!-- Тонкая золотая рамка -->
+  <rect width="30" height="30" x="1" y="1" rx="5" fill="none" stroke="#d4a853" stroke-width="0.5" opacity="0.6"/>
+</svg>

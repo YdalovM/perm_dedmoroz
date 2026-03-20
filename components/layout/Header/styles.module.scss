@@ -52,11 +52,12 @@
     transition: transform 0.3s ease;
     position: relative;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 
     // Touch-friendly target size
     min-height: var(--touch-target-min);
-    display: flex;
-    align-items: center;
 
     &:hover {
       transform: scale(1.05);
@@ -66,6 +67,84 @@
       outline: var(--focus-ring);
       outline-offset: var(--focus-offset);
       border-radius: 4px;
+    }
+
+    .logoImageWrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(3.5rem, 6.5vw, 4.5rem);
+      height: clamp(3.5rem, 6.5vw, 4.5rem);
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      transition: all 0.3s ease;
+
+      @media (max-width: 480px) {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      @media (max-width: 360px) {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      // Белый круг позади логотипа
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(3rem, 6vw, 4rem);
+        height: clamp(3rem, 6vw, 4rem);
+        background: #ffffff;
+        border-radius: 50%;
+        z-index: -1;
+
+        @media (max-width: 480px) {
+          width: 2.8rem;
+          height: 2.8rem;
+        }
+
+        @media (max-width: 360px) {
+          width: 2.5rem;
+          height: 2.5rem;
+        }
+      }
+    }
+
+    .logoImage {
+      width: clamp(4rem, 7vw, 5rem);
+      height: clamp(4rem, 7vw, 5rem);
+      object-fit: cover;
+      border-radius: 50%;
+      border: none;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 2;
+
+      @media (max-width: 480px) {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      @media (max-width: 360px) {
+        width: 3rem;
+        height: 3rem;
+      }
+    }
+
+    &:hover .logoImageWrapper {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(212, 168, 83, 0.3);
+    }
+
+    &:hover .logoImage {
+      box-shadow: 0 0 15px rgba(212, 168, 83, 0.3);
     }
 
     > h1 {
