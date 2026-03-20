@@ -1,16 +1,27 @@
 import type { Metadata } from 'next'
+import { Inter, Playfair_Display } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { organizationSchema } from '@/lib/structured-data'
 import './globals.css'
 
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-inter',
+})
+
+const playfair = Playfair_Display({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-playfair',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://prazdnikiperm.ru'),
   title: {
-    default: 'Дуэт Снигиревых - Аниматоры в Перми №1 | Детские праздники и шоу-программы',
-    template: '%s | Дуэт Снигиревых - Аниматоры Пермь',
+    default: 'Дуэт Снигиревых - Аниматоры в Перми | Детские праздники',
+    template: '%s | Дуэт Снигиревых',
   },
   description:
-    'Лучшие аниматоры в Перми! Дуэт Снигиревых проводит незабываемые детские праздники, дни рождения, корпоративы. Дед Мороз и Снегурочка, тематические программы. Заказать: 89058620690',
+    'Профессиональные аниматоры в Перми. Дед Мороз и Снегурочка, детские дни рождения, корпоративы, тематические программы. 11 лет опыта, 1000+ праздников.',
   keywords: [
     'аниматоры Пермь',
     'детские праздники Пермь',
@@ -18,16 +29,10 @@ export const metadata: Metadata = {
     'снегурочка Пермь',
     'день рождения ребенка',
     'корпоратив Пермь',
-    'шоу программы',
-    'детская анимация',
-    'праздник на дом',
-    'организация праздников',
     'дуэт снигиревых',
-    'аниматор на заказ',
   ],
   authors: [{ name: 'Дуэт Снигиревых' }],
   creator: 'Дуэт Снигиревых',
-  publisher: 'Дуэт Снигиревых - Аниматоры Пермь',
   robots: {
     index: true,
     follow: true,
@@ -43,10 +48,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ru_RU',
     url: 'https://prazdnikiperm.ru',
-    siteName: 'Дуэт Снигиревых - Аниматоры Пермь',
-    title: 'Дуэт Снигиревых - Лучшие аниматоры в Перми',
-    description:
-      'Незабываемые детские праздники от профессиональных аниматоров. Дед Мороз, Снегурочка, тематические программы в Перми.',
+    siteName: 'Дуэт Снигиревых',
+    title: 'Дуэт Снигиревых - Аниматоры в Перми',
+    description: 'Профессиональные аниматоры для детских праздников в Перми.',
     images: [
       {
         url: '/og-animators-perm.jpg',
@@ -56,16 +60,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Дуэт Снигиревых - Аниматоры Пермь',
-    description: 'Лучшие детские праздники и анимационные программы в Перми',
-    images: ['/og-animators-perm.jpg'],
-  },
-  verification: {
-    google: 'google-site-verification-code',
-    yandex: 'yandex-verification-code',
-  },
 }
 
 export default function RootLayout({
@@ -74,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={`${inter.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -88,7 +82,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">
+      <body className={`${inter.className} antialiased`}>
         {children}
         <SpeedInsights />
       </body>

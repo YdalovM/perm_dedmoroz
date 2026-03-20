@@ -1,155 +1,97 @@
-import React from 'react'
 import Link from 'next/link'
-import styles from './styles.module.scss'
-import { Button } from '@/components/ui'
+import Image from 'next/image'
 
-const Hero: React.FC = () => {
+export default function Hero() {
   return (
-    <section className={styles.hero}>
-      <div className={styles.container}>
-        <div className={styles.content}>
-          <div className={styles.badge}>
-            ⭐ №1 аниматоры в Перми
-          </div>
+    <section className="min-h-screen flex items-center pt-20 bg-stone-50">
+      <div className="container">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Content */}
+          <div className="order-2 lg:order-1">
+            <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+              Аниматоры в Перми
+            </p>
 
-          <h1 className={styles.title}>
-            Дуэт Снигиревых
-            <span className={styles.subtitle}>Королевская Масленица</span>
-          </h1>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-6 text-stone-900">
+              Создаем праздники,
+              <br />
+              <span className="text-stone-500">которые помнят</span>
+            </h1>
 
-          <p className={styles.description}>
-            Создаем незабываемые праздники с русским колоритом!
-            Дед Мороз и Снегурочка, тематические программы,
-            детские дни рождения и корпоративы в Перми.
-          </p>
+            <p className="text-lg text-stone-600 leading-relaxed mb-8 max-w-lg">
+              Дуэт Снигиревых — профессиональные аниматоры с 11-летним опытом.
+              Дед Мороз и Снегурочка, детские дни рождения, корпоративы и
+              тематические программы.
+            </p>
 
-          <div className={styles.features}>
-            <div className={styles.feature}>
-              <span className={styles.icon}>🎭</span>
-              <span>Профессиональные костюмы</span>
-            </div>
-            <div className={styles.feature}>
-              <span className={styles.icon}>🎪</span>
-              <span>Интерактивные программы</span>
-            </div>
-            <div className={styles.feature}>
-              <span className={styles.icon}>🏆</span>
-              <span>1000+ довольных клиентов</span>
-            </div>
-          </div>
-
-          <div className={styles.actions}>
-            <Link href="/contacts">
-              <Button className={styles.primaryButton}>
-                Заказать праздник
-              </Button>
-            </Link>
-
-            <a href="tel:+79058620690" className={styles.phoneButton}>
-              <span className={styles.phoneIcon}>📞</span>
+            {/* Stats */}
+            <div className="flex items-center gap-8 mb-10">
               <div>
-                <div className={styles.phoneLabel}>Звоните прямо сейчас</div>
-                <div className={styles.phoneNumber}>+7 (905) 862-06-90</div>
+                <p className="text-3xl font-serif font-medium text-stone-900">1000+</p>
+                <p className="text-sm text-stone-500">праздников</p>
               </div>
-            </a>
+              <div className="w-px h-12 bg-stone-200" />
+              <div>
+                <p className="text-3xl font-serif font-medium text-stone-900">11</p>
+                <p className="text-sm text-stone-500">лет опыта</p>
+              </div>
+              <div className="w-px h-12 bg-stone-200" />
+              <div>
+                <p className="text-3xl font-serif font-medium text-stone-900">5.0</p>
+                <p className="text-sm text-stone-500">рейтинг</p>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/contacts" className="btn btn-primary">
+                Заказать праздник
+              </Link>
+              <a href="tel:+79058620690" className="btn btn-outline">
+                +7 905 862-06-90
+              </a>
+            </div>
           </div>
 
-          <div className={styles.socialProof}>
-            <div className={styles.rating}>
-              <span className={styles.stars}>⭐⭐⭐⭐⭐</span>
-              <span>5.0 на основе 50+ отзывов</span>
-            </div>
-            <a
-              href="https://vk.com/duetsnigirevs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.vkLink}
-            >
-              Смотреть отзывы ВКонтакте
-            </a>
-          </div>
-        </div>
-
-        <div className={styles.imageSection}>
-          <div className={styles.photoGallery}>
-            <div className={styles.mainPhoto}>
-              <img
-                src="/album/photo7.jpg"
-                alt="Дед Мороз и Снегурочка - профессиональные костюмы"
-                className={styles.mainPhotoImage}
-              />
-              <div className={styles.photoOverlay}>
-                <div className={styles.photoText}>
-                  <div className={styles.photoTitle}>Дед Мороз и Снегурочка</div>
-                  <div className={styles.photoSubtitle}>Профессиональные костюмы</div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.smallPhotos}>
-              <div className={styles.smallPhoto}>
-                <img
-                  src="/album/photo5.jpg"
-                  alt="Детский праздник с белым медведем"
-                  className={styles.smallPhotoImage}
+          {/* Image */}
+          <div className="order-1 lg:order-2">
+            <div className="relative">
+              {/* Main Image */}
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100">
+                <Image
+                  src="/album/photo7.jpg"
+                  alt="Дед Мороз и Снегурочка - Дуэт Снигиревых"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  priority
+                  loading="eager"
                 />
-                <div className={styles.smallPhotoOverlay}>
-                  <div className={styles.smallPhotoText}>Детский праздник</div>
-                </div>
               </div>
 
-              <div className={styles.smallPhoto}>
-                <img
-                  src="/album/photo2.jpg"
-                  alt="Масленичная программа в русском костюме"
-                  className={styles.smallPhotoImage}
-                />
-                <div className={styles.smallPhotoOverlay}>
-                  <div className={styles.smallPhotoText}>Масленица</div>
+              {/* Floating Card */}
+              <div className="absolute -bottom-6 -left-6 bg-white p-5 rounded-xl shadow-lg max-w-[200px]">
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
                 </div>
+                <p className="text-sm text-stone-600 leading-snug">
+                  «Лучший праздник для наших детей!»
+                </p>
+                <p className="text-xs text-stone-400 mt-2">
+                  — Анна П.
+                </p>
               </div>
 
-              <div className={styles.smallPhoto}>
-                <img
-                  src="/album/photo3.jpg"
-                  alt="Новогоднее поздравление со Снегурочкой"
-                  className={styles.smallPhotoImage}
-                />
-                <div className={styles.smallPhotoOverlay}>
-                  <div className={styles.smallPhotoText}>Новогодняя программа</div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.galleryFooter}>
-              <div className={styles.galleryStats}>
-                <div className={styles.stat}>
-                  <span className={styles.statNumber}>500+</span>
-                  <span className={styles.statLabel}>Праздников</span>
-                </div>
-                <div className={styles.stat}>
-                  <span className={styles.statNumber}>15</span>
-                  <span className={styles.statLabel}>Костюмов</span>
-                </div>
-              </div>
-              <div className={styles.galleryLink}>
-                <a href="/gallery" className={styles.viewAllLink}>
-                  Смотреть все фото →
-                </a>
-              </div>
+              {/* Accent Shape */}
+              <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-rose-800/20 rounded-full -z-10" />
             </div>
           </div>
         </div>
-      </div>
-
-      <div className={styles.scrollIndicator}>
-        <div className={styles.mouse}>
-          <div className={styles.wheel}></div>
-        </div>
-        <span>Листайте вниз</span>
       </div>
     </section>
   )
 }
-
-export default Hero
