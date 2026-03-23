@@ -27,17 +27,17 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="section-lg bg-stone-100">
+    <section className="section-lg bg-stone-50">
       <div className="container">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+          <p className="text-sm font-medium text-rose-700 mb-4 tracking-wide uppercase">
             Наши программы
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-stone-900">
             Выберите своё волшебство
           </h2>
-          <p className="text-lg text-stone-500">
+          <p className="text-lg text-stone-600">
             Каждая программа создана с любовью и вниманием к деталям.
             Профессиональные костюмы, интересные сценарии, индивидуальный подход.
           </p>
@@ -48,7 +48,7 @@ export default function Services() {
           {services.map((service) => (
             <article
               key={service.id}
-              className="group bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-shadow duration-300"
+              className="group bg-white rounded-xl overflow-hidden border-2 border-stone-300 shadow-md hover:shadow-xl hover:border-stone-400 transition-all duration-300"
             >
               {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -66,16 +66,16 @@ export default function Services() {
                 <h3 className="font-serif text-xl font-medium mb-2 text-stone-900">
                   {service.title}
                 </h3>
-                <p className="text-sm text-stone-500 mb-4 leading-relaxed">
+                <p className="text-sm text-stone-600 mb-4 leading-relaxed">
                   {service.description}
                 </p>
                 <div className="flex items-center justify-between">
                   <p className="text-lg font-medium text-stone-900">
-                    {service.price} <span className="text-sm text-stone-500">руб.</span>
+                    {service.price} <span className="text-sm text-stone-600">руб.</span>
                   </p>
                   <Link
                     href="/contacts"
-                    className="text-sm font-medium text-rose-800 hover:underline"
+                    className="text-sm font-medium text-rose-700 hover:text-rose-800 hover:underline"
                   >
                     Заказать
                   </Link>
@@ -93,7 +93,7 @@ export default function Services() {
           >
             Смотреть все программы
           </Link>
-          <p className="text-sm text-stone-500 mt-3">
+          <p className="text-sm text-stone-600 mt-3">
             Ещё 3 программы в каталоге
           </p>
         </div>

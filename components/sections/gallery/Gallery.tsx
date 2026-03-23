@@ -13,17 +13,17 @@ const galleryImages = [
 
 export default function Gallery() {
   return (
-    <section className="section-lg">
+    <section className="section-lg bg-stone-100">
       <div className="container">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+          <p className="text-sm font-medium text-rose-700 mb-4 tracking-wide uppercase">
             Галерея
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-stone-900">
             Наши праздники
           </h1>
-          <p className="text-lg text-stone-500">
+          <p className="text-lg text-stone-600">
             Посмотрите, как проходят наши мероприятия — море улыбок и радости
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function Gallery() {
           {galleryImages.map((image, index) => (
             <div
               key={image.id}
-              className={`group relative overflow-hidden rounded-xl bg-stone-100 border border-stone-200 ${
+              className={`group relative overflow-hidden rounded-xl bg-stone-200 border-2 border-stone-300 shadow-md ${
                 index === 0 || index === 5 ? 'col-span-2 row-span-2' : ''
               }`}
             >
@@ -58,7 +58,7 @@ export default function Gallery() {
 
         {/* CTA */}
         <div className="mt-12 text-center">
-          <p className="text-stone-500 mb-4">Хотите увидеть больше фото?</p>
+          <p className="text-stone-600 mb-4">Хотите увидеть больше фото?</p>
           <a
             href="https://vk.com/duetsnigirevs"
             target="_blank"
