@@ -96,34 +96,34 @@ export default function OrderForm() {
   }
 
   const inputClasses =
-    'w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-white text-[var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 focus:border-[var(--color-primary)] transition-colors'
-  const labelClasses = 'block text-sm font-medium text-[var(--color-foreground)] mb-2'
+    'w-full px-4 py-3 rounded-lg border border-stone-200 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-800/20 focus:border-rose-800 transition-colors'
+  const labelClasses = 'block text-sm font-medium text-stone-900 mb-2'
 
   return (
     <section className="section-lg">
       <div className="container">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
             Оформление заявки
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-stone-900">
             Заказать праздник
           </h1>
-          <p className="text-lg text-[var(--color-muted)]">
+          <p className="text-lg text-stone-500">
             Заполните форму, и мы свяжемся с вами в течение часа для уточнения деталей
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 sm:p-10 shadow-sm">
+          <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 sm:p-10 border border-stone-200 shadow-sm">
             {/* Contact Info */}
             <div className="mb-8">
-              <h3 className="font-serif text-xl font-medium mb-6">Контактные данные</h3>
+              <h3 className="font-serif text-xl font-medium mb-6 text-stone-900">Контактные данные</h3>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className={labelClasses}>
-                    Ваше имя <span className="text-[var(--color-primary)]">*</span>
+                    Ваше имя <span className="text-rose-800">*</span>
                   </label>
                   <input
                     type="text"
@@ -138,7 +138,7 @@ export default function OrderForm() {
                 </div>
                 <div>
                   <label htmlFor="phone" className={labelClasses}>
-                    Телефон <span className="text-[var(--color-primary)]">*</span>
+                    Телефон <span className="text-rose-800">*</span>
                   </label>
                   <input
                     type="tel"
@@ -156,11 +156,11 @@ export default function OrderForm() {
 
             {/* Event Details */}
             <div className="mb-8">
-              <h3 className="font-serif text-xl font-medium mb-6">Детали мероприятия</h3>
+              <h3 className="font-serif text-xl font-medium mb-6 text-stone-900">Детали мероприятия</h3>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="eventType" className={labelClasses}>
-                    Тип мероприятия <span className="text-[var(--color-primary)]">*</span>
+                    Тип мероприятия <span className="text-rose-800">*</span>
                   </label>
                   <select
                     id="eventType"
@@ -180,7 +180,7 @@ export default function OrderForm() {
                 </div>
                 <div>
                   <label htmlFor="eventDate" className={labelClasses}>
-                    Дата <span className="text-[var(--color-primary)]">*</span>
+                    Дата <span className="text-rose-800">*</span>
                   </label>
                   <input
                     type="date"
@@ -195,7 +195,7 @@ export default function OrderForm() {
                 </div>
                 <div>
                   <label htmlFor="eventTime" className={labelClasses}>
-                    Время начала <span className="text-[var(--color-primary)]">*</span>
+                    Время начала <span className="text-rose-800">*</span>
                   </label>
                   <input
                     type="time"
@@ -228,7 +228,7 @@ export default function OrderForm() {
             {/* Address */}
             <div className="mb-8">
               <label htmlFor="address" className={labelClasses}>
-                Адрес проведения <span className="text-[var(--color-primary)]">*</span>
+                Адрес проведения <span className="text-rose-800">*</span>
               </label>
               <input
                 type="text"
@@ -287,7 +287,7 @@ export default function OrderForm() {
 
           {/* Alternative Contact */}
           <div className="mt-8 text-center">
-            <p className="text-[var(--color-muted)] mb-4">Или свяжитесь напрямую:</p>
+            <p className="text-stone-500 mb-4">Или свяжитесь напрямую:</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="tel:+79058620690" className="btn btn-outline">
                 +7 905 862-06-90
@@ -296,7 +296,7 @@ export default function OrderForm() {
                 href="https://vk.com/duetsnigirevs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-primary)] hover:underline"
+                className="text-rose-800 hover:underline"
               >
                 Написать ВКонтакте
               </a>

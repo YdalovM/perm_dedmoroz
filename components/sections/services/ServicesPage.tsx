@@ -19,17 +19,17 @@ const features = [
 
 export default function ServicesPage() {
   return (
-    <section className="section-lg">
+    <section className="section-lg bg-stone-50">
       <div className="container">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
             Каталог программ
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-stone-900">
             Наши программы
           </h1>
-          <p className="text-lg text-[var(--color-muted)]">
+          <p className="text-lg text-stone-500">
             Выберите идеальную программу для вашего праздника. 
             Каждое представление создано с душой и адаптируется под возраст детей.
           </p>
@@ -40,7 +40,7 @@ export default function ServicesPage() {
           {SERVICES_CARD.map((service, index) => (
             <article
               key={index}
-              className="group bg-white rounded-xl overflow-hidden border border-[var(--color-border)] hover:shadow-lg transition-all duration-300"
+              className="group bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all duration-300"
             >
               {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-secondary)]">
@@ -54,19 +54,19 @@ export default function ServicesPage() {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="font-serif text-xl font-medium mb-2">
+                <h3 className="font-serif text-xl font-medium mb-2 text-stone-900">
                   {service.title}
                 </h3>
-                <p className="text-sm text-[var(--color-muted)] mb-4 leading-relaxed">
+                <p className="text-sm text-stone-500 mb-4 leading-relaxed">
                   {service.subtitle}
                 </p>
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
-                  <p className="text-lg font-medium">
+                <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+                  <p className="text-lg font-medium text-stone-900">
                     {service.price}
                   </p>
                   <Link
                     href="/contacts"
-                    className="text-sm font-medium text-[var(--color-primary)] hover:underline"
+                    className="text-sm font-medium text-rose-800 hover:underline"
                   >
                     Заказать
                   </Link>
@@ -77,20 +77,20 @@ export default function ServicesPage() {
         </div>
 
         {/* Features */}
-        <div className="bg-white rounded-2xl p-8 sm:p-12">
-          <h2 className="font-serif text-2xl font-medium mb-8 text-center">
+        <div className="bg-white rounded-2xl p-8 sm:p-12 border border-stone-200 shadow-sm">
+          <h2 className="font-serif text-2xl font-medium mb-8 text-center text-stone-900">
             Почему выбирают нас
           </h2>
           <div className="grid sm:grid-cols-3 gap-8">
             {features.map((feature, index) => (
               <div key={index} className="text-center">
-                <div className="w-12 h-12 rounded-full bg-[var(--color-secondary)] flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-6 h-6 text-[var(--color-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <div className="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6 text-rose-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-medium mb-2">{feature.title}</h3>
-                <p className="text-sm text-[var(--color-muted)]">{feature.description}</p>
+                <h3 className="font-medium mb-2 text-stone-900">{feature.title}</h3>
+                <p className="text-sm text-stone-500">{feature.description}</p>
               </div>
             ))}
           </div>

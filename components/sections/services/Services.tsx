@@ -27,7 +27,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="section-lg bg-white">
+    <section className="section-lg bg-stone-100">
       <div className="container">
         {/* Header */}
         <div className="max-w-2xl mb-16">
@@ -48,7 +48,7 @@ export default function Services() {
           {services.map((service) => (
             <article
               key={service.id}
-              className="group bg-stone-50 rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300"
+              className="group bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-shadow duration-300"
             >
               {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden">
