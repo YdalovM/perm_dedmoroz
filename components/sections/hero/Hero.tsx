@@ -9,26 +9,26 @@ export default function Hero() {
           {/* Content */}
           <div className="order-2 lg:order-1">
             <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
-              Аниматоры в Перми
+              Агентство праздников
             </p>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-6 text-stone-900">
-              Создаем праздники,
+              Дуэт Снигирёвых
               <br />
-              <span className="text-stone-500">которые помнят</span>
+              <span className="text-stone-500">11 лет в топе детских праздников</span>
             </h1>
 
             <p className="text-lg text-stone-600 leading-relaxed mb-8 max-w-lg">
-              Дуэт Снигиревых — профессиональные аниматоры с 11-летним опытом.
-              Дед Мороз и Снегурочка, детские дни рождения, корпоративы и
-              тематические программы.
+              Мы — Юлия и Павел. Более 11 лет мы дарим радость детям и взрослым, 
+              создаем праздники, которые запоминаются надолго. Программы для школьников, 
+              детского сада, выезды на дом.
             </p>
 
             {/* Stats */}
             <div className="flex items-center gap-8 mb-10">
               <div>
                 <p className="text-3xl font-serif font-medium text-stone-900">1000+</p>
-                <p className="text-sm text-stone-500">праздников</p>
+                <p className="text-sm text-stone-500">выездов</p>
               </div>
               <div className="w-px h-12 bg-stone-200" />
               <div>
@@ -37,8 +37,8 @@ export default function Hero() {
               </div>
               <div className="w-px h-12 bg-stone-200" />
               <div>
-                <p className="text-3xl font-serif font-medium text-stone-900">5.0</p>
-                <p className="text-sm text-stone-500">рейтинг</p>
+                <p className="text-3xl font-serif font-medium text-stone-900">200+</p>
+                <p className="text-sm text-stone-500">чел. на мероприятиях</p>
               </div>
             </div>
 

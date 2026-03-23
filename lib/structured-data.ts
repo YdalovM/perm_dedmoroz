@@ -1,11 +1,11 @@
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'Дуэт Снигиревых',
-  alternateName: 'Королевская Масленица',
+  name: 'Агентство праздников Дуэт Снигирёвых',
+  alternateName: 'Дуэт Снигирёвых',
   description:
-    'Профессиональные аниматоры в Перми. Детские праздники, корпоративы, новогодние программы с Дедом Морозом и Снегурочкой.',
-  url: 'https://dedmoroz-perm.ru',
+    'Семейный дуэт Снигирёвых — 11 лет в топе детских праздников. Дед Мороз и Снегурочка, Масленица, выпускные, неоновое шоу. Программы для школ, детских садов по всему краю.',
+  url: 'https://prazdnikiperm.ru',
   telephone: '+79058620690',
   email: 'info@dedmoroz-perm.ru',
   address: {
@@ -32,31 +32,39 @@ export const organizationSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Услуги аниматоров',
+    name: 'Услуги агентства праздников',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Детский день рождения',
+          name: 'Дед Мороз и Снегурочка',
           description:
-            'Анимационная программа для детского дня рождения с играми, конкурсами и подарками',
+            'Выездные программы как к детям, так и к взрослым. От сказки у елки до корпоративов',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Новогодняя программа',
-          description: 'Дед Мороз и Снегурочка на дом с новогодней программой и подарками',
+          name: 'Масленичные гуляния',
+          description: 'Авторские сценарии с народными играми на сплочение коллектива',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Корпоративные мероприятия',
-          description: 'Организация корпоративных праздников и тимбилдингов',
+          name: 'Выпускные и квесты',
+          description: 'Квесты, игротеки, муз.программы для школьников и детских садов',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Неоновое шоу',
+          description: 'Лазер, неон, дым-машина, неоновый грим и интерактивная фотозона',
         },
       },
     ],
@@ -94,7 +102,7 @@ export const serviceSchema = (service: {
   description: service.description,
   provider: {
     '@type': 'LocalBusiness',
-    name: 'Дуэт Снигиревых',
+    name: 'Агентство праздников Дуэт Снигирёвых',
   },
   areaServed: {
     '@type': 'City',

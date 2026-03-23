@@ -5,7 +5,7 @@ import { Team, Reviews, Contacts } from '@/components/sections'
 export const metadata: Metadata = {
   title: 'О нас',
   description:
-    'Познакомьтесь с Дуэтом Снигиревых — профессиональными аниматорами с 11-летним опытом. Более 1000 проведенных праздников в Перми.',
+    'Познакомьтесь с семейным Дуэтом Снигирёвых — Юлия и Павел. 11 лет в топе детских праздников, тысячи успешных выездов по всему Пермскому краю.',
 }
 
 export default function AboutPage() {

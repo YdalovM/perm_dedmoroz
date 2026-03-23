@@ -1,11 +1,11 @@
 import Link from 'next/link'
 
 const services = [
-  'Новогодние программы',
-  'Дни рождения',
-  'Корпоративы',
-  'Масленица',
-  'Выпускные',
+  'Дед Мороз и Снегурочка',
+  'Масленичные гуляния',
+  'Выпускные и квесты',
+  'Неоновое шоу',
+  'Шоу мыльных пузырей',
 ]
 
 const navigation = [
@@ -24,10 +24,10 @@ export default function Footer() {
         <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <h3 className="font-serif text-2xl mb-4">Дуэт Снигиревых</h3>
+            <h3 className="font-serif text-2xl mb-4">Дуэт Снигирёвых</h3>
             <p className="text-white/60 text-sm leading-relaxed mb-6">
-              Профессиональные аниматоры в Перми. 
-              Создаем незабываемые праздники для детей и взрослых уже 11 лет.
+              Агентство праздников. Семейный дуэт — 11 лет дарим радость детям и взрослым. 
+              Программы для школ, детских садов, выезды на дом по всему краю.
             </p>
             <div className="flex items-center gap-3 text-sm">
               <span className="w-2 h-2 rounded-full bg-green-400" />
@@ -103,10 +103,10 @@ export default function Footer() {
         {/* Bottom */}
         <div className="py-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/40">
-            © {new Date().getFullYear()} Дуэт Снигиревых. Все права защищены.
+            © {new Date().getFullYear()} Агентство праздников Дуэт Снигирёвых. Все права защищены.
           </p>
           <p className="text-sm text-white/40">
-            Аниматоры в Перми
+            Детские праздники в Перми и крае
           </p>
         </div>
       </div>

@@ -49,7 +49,7 @@ export default function Header() {
           className="font-serif text-xl font-medium tracking-tight text-stone-900"
           onClick={() => setIsOpen(false)}
         >
-          Дуэт Снигиревых
+          Дуэт Снигирёвых
         </Link>
 
         {/* Desktop Navigation */}
