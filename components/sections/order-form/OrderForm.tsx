@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 
-const API_URL = 'https://permdedmoroz-production.up.railway.app/api/orders'
+import { ORDER_API_URL } from '@/lib/site'
 
 interface OrderFormData {
   clientName: string
@@ -64,7 +64,7 @@ export default function OrderForm() {
         Object.entries(formData).filter(([, v]) => v !== '' && v !== undefined && v !== null)
       )
 
-      const response = await fetch(API_URL, {
+      const response = await fetch(ORDER_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

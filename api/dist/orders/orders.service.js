@@ -11,22 +11,85 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
+var OrdersService_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OrdersService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const order_entity_1 = require("./entities/order.entity");
-let OrdersService = class OrdersService {
+const EVENT_TYPE_LABELS = {
+    birthday: 'День рождения',
+    'new-year': 'Новогодняя программа',
+    corporate: 'Корпоратив',
+    maslenitsa: 'Масленица',
+    graduation: 'Выпускной',
+    other: 'Другое',
+};
+let OrdersService = OrdersService_1 = class OrdersService {
     constructor(ordersRepository) {
         this.ordersRepository = ordersRepository;
+        this.logger = new common_1.Logger(OrdersService_1.name);
+    }
+    async sendMaxNotification(order) {
+        const token = process.env.MAX_BOT_TOKEN?.trim();
+        const chatId = process.env.MAX_CHAT_ID?.trim();
+        if (!token || !chatId) {
+            this.logger.warn('MAX_BOT_TOKEN или MAX_CHAT_ID не заданы — уведомление пропущено');
+            return;
+        }
+        const eventDate = order.eventDate
+            ? new Date(order.eventDate).toLocaleDateString('ru-RU')
+            : '—';
+        const text = [
+            '📋 **Новая заявка с сайта!**',
+            '',
+            `👤 **Имя:** ${order.clientName}`,
+            `📞 **Телефон:** ${order.clientPhone}`,
+            `🎉 **Тип:** ${EVENT_TYPE_LABELS[order.eventType] ?? order.eventType}`,
+            `📅 **Дата:** ${eventDate} в ${order.eventTime}`,
+            `📍 **Адрес:** ${order.eventAddress}`,
+            order.guestCount ? `👥 **Гостей:** ${order.guestCount}` : '',
+            order.specialRequests ? `💬 **Пожелания:** ${order.specialRequests}` : '',
+        ]
+            .filter(Boolean)
+            .join('\n');
+        const chat_id = /^-?\d+$/.test(chatId) ? Number(chatId) : chatId;
+        const auth = token.toLowerCase().startsWith('bearer ') || process.env.MAX_AUTH_RAW === '1'
+            ? token
+            : `Bearer ${token}`;
+        try {
+            const res = await fetch('https://platform-api.max.ru/messages', {
+                method: 'POST',
+                headers: {
+                    Authorization: auth,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id,
+                    text,
+                    format: 'markdown',
+                }),
+            });
+            const bodyText = await res.text();
+            if (!res.ok) {
+                this.logger.error(`Max API ${res.status}: ${bodyText}`);
+                return;
+            }
+            this.logger.log(`Уведомление Max отправлено в chat_id=${chatId}`);
+        }
+        catch (err) {
+            this.logger.error('Ошибка отправки в Max:', err);
+        }
     }
     async create(createOrderDto) {
         const order = this.ordersRepository.create({
             ...createOrderDto,
             eventDate: new Date(createOrderDto.eventDate),
         });
-        return this.ordersRepository.save(order);
+        const saved = await this.ordersRepository.save(order);
+        this.sendMaxNotification(saved).catch(() => null);
+        return saved;
     }
     async findAll(status) {
         const where = status ? { status } : {};
@@ -82,7 +145,7 @@ let OrdersService = class OrdersService {
     }
 };
 exports.OrdersService = OrdersService;
-exports.OrdersService = OrdersService = __decorate([
+exports.OrdersService = OrdersService = OrdersService_1 = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(order_entity_1.Order)),
     __metadata("design:paramtypes", [typeorm_2.Repository])

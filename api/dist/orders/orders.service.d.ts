@@ -3,7 +3,9 @@ import { Order, OrderStatus } from './entities/order.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
 export declare class OrdersService {
     private ordersRepository;
+    private readonly logger;
     constructor(ordersRepository: Repository<Order>);
+    private sendMaxNotification;
     create(createOrderDto: CreateOrderDto): Promise<Order>;
     findAll(status?: OrderStatus): Promise<Order[]>;
     findOne(id: string): Promise<Order>;

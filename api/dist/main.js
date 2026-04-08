@@ -10,7 +10,12 @@ async function bootstrap() {
     const port = configService.get('PORT') || 3001;
     const frontendUrl = configService.get('FRONTEND_URL') || 'http://localhost:3000';
     app.enableCors({
-        origin: [frontendUrl, 'http://localhost:3000'],
+        origin: [
+            frontendUrl,
+            'http://localhost:3000',
+            'https://prazdnikiperm.ru',
+            'https://www.prazdnikiperm.ru',
+        ],
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
         credentials: true,
     });
