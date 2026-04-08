@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/lib/site'
+
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -5,7 +7,7 @@ export const organizationSchema = {
   alternateName: 'Королевская Масленица',
   description:
     'Профессиональные аниматоры в Перми. Детские праздники, корпоративы, новогодние программы с Дедом Морозом и Снегурочкой.',
-  url: 'https://prazdnikiperm.ru',
+  url: SITE_URL,
   telephone: '+79058620690',
   email: 'info@prazdnikiperm.ru',
   address: {

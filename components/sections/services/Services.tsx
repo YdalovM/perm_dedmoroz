@@ -7,21 +7,21 @@ const services = [
     title: 'Новогодние программы',
     description: 'Дед Мороз и Снегурочка с интерактивной программой, играми и подарками',
     price: 'от 3 000',
-    image: '/album/photo7.jpg',
+    image: '/album/photo7.webp',
   },
   {
     id: 2,
     title: 'Детские дни рождения',
     description: 'Яркий праздник с любимыми персонажами, конкурсами и сюрпризами',
     price: 'от 5 000',
-    image: '/album/photo5.jpg',
+    image: '/album/photo5.webp',
   },
   {
     id: 3,
     title: 'Масленичные гуляния',
     description: 'Народные забавы, хороводы, блины и проводы зимы в русских традициях',
     price: 'от 9 500',
-    image: '/album/photo2.jpg',
+    image: '/album/photo2.webp',
   },
 ]
 

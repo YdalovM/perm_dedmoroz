@@ -12,7 +12,12 @@ async function bootstrap() {
 
   // CORS для фронтенда
   app.enableCors({
-    origin: [frontendUrl, 'http://localhost:3000'],
+    origin: [
+      frontendUrl,
+      'http://localhost:3000',
+      'https://prazdnikiperm.ru',
+      'https://www.prazdnikiperm.ru',
+    ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     credentials: true,
   })

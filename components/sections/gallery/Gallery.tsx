@@ -1,14 +1,14 @@
 import Image from 'next/image'
 
 const galleryImages = [
-  { id: 1, src: '/album/photo1.jpg', alt: 'Дед Мороз и Снегурочка - новогодняя программа', title: 'Новогодняя пара' },
-  { id: 2, src: '/album/photo2.jpg', alt: 'Масленичная программа в русском костюме', title: 'Масленица' },
-  { id: 3, src: '/album/photo3.jpg', alt: 'Снегурочка - праздничное поздравление', title: 'Новогоднее поздравление' },
-  { id: 4, src: '/album/photo4.jpg', alt: 'Дед Мороз и Снегурочка у елки', title: 'Чтение писем' },
-  { id: 5, src: '/album/photo5.jpg', alt: 'Детская программа с медведем', title: 'Детский праздник' },
-  { id: 6, src: '/album/photo6.jpg', alt: 'Праздничное мероприятие', title: 'Праздничная программа' },
-  { id: 7, src: '/album/photo7.jpg', alt: 'Новогодние поздравления', title: 'Поздравления' },
-  { id: 8, src: '/album/photo8.jpg', alt: 'Снегурочка в белом костюме', title: 'Зимняя сказка' },
+  { id: 1, src: '/album/photo1.webp', alt: 'Дед Мороз и Снегурочка - новогодняя программа', title: 'Новогодняя пара' },
+  { id: 2, src: '/album/photo2.webp', alt: 'Масленичная программа в русском костюме', title: 'Масленица' },
+  { id: 3, src: '/album/photo3.webp', alt: 'Снегурочка - праздничное поздравление', title: 'Новогоднее поздравление' },
+  { id: 4, src: '/album/photo4.webp', alt: 'Дед Мороз и Снегурочка у елки', title: 'Чтение писем' },
+  { id: 5, src: '/album/photo5.webp', alt: 'Детская программа с медведем', title: 'Детский праздник' },
+  { id: 6, src: '/album/photo6.webp', alt: 'Праздничное мероприятие', title: 'Праздничная программа' },
+  { id: 7, src: '/album/photo7.webp', alt: 'Новогодние поздравления', title: 'Поздравления' },
+  { id: 8, src: '/album/photo8.webp', alt: 'Снегурочка в белом костюме', title: 'Зимняя сказка' },
 ]
 
 export default function Gallery() {

@@ -1,16 +1,68 @@
-import { Injectable, NotFoundException } from '@nestjs/common'
+import { Injectable, NotFoundException, Logger } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 
 import { Order, OrderStatus } from './entities/order.entity'
 import { CreateOrderDto } from './dto/create-order.dto'
 
+const EVENT_TYPE_LABELS: Record<string, string> = {
+  birthday: 'День рождения',
+  'new-year': 'Новогодняя программа',
+  corporate: 'Корпоратив',
+  maslenitsa: 'Масленица',
+  graduation: 'Выпускной',
+  other: 'Другое',
+}
+
 @Injectable()
 export class OrdersService {
+  private readonly logger = new Logger(OrdersService.name)
+
   constructor(
     @InjectRepository(Order)
     private ordersRepository: Repository<Order>
   ) {}
+
+  private async sendMaxNotification(order: Order): Promise<void> {
+    const token = process.env.MAX_BOT_TOKEN
+    const chatId = process.env.MAX_CHAT_ID
+
+    if (!token || !chatId) {
+      this.logger.warn('MAX_BOT_TOKEN или MAX_CHAT_ID не заданы — уведомление пропущено')
+      return
+    }
+
+    const eventDate = order.eventDate
+      ? new Date(order.eventDate).toLocaleDateString('ru-RU')
+      : '—'
+
+    const text = [
+      '📋 *Новая заявка с сайта!*',
+      '',
+      `👤 *Имя:* ${order.clientName}`,
+      `📞 *Телефон:* ${order.clientPhone}`,
+      `🎉 *Тип:* ${EVENT_TYPE_LABELS[order.eventType] ?? order.eventType}`,
+      `📅 *Дата:* ${eventDate} в ${order.eventTime}`,
+      `📍 *Адрес:* ${order.eventAddress}`,
+      order.guestCount ? `👥 *Гостей:* ${order.guestCount}` : '',
+      order.specialRequests ? `💬 *Пожелания:* ${order.specialRequests}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+
+    try {
+      const res = await fetch(`https://botapi.max.ru/sendMessage?access_token=${token}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: Number(chatId), text }),
+      })
+      if (!res.ok) {
+        this.logger.error(`Max API вернул ${res.status}: ${await res.text()}`)
+      }
+    } catch (err) {
+      this.logger.error('Ошибка отправки в Max:', err)
+    }
+  }
 
   async create(createOrderDto: CreateOrderDto): Promise<Order> {
     const order = this.ordersRepository.create({
@@ -18,7 +70,11 @@ export class OrdersService {
       eventDate: new Date(createOrderDto.eventDate),
     })
 
-    return this.ordersRepository.save(order)
+    const saved = await this.ordersRepository.save(order)
+
+    this.sendMaxNotification(saved).catch(() => null)
+
+    return saved
   }
 
   async findAll(status?: OrderStatus): Promise<Order[]> {

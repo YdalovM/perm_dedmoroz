@@ -1,9 +1,7 @@
-import styles from './styles.module.scss'
-
-export default function Landmark() {
+export default function Fact() {
   return (
-    <section className={styles.landmark}>
-      <div className={styles.landmark__container}>Цифры и факты</div>
+    <section className="section-lg">
+      <div className="container">Цифры и факты</div>
     </section>
   )
 }

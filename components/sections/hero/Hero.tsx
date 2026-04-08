@@ -59,7 +59,7 @@ export default function Hero() {
               {/* Main Image */}
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100">
                 <Image
-                  src="/album/photo7.jpg"
+                  src="/album/photo7.webp"
                   alt="Дед Мороз и Снегурочка - Дуэт Снигиревых"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

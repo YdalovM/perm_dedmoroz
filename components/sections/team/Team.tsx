@@ -88,7 +88,7 @@ export default function Team() {
           </div>
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--color-secondary)]">
             <Image
-              src="/album/photo4.jpg"
+              src="/album/photo4.webp"
               alt="Дуэт Снигиревых"
               fill
               className="object-cover"

@@ -1,9 +1,7 @@
-import styles from './styles.module.scss'
-
 export default function Landmark() {
   return (
-    <section className={styles.landmark}>
-      <div className={styles.landmark__container}>орентиры и стандарты</div>
+    <section className="section-lg">
+      <div className="container">Ориентиры и стандарты</div>
     </section>
   )
 }

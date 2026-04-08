@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { organizationSchema } from '@/lib/structured-data'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const inter = Inter({
@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://prazdnikiperm.ru'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Дуэт Снигиревых - Аниматоры в Перми | Детские праздники',
     template: '%s | Дуэт Снигиревых',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: 'https://prazdnikiperm.ru',
+    url: SITE_URL,
     siteName: 'Дуэт Снигиревых',
     title: 'Дуэт Снигиревых - Аниматоры в Перми',
     description: 'Профессиональные аниматоры для детских праздников в Перми.',
@@ -83,7 +83,6 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
-        <SpeedInsights />
       </body>
     </html>
   )
