@@ -18,7 +18,7 @@
     "test:watch": "vitest --watch",
     "type-check": "tsc --noEmit",
     "analyze": "cross-env ANALYZE=true next build",
-    "prepare": "husky install",
+    "prepare": "node scripts/prepare.mjs",
     "check": "node scripts/check-project.js"
   },
   "dependencies": {
