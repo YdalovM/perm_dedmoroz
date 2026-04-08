@@ -5,9 +5,9 @@ export const organizationSchema = {
   alternateName: 'Королевская Масленица',
   description:
     'Профессиональные аниматоры в Перми. Детские праздники, корпоративы, новогодние программы с Дедом Морозом и Снегурочкой.',
-  url: 'https://dedmoroz-perm.ru',
+  url: 'https://prazdnikiperm.ru',
   telephone: '+79058620690',
-  email: 'info@dedmoroz-perm.ru',
+  email: 'info@prazdnikiperm.ru',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Пермь',

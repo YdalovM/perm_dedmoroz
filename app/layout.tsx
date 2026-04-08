@@ -4,12 +4,12 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { organizationSchema } from '@/lib/structured-data'
 import './globals.css'
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-inter',
 })
 
-const playfair = Playfair_Display({ 
+const playfair = Playfair_Display({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-playfair',
 })
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description: 'Профессиональные аниматоры для детских праздников в Перми.',
     images: [
       {
-        url: '/og-animators-perm.jpg',
+        url: '/og-animators-perm.png',
         width: 1200,
         height: 630,
         alt: 'Дуэт Снигиревых - Аниматоры в Перми',
