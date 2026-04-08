@@ -14,6 +14,19 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
   other: 'Другое',
 }
 
+/** Убирает случайные кавычки из значений в Railway / .env */
+function cleanEnvValue(value: string | undefined): string | undefined {
+  if (value == null) return undefined
+  let v = value.trim()
+  while (
+    (v.startsWith('"') && v.endsWith('"')) ||
+    (v.startsWith("'") && v.endsWith("'"))
+  ) {
+    v = v.slice(1, -1).trim()
+  }
+  return v.length > 0 ? v : undefined
+}
+
 @Injectable()
 export class OrdersService {
   private readonly logger = new Logger(OrdersService.name)
@@ -24,11 +37,16 @@ export class OrdersService {
   ) {}
 
   private async sendMaxNotification(order: Order): Promise<void> {
-    const token = process.env.MAX_BOT_TOKEN?.trim()
-    const chatId = process.env.MAX_CHAT_ID?.trim()
+    const token = cleanEnvValue(process.env.MAX_BOT_TOKEN)
+    const chatId = cleanEnvValue(process.env.MAX_CHAT_ID)
 
     if (!token || !chatId) {
       this.logger.warn('MAX_BOT_TOKEN или MAX_CHAT_ID не заданы — уведомление пропущено')
+      return
+    }
+
+    if (!/^-?\d+$/.test(chatId)) {
+      this.logger.error(`MAX_CHAT_ID должен быть числом (как в /updates), сейчас: ${chatId}`)
       return
     }
 
@@ -37,46 +55,43 @@ export class OrdersService {
       : '—'
 
     const text = [
-      '📋 **Новая заявка с сайта!**',
+      '📋 Новая заявка с сайта!',
       '',
-      `👤 **Имя:** ${order.clientName}`,
-      `📞 **Телефон:** ${order.clientPhone}`,
-      `🎉 **Тип:** ${EVENT_TYPE_LABELS[order.eventType] ?? order.eventType}`,
-      `📅 **Дата:** ${eventDate} в ${order.eventTime}`,
-      `📍 **Адрес:** ${order.eventAddress}`,
-      order.guestCount ? `👥 **Гостей:** ${order.guestCount}` : '',
-      order.specialRequests ? `💬 **Пожелания:** ${order.specialRequests}` : '',
+      `Имя: ${order.clientName}`,
+      `Телефон: ${order.clientPhone}`,
+      `Тип: ${EVENT_TYPE_LABELS[order.eventType] ?? order.eventType}`,
+      `Дата: ${eventDate} в ${order.eventTime}`,
+      `Адрес: ${order.eventAddress}`,
+      order.guestCount ? `Гостей: ${order.guestCount}` : '',
+      order.specialRequests ? `Пожелания: ${order.specialRequests}` : '',
     ]
       .filter(Boolean)
       .join('\n')
 
-    const chat_id = /^-?\d+$/.test(chatId) ? Number(chatId) : chatId
-    const auth =
-      token.toLowerCase().startsWith('bearer ') || process.env.MAX_AUTH_RAW === '1'
-        ? token
-        : `Bearer ${token}`
+    // Как в рабочем curl к /updates: токен без префикса Bearer. Нужен Bearer — MAX_USE_BEARER_AUTH=1
+    const useBearer = process.env.MAX_USE_BEARER_AUTH === '1'
+    const bare = token.replace(/^bearer\s+/i, '')
+    const authorization = useBearer || /^bearer\s+/i.test(token) ? `Bearer ${bare}` : token
+
+    const url = `https://platform-api.max.ru/messages?chat_id=${encodeURIComponent(chatId)}`
 
     try {
-      const res = await fetch('https://platform-api.max.ru/messages', {
+      const res = await fetch(url, {
         method: 'POST',
         headers: {
-          Authorization: auth,
+          Authorization: authorization,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          chat_id,
-          text,
-          format: 'markdown',
-        }),
+        body: JSON.stringify({ text }),
       })
       const bodyText = await res.text()
       if (!res.ok) {
-        this.logger.error(`Max API ${res.status}: ${bodyText}`)
+        this.logger.error(`Max API POST /messages ${res.status}: ${bodyText}`)
         return
       }
-      this.logger.log(`Уведомление Max отправлено в chat_id=${chatId}`)
+      this.logger.log(`Max: сообщение отправлено в chat_id=${chatId}, ответ: ${bodyText.slice(0, 300)}`)
     } catch (err) {
-      this.logger.error('Ошибка отправки в Max:', err)
+      this.logger.error('Ошибка сети при отправке в Max:', err)
     }
   }
 
@@ -88,7 +103,9 @@ export class OrdersService {
 
     const saved = await this.ordersRepository.save(order)
 
-    this.sendMaxNotification(saved).catch(() => null)
+    void this.sendMaxNotification(saved).catch((err) => {
+      this.logger.error('sendMaxNotification:', err)
+    })
 
     return saved
   }
