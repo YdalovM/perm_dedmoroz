@@ -73,6 +73,7 @@ export default function RootLayout({
         <link rel="icon" href="/duet_logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/duet_logo.png" />
         <meta name="theme-color" content="#faf8f5" />
+        <meta name="yandex-verification" content="43752140ac34fd9d" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
