@@ -60,6 +60,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/duet_logo.png', type: 'image/png' },
+    ],
+    apple: '/duet_logo.png',
+  },
 }
 
 export default function RootLayout({
@@ -70,8 +77,6 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${inter.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <head>
-        <link rel="icon" href="/duet_logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/duet_logo.png" />
         <meta name="theme-color" content="#faf8f5" />
         <meta name="yandex-verification" content="43752140ac34fd9d" />
         <script

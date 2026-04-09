@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "optimize-images": "node scripts/optimize-images.mjs",
-    "prebuild": "node scripts/optimize-images.mjs",
+    "prebuild": "node scripts/optimize-images.mjs && node scripts/generate-favicon.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --fix",
