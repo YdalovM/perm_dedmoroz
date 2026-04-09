@@ -1,6 +1,7 @@
 /**
- * Генерирует WebP из JPEG в public/album (до сборки).
- * Исходники .jpg не трогает; при изменении фото перезапустите: yarn optimize-images
+ * Опционально: JPEG/PNG в public/album → WebP (до сборки).
+ * Если в album только .webp — шаг ничего не делает (тишина в логах).
+ * Ручной запуск: yarn optimize-images
  */
 import fs from 'fs'
 import path from 'path'
@@ -10,6 +11,7 @@ import sharp from 'sharp'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const albumDir = path.join(__dirname, '..', 'public', 'album')
 const MAX_WIDTH = 1600
+const SOURCE_RE = /\.(jpe?g|png)$/i
 
 async function main() {
   if (!fs.existsSync(albumDir)) {
@@ -17,14 +19,13 @@ async function main() {
     return
   }
 
-  const files = fs.readdirSync(albumDir).filter((f) => /\.jpe?g$/i.test(f))
+  const files = fs.readdirSync(albumDir).filter((f) => SOURCE_RE.test(f))
   if (files.length === 0) {
-    console.warn('[optimize-images] В album нет .jpg — пропуск.')
     return
   }
 
   for (const file of files) {
-    const base = file.replace(/\.jpe?g$/i, '')
+    const base = file.replace(SOURCE_RE, '')
     const inputPath = path.join(albumDir, file)
     const outputPath = path.join(albumDir, `${base}.webp`)
 
