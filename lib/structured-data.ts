@@ -1,15 +1,16 @@
-import { SITE_URL } from '@/lib/site'
+import { siteContent } from '@/content/site'
+import { getSiteUrl } from '@/lib/site'
 
-export const organizationSchema = {
+export function getOrganizationSchema() {
+  return {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'Дуэт Снигиревых',
-  alternateName: 'Королевская Масленица',
-  description:
-    'Профессиональные аниматоры в Перми. Детские праздники, корпоративы, новогодние программы с Дедом Морозом и Снегурочкой.',
-  url: SITE_URL,
-  telephone: '+79058620690',
-  email: 'info@prazdnikiperm.ru',
+  name: siteContent.shortName,
+  alternateName: siteContent.alternateName,
+  description: siteContent.organizationDescription,
+  url: getSiteUrl(),
+  telephone: siteContent.contact.phoneTel,
+  email: siteContent.contact.email,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Пермь',
@@ -34,7 +35,7 @@ export const organizationSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Услуги аниматоров',
+    name: siteContent.offerCatalogName,
     itemListElement: [
       {
         '@type': 'Offer',
@@ -70,7 +71,8 @@ export const organizationSchema = {
     bestRating: '5',
     worstRating: '1',
   },
-  sameAs: ['https://vk.com/duetsnigirevs'],
+  sameAs: [siteContent.contact.vkUrl],
+  }
 }
 
 export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
@@ -96,7 +98,7 @@ export const serviceSchema = (service: {
   description: service.description,
   provider: {
     '@type': 'LocalBusiness',
-    name: 'Дуэт Снигиревых',
+    name: siteContent.shortName,
   },
   areaServed: {
     '@type': 'City',

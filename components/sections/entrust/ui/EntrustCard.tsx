@@ -1,4 +1,4 @@
-export default function EnstrustCard() {
+export default function EntrustCard() {
   return (
     <div className="flex flex-col items-center gap-4 flex-1">
       <div className="flex items-center justify-center bg-stone-100 w-16 aspect-square rounded-2xl border border-stone-200 text-2xl">

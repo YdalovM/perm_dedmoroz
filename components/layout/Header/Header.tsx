@@ -2,14 +2,9 @@
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
+import { siteContent } from '@/content/site'
 
-const navLinks = [
-  { href: '/', label: 'Главная' },
-  { href: '/services', label: 'Услуги' },
-  { href: '/gallery', label: 'Галерея' },
-  { href: '/about', label: 'О нас' },
-  { href: '/contacts', label: 'Контакты' },
-]
+const { navLinks, shortName, contact, cta } = siteContent
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -36,49 +31,45 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-[var(--dl-header-border)] transition-all duration-300 ${
         isScrolled
-          ? 'bg-stone-50/95 backdrop-blur-sm shadow-sm'
-          : 'bg-transparent'
+          ? 'header-shell-scrolled dl-header-neon'
+          : 'header-shell'
       }`}
     >
       <div className="container flex items-center justify-between h-20">
-        {/* Logo */}
         <Link
           href="/"
-          className="font-serif text-xl font-medium tracking-tight text-stone-900"
+          className="font-serif text-xl font-medium tracking-tight text-[var(--dl-gold-bright)] dl-text-neon-gold-bright"
           onClick={() => setIsOpen(false)}
         >
-          Дуэт Снигиревых
+          {shortName}
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-stone-500 hover:text-stone-900 transition-colors"
+              className="text-sm text-stone-600 hover:text-stone-950 transition-colors"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-3">
           <a
-            href="tel:+79058620690"
-            className="text-sm font-medium text-stone-900 hover:text-rose-800 transition-colors"
+            href={`tel:${contact.phoneTel}`}
+            className="inline-flex items-center rounded-full bg-[var(--dl-accent)] px-4 py-2.5 text-sm font-medium text-white shadow-[0_2px_14px_rgba(198,40,40,0.38)] transition hover:bg-[var(--dl-accent-hover)]"
           >
-            +7 905 862-06-90
+            {contact.phoneDisplay}
           </a>
-          <Link href="/contacts" className="btn btn-primary text-sm py-2.5 px-5">
-            Заказать
+          <Link href="/contacts" className="btn btn-outline text-sm py-2.5 px-5 min-h-0">
+            {cta.order}
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           className="md:hidden relative w-10 h-10 flex items-center justify-center"
           onClick={() => setIsOpen(!isOpen)}
@@ -87,17 +78,17 @@ export default function Header() {
         >
           <div className="flex flex-col gap-1.5">
             <span
-              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+              className={`block w-6 h-0.5 bg-stone-600 transition-all duration-300 ${
                 isOpen ? 'rotate-45 translate-y-2' : ''
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+              className={`block w-6 h-0.5 bg-stone-600 transition-all duration-300 ${
                 isOpen ? 'opacity-0' : ''
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-stone-900 transition-all duration-300 ${
+              className={`block w-6 h-0.5 bg-stone-600 transition-all duration-300 ${
                 isOpen ? '-rotate-45 -translate-y-2' : ''
               }`}
             />
@@ -105,9 +96,8 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <div
-        className={`fixed inset-0 top-20 bg-stone-50 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 top-20 bg-[var(--dl-page)] transition-all duration-300 md:hidden ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
       >
@@ -124,7 +114,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="block py-4 text-2xl font-serif text-stone-900 border-b border-stone-200 hover:text-rose-800 transition-colors"
+                  className="block py-4 text-2xl font-serif text-stone-800 border-b border-[var(--dl-border)] hover:text-[var(--dl-gold-bright)] transition-colors dl-hover-neon-gold"
                 >
                   {link.label}
                 </Link>
@@ -139,17 +129,17 @@ export default function Header() {
             style={{ transitionDelay: isOpen ? '250ms' : '0ms' }}
           >
             <a
-              href="tel:+79058620690"
-              className="block text-xl font-medium text-stone-900 mb-4"
+              href={`tel:${contact.phoneTel}`}
+              className="mb-4 inline-flex w-full items-center justify-center rounded-full bg-[var(--dl-accent)] px-4 py-3 text-lg font-medium text-white"
             >
-              +7 905 862-06-90
+              {contact.phoneDisplay}
             </a>
             <Link
               href="/contacts"
               onClick={() => setIsOpen(false)}
-              className="btn btn-primary w-full"
+              className="btn btn-outline w-full"
             >
-              Заказать праздник
+              {cta.orderParty}
             </Link>
           </div>
         </nav>

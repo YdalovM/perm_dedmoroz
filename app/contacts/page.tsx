@@ -1,37 +1,34 @@
 import { Metadata } from 'next'
 import { PageLayout } from '@/components/layout'
 import OrderForm from '@/components/sections/order-form/OrderForm'
-import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
-import { SITE_URL } from '@/lib/site'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { siteContent } from '@/content/site'
+import { getSiteUrl } from '@/lib/site'
 import { buildSocialMetadata } from '@/lib/social-metadata'
 
-const title = 'Заказать аниматоров'
-const description =
-  'Закажите аниматоров в Перми онлайн! Простая форма заказа, быстрый отклик в течение часа.'
+const { title, description } = siteContent.pages.contacts
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: {
-    canonical: `${SITE_URL}/contacts`,
+    canonical: `${getSiteUrl()}/contacts`,
   },
   ...buildSocialMetadata({ titleSegment: title, description, path: '/contacts' }),
 }
 
 export default function ContactsPage() {
   return (
-    <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: 'Главная', path: '/' },
-          { name: 'Контакты', path: '/contacts' },
-        ]}
-      />
-      <PageLayout>
+    <PageLayout>
       <div className="pt-20">
+        <Breadcrumbs
+          items={[
+            { name: 'Главная', path: '/' },
+            { name: 'Контакты', path: '/contacts' },
+          ]}
+        />
         <OrderForm />
       </div>
     </PageLayout>
-    </>
   )
 }

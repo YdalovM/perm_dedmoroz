@@ -21,6 +21,9 @@
 # production
 /build
 
+# Nest API (собирается в api/dist при деплое)
+api/dist/
+
 # misc
 .DS_Store
 *.pem

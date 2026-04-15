@@ -1,8 +1,16 @@
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
-import { organizationSchema } from '@/lib/structured-data'
-import { SITE_URL } from '@/lib/site'
+import { YandexMetrika } from '@/components/analytics/YandexMetrika'
+import { siteContent } from '@/content/site'
+import { getOrganizationSchema } from '@/lib/structured-data'
+import { getSiteUrl } from '@/lib/site'
 import './globals.css'
+
+const siteUrl = getSiteUrl()
+
+/** Яндекс.Вебмастер: метатег `yandex-verification` (как в med_calcul). */
+const yandexVerification =
+  process.env.NEXT_PUBLIC_YANDEX_VERIFICATION ?? '43752140ac34fd9d'
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -15,24 +23,15 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'Дуэт Снигиревых - Аниматоры в Перми | Детские праздники',
-    template: '%s | Дуэт Снигиревых',
+    default: siteContent.title.default,
+    template: siteContent.title.template,
   },
-  description:
-    'Профессиональные аниматоры в Перми. Дед Мороз и Снегурочка, детские дни рождения, корпоративы, тематические программы. 11 лет опыта, 1000+ праздников.',
-  keywords: [
-    'аниматоры Пермь',
-    'детские праздники Пермь',
-    'дед мороз Пермь',
-    'снегурочка Пермь',
-    'день рождения ребенка',
-    'корпоратив Пермь',
-    'дуэт снигиревых',
-  ],
-  authors: [{ name: 'Дуэт Снигиревых' }],
-  creator: 'Дуэт Снигиревых',
+  description: siteContent.description,
+  keywords: [...siteContent.keywords],
+  authors: [...siteContent.authors],
+  creator: siteContent.creator,
   robots: {
     index: true,
     follow: true,
@@ -47,16 +46,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: SITE_URL,
-    siteName: 'Дуэт Снигиревых',
-    title: 'Дуэт Снигиревых - Аниматоры в Перми',
-    description: 'Профессиональные аниматоры для детских праздников в Перми.',
+    url: siteUrl,
+    siteName: siteContent.shortName,
+    title: siteContent.openGraph.title,
+    description: siteContent.openGraph.description,
     images: [
       {
-        url: '/og-animators-perm.png',
-        width: 1200,
-        height: 630,
-        alt: 'Дуэт Снигиревых - Аниматоры в Перми',
+        url: siteContent.ogImage,
+        width: siteContent.ogImageWidth,
+        height: siteContent.ogImageHeight,
+        alt: siteContent.openGraph.title,
       },
     ],
   },
@@ -67,6 +66,9 @@ export const metadata: Metadata = {
     ],
     apple: '/duet_logo.png',
   },
+  verification: {
+    yandex: yandexVerification,
+  },
 }
 
 export default function RootLayout({
@@ -76,39 +78,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={`${inter.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
-      <head>
-        <meta name="theme-color" content="#faf8f5" />
-        <meta name="yandex-verification" content="43752140ac34fd9d" />
+      <body className={`${inter.className} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(getOrganizationSchema()),
           }}
         />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `(function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108560536', 'ym');
-
-ym(108560536, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`,
-          }}
-        />
-      </head>
-      <body className={`${inter.className} antialiased`}>
-        <noscript>
-          <div>
-            <img
-              src="https://mc.yandex.ru/watch/108560536"
-              style={{ position: 'absolute', left: '-9999px' }}
-              alt=""
-            />
-          </div>
-        </noscript>
+        <YandexMetrika />
         {children}
       </body>
     </html>

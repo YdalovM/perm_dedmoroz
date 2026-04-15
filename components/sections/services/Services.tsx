@@ -27,56 +27,46 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="section-lg bg-white">
+    <section className="section-lg section-atmosphere section-atmosphere-gold">
       <div className="container">
-        {/* Header */}
-        <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+        <div className="mb-16 max-w-3xl">
+          <p className="mb-4 text-sm font-medium uppercase tracking-wide text-[var(--dl-gold)] dl-text-neon-gold">
             Наши программы
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 text-stone-900">
+          <h2 className="mb-6 font-serif text-3xl font-medium text-stone-900 sm:text-4xl lg:text-5xl">
             Выберите своё волшебство
           </h2>
-          <p className="text-lg text-stone-500">
+          <p className="text-pretty text-lg text-stone-500">
             Каждая программа создана с любовью и вниманием к деталям.
             Профессиональные костюмы, интересные сценарии, индивидуальный подход.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {services.map((service) => (
-            <article
-              key={service.id}
-              className="group bg-stone-50 rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300"
-            >
-              {/* Image */}
-              <div className="relative aspect-[4/3] overflow-hidden">
+            <article key={service.id} className="group relative dl-service-card">
+              <div className="relative dl-service-card__media">
                 <Image
                   src={service.image}
                   alt={service.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-medium mb-2 text-stone-900">
+              <div className="dl-service-card__body">
+                <h3 className="font-serif text-xl font-medium tracking-tight text-stone-900">
                   {service.title}
                 </h3>
-                <p className="text-sm text-stone-500 mb-4 leading-relaxed">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-500">
                   {service.description}
                 </p>
-                <div className="flex items-center justify-between">
-                  <p className="text-lg font-medium text-stone-900">
-                    {service.price} <span className="text-sm text-stone-500">руб.</span>
+                <div className="dl-service-card__footer">
+                  <p className="font-serif text-lg text-[var(--dl-gold-bright)]">
+                    {service.price}{' '}
+                    <span className="text-xs font-sans font-normal text-stone-500">руб.</span>
                   </p>
-                  <Link
-                    href="/contacts"
-                    className="text-sm font-medium text-rose-800 hover:underline"
-                  >
+                  <Link href="/contacts" className="dl-service-card__cta">
                     Заказать
                   </Link>
                 </div>
@@ -85,17 +75,11 @@ export default function Services() {
           ))}
         </div>
 
-        {/* CTA */}
         <div className="mt-12 text-center">
-          <Link
-            href="/services"
-            className="btn btn-outline"
-          >
+          <Link href="/services" className="btn btn-outline">
             Смотреть все программы
           </Link>
-          <p className="text-sm text-stone-500 mt-3">
-            Ещё 3 программы в каталоге
-          </p>
+          <p className="mt-3 text-sm text-stone-500">Ещё 3 программы в каталоге</p>
         </div>
       </div>
     </section>

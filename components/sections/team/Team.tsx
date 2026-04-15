@@ -1,5 +1,7 @@
-import Link from 'next/link'
 import Image from 'next/image'
+import { siteContent } from '@/content/site'
+
+const { shortName, contact, cta } = siteContent
 
 const stats = [
   { number: '1000+', label: 'Праздников' },
@@ -44,73 +46,91 @@ const team = [
 
 export default function Team() {
   return (
-    <section className="section-lg">
+    <section className="section-lg section-atmosphere section-atmosphere-gold">
       <div className="container">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+        <div className="mx-auto mb-16 max-w-4xl text-center">
+          <p className="mb-4 text-sm font-medium uppercase tracking-wide text-[var(--dl-gold)] dl-text-neon-gold">
             О нас
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
-            Дуэт Снигиревых
+          <h1 className="mb-6 font-serif text-3xl font-medium sm:text-4xl lg:text-5xl">
+            {shortName}
           </h1>
-          <p className="text-lg text-[var(--color-muted)]">
+          <p className="text-pretty text-lg text-stone-500">
             Профессиональные аниматоры, которые искренне любят свое дело
           </p>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+        <div className="mb-20 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center p-6 bg-white rounded-xl">
-              <p className="text-3xl sm:text-4xl font-serif font-medium mb-1">{stat.number}</p>
-              <p className="text-sm text-[var(--color-muted)]">{stat.label}</p>
+            <div key={index} className="dl-stat-tile-gold px-3 py-6 text-center sm:px-4 sm:py-7">
+              <p className="mb-1 font-serif text-2xl font-medium text-stone-900 sm:text-3xl md:text-4xl">
+                {stat.number}
+              </p>
+              <p className="text-sm text-stone-500">{stat.label}</p>
             </div>
           ))}
         </div>
 
         {/* Story */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+        <div className="mb-20 grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-6">Наша история</h2>
-            <div className="space-y-4 text-[var(--color-muted)]">
+            <h2 className="mb-6 font-serif text-2xl font-medium text-stone-900 sm:text-3xl">Наша история</h2>
+            <div className="space-y-4 text-stone-500">
               <p>
-                Все началось с простой мечты — дарить детям настоящую радость. 
-                В 2014 году мы провели свой первый праздник, и с тех пор каждое 
-                мероприятие стало для нас особенным.
+                Все началось с простой мечты — дарить детям настоящую радость. В 2014 году мы провели свой первый
+                праздник, и с тех пор каждое мероприятие стало для нас особенным.
               </p>
               <p>
-                За годы работы мы собрали уникальную коллекцию костюмов, 
-                разработали авторские программы и создали команду профессионалов, 
-                которые искренне любят свое дело.
+                За годы работы мы собрали уникальную коллекцию костюмов, разработали авторские программы и создали
+                команду профессионалов, которые искренне любят свое дело.
               </p>
             </div>
           </div>
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--color-secondary)]">
+          <div className="relative aspect-[4/3] overflow-hidden dl-media-frame">
             <Image
               src="/album/photo4.webp"
-              alt="Дуэт Снигиревых"
+              alt={shortName}
               fill
-              className="object-cover"
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover dl-photo"
             />
           </div>
         </div>
 
         {/* Features */}
         <div className="mb-20">
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-8 text-center">
-            Что нас отличает
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">Преимущества</p>
+            <h2 className="font-serif text-2xl font-medium text-stone-900 sm:text-3xl">Что нас отличает</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 md:gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl">
-                <div className="w-10 h-10 rounded-full bg-[var(--color-secondary)] flex items-center justify-center mb-4">
-                  <svg className="w-5 h-5 text-[var(--color-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div
+                key={index}
+                className="dl-glass-card-gold flex h-full items-start gap-3 p-4 sm:p-5"
+              >
+                <div
+                  className="dl-glass-card-gold__icon-wrap dl-glass-card-gold__icon-wrap--inline shrink-0"
+                  aria-hidden
+                >
+                  <svg
+                    className="h-4 w-4 text-amber-500 dl-icon-neon-gold"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-medium mb-2">{feature.title}</h3>
-                <p className="text-sm text-[var(--color-muted)]">{feature.description}</p>
+                <div className="min-w-0 flex-1">
+                  <h3 className="mb-1 text-sm font-medium leading-snug text-stone-900 sm:text-base">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm leading-snug text-stone-500">{feature.description}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -118,20 +138,21 @@ export default function Team() {
 
         {/* Team */}
         <div className="mb-20">
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-8 text-center">
-            Познакомьтесь с нами
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">Команда</p>
+            <h2 className="font-serif text-2xl font-medium text-stone-900 sm:text-3xl">Познакомьтесь с нами</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
             {team.map((member, index) => (
-              <div key={index} className="bg-white p-8 rounded-xl">
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 rounded-full bg-[var(--color-secondary)] flex items-center justify-center flex-shrink-0">
-                    <span className="text-lg font-medium text-[var(--color-muted)]">{member.initials}</span>
+              <div key={index} className="dl-glass-card-gold p-6 sm:p-8">
+                <div className="flex items-start gap-5 sm:gap-6">
+                  <div className="dl-team-card__avatar" aria-hidden>
+                    <span>{member.initials}</span>
                   </div>
-                  <div>
-                    <h3 className="font-serif text-xl font-medium mb-1">{member.name}</h3>
-                    <p className="text-sm text-[var(--color-primary)] mb-3">{member.role}</p>
-                    <p className="text-sm text-[var(--color-muted)]">{member.description}</p>
+                  <div className="min-w-0">
+                    <h3 className="mb-1 font-serif text-xl font-medium text-stone-900">{member.name}</h3>
+                    <p className="mb-3 text-sm text-[var(--dl-gold)] dl-text-neon-gold">{member.role}</p>
+                    <p className="text-sm leading-relaxed text-stone-500">{member.description}</p>
                   </div>
                 </div>
               </div>
@@ -139,25 +160,26 @@ export default function Team() {
           </div>
         </div>
 
-        {/* CTA */}
-        <div className="bg-white rounded-2xl p-8 sm:p-12 text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium mb-4">
+        {/* CTA — та же подложка, что у галереи / формы */}
+        <div className="dl-form-panel dl-gallery-shell min-w-0 rounded-2xl p-6 text-center transition-[border-color,box-shadow] duration-300 sm:p-8 md:p-10">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">Связь</p>
+          <h2 className="mb-4 font-serif text-2xl font-medium text-stone-900 sm:text-3xl">
             Готовы создать незабываемый праздник?
           </h2>
-          <p className="text-[var(--color-muted)] mb-8 max-w-lg mx-auto">
+          <p className="mx-auto mb-8 max-w-xl text-pretty text-stone-500">
             Свяжитесь с нами любым удобным способом
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="tel:+79058620690" className="btn btn-primary">
-              +7 905 862-06-90
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href={`tel:${contact.phoneTel}`} className="btn btn-primary">
+              {contact.phoneDisplay}
             </a>
             <a
-              href="https://vk.com/duetsnigirevs"
+              href={contact.vkUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline"
             >
-              Написать ВКонтакте
+              {cta.writeVk}
             </a>
           </div>
         </div>

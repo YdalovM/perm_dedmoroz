@@ -1,3 +1,7 @@
+import { siteContent } from '@/content/site'
+
+const { contact } = siteContent
+
 const allReviews = [
   {
     id: 1,
@@ -45,34 +49,33 @@ const allReviews = [
 
 export default function ReviewsPage() {
   return (
-    <section className="section-lg bg-white" id="reviews">
+    <section className="section-lg section-atmosphere section-atmosphere-violet" id="reviews">
       <div className="container">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+        <div className="mx-auto mb-16 max-w-4xl text-center">
+          <p className="mb-4 text-sm font-medium uppercase tracking-wide text-[var(--dl-gold)] dl-text-neon-gold">
             Отзывы
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium mb-6">
+          <h2 className="mb-6 font-serif text-3xl font-medium text-stone-900 sm:text-4xl lg:text-5xl">
             Что говорят наши клиенты
           </h2>
-          <p className="text-lg text-[var(--color-muted)]">
+          <p className="text-pretty text-lg text-stone-500">
             Более 1000 довольных семей в Перми доверили нам свои праздники
           </p>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {/* Reviews Grid: две колонки до xl — шире текст */}
+        <div className="mb-16 grid items-start gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-3">
           {allReviews.map((review) => (
             <article
               key={review.id}
-              className="bg-[var(--color-background)] p-6 rounded-xl"
+              className="dl-review-card flex flex-col p-5 sm:p-6"
             >
-              {/* Stars */}
-              <div className="flex items-center gap-1 mb-4">
+              <div className="mb-3 flex items-center gap-0.5" aria-hidden>
                 {[...Array(5)].map((_, i) => (
                   <svg
                     key={i}
-                    className="w-4 h-4 text-[var(--color-accent)]"
+                    className="h-4 w-4 text-amber-500 dl-icon-neon-gold sm:h-5 sm:w-5"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -81,37 +84,40 @@ export default function ReviewsPage() {
                 ))}
               </div>
 
-              {/* Quote */}
-              <blockquote className="text-[var(--color-foreground)] text-sm leading-relaxed mb-4">
+              <blockquote className="dl-review-card__quote mb-5">
                 «{review.text}»
               </blockquote>
 
-              {/* Author */}
-              <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
-                <div>
-                  <p className="font-medium text-sm">{review.name}</p>
-                  <p className="text-xs text-[var(--color-muted)]">{review.event}</p>
+              <div className="dl-review-card__meta justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="dl-review-card__avatar" aria-hidden>
+                    <span>{review.name.split(' ').map((n) => n[0]).join('')}</span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-stone-900">{review.name}</p>
+                    <p className="text-xs text-stone-500">{review.event}</p>
+                  </div>
                 </div>
-                <p className="text-xs text-[var(--color-muted)]">{review.date}</p>
+                <p className="flex-shrink-0 text-right text-xs text-stone-500">{review.date}</p>
               </div>
             </article>
           ))}
         </div>
 
         {/* Stats & CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
+        <div className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-16">
           <div className="text-center">
-            <p className="text-3xl font-serif font-medium">1000+</p>
-            <p className="text-sm text-[var(--color-muted)]">Довольных клиентов</p>
+            <p className="font-serif text-3xl font-medium text-stone-900">1000+</p>
+            <p className="mt-1 text-sm text-stone-500">Довольных клиентов</p>
           </div>
-          <div className="hidden sm:block w-px h-12 bg-[var(--color-border)]" />
+          <div className="hidden h-12 w-px bg-stone-200 sm:block" />
           <div className="text-center">
-            <p className="text-3xl font-serif font-medium">5.0</p>
-            <p className="text-sm text-[var(--color-muted)]">Средняя оценка</p>
+            <p className="font-serif text-3xl font-medium text-stone-900">5.0</p>
+            <p className="mt-1 text-sm text-stone-500">Средняя оценка</p>
           </div>
-          <div className="hidden sm:block w-px h-12 bg-[var(--color-border)]" />
+          <div className="hidden h-12 w-px bg-stone-200 sm:block" />
           <a
-            href="https://vk.com/duetsnigirevs"
+            href={contact.vkUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline"

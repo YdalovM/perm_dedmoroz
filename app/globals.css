@@ -1,37 +1,247 @@
 @import 'tailwindcss';
 
+/**
+ * DayLab · perm_dedmoroz: коричнево-бордовый холст, золото, красный CTA.
+ * Глубина как в med_calcul: насыщенный «холст» на body, секции — полупрозрачные вуали + лёгкий blur.
+ */
+
+:root {
+  /**
+   * Палитра чуть плотнее «дефолтного» sRGB: на калиброванных экранах с +контраст/+насыщенность
+   * картинка и так богаче; здесь слегка поджимаем фон и поднимаем читаемость без «кислоты».
+   */
+  --dl-page: #18100f;
+  --dl-page-deep: #0d0708;
+  --dl-surface: #251a1d;
+  --dl-elevated: #2f1f24;
+  --dl-muted: #36262b;
+  /* База шапки (темнее прежней); прозрачность задаётся в .header-shell*) */
+  --dl-header: #140c0e;
+  --dl-header-scrolled: #181012;
+  --dl-border: rgba(218, 175, 88, 0.48);
+  --dl-border-soft: rgba(255, 248, 240, 0.14);
+  --dl-header-border: rgba(220, 178, 92, 0.55);
+
+  --dl-fg: #faf7f2;
+  --dl-fg-muted: #d4c4b4;
+  --dl-fg-subtle: #a8998c;
+
+  /* Красный CTA как на референсе — единственная яркая «кнопка праздника» */
+  --dl-accent: #cf2a2a;
+  --dl-accent-hover: #a82020;
+  --dl-accent-soft: rgba(207, 42, 42, 0.22);
+  --dl-on-accent: #fff8f5;
+  --dl-accent-ring: rgba(207, 42, 42, 0.48);
+
+  --dl-gold: #d6aa45;
+  --dl-gold-bright: #ecd06e;
+  --dl-gold-soft: rgba(214, 170, 69, 0.17);
+
+  --dl-ink: #0a0608;
+  --dl-ink-mid: #1e1014;
+  /* Подвал: та же бордово-коричневая тема, на тон ниже по свету, чем холст страницы */
+  --dl-footer: #0f080a;
+  --dl-footer-deep: #060304;
+
+  /* Чуть уже общая колонка, чем «полные» 1200px; тексты — через max-w-3xl / ch в секциях */
+  --dl-container-max: 70rem;
+
+  --color-primary: var(--dl-gold);
+  --color-muted: var(--dl-fg-muted);
+  --color-border: var(--dl-border);
+  --color-secondary: var(--dl-muted);
+  --color-background: var(--dl-surface);
+  --color-accent: var(--dl-gold);
+  --color-foreground: var(--dl-fg);
+}
+
 @theme inline {
   --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
-  --color-gold: #d4a853;
-  --color-gold-pale: #e8c97a;
-  --color-gold-opacity: rgba(212, 168, 83, 0.3);
-  --color-bg-dark: #0f0a0d;
-  --color-bg-mid: #1a1215;
-  --color-bg-light: #2a1c20;
-  --color-text: #f5ede0;
-  --color-text-muted: #a89880;
+
+  /* Светлые оттенки на тёмном (stone-900 = основной текст) */
+  --color-stone-50: #0a0608;
+  --color-stone-100: #18100f;
+  --color-stone-200: #2c1b1f;
+  --color-stone-300: #3d3538;
+  --color-stone-400: #7a7268;
+  --color-stone-500: #bdb3a9;
+  --color-stone-600: #ccc3b8;
+  --color-stone-700: #ded6cc;
+  --color-stone-800: #eee8df;
+  --color-stone-900: #faf7f2;
+  --color-stone-950: #faf7f2;
+
+  --color-rose-50: #2a1a16;
+  --color-rose-100: #3d2520;
+  --color-rose-200: #5c3d32;
+  --color-rose-300: #8b5a45;
+  --color-rose-400: #c49a6e;
+  --color-rose-500: #d4a853;
+  --color-rose-600: #e8c078;
+  --color-rose-700: #f0d090;
+  --color-rose-800: #d4a853;
+  --color-rose-900: #e8c97a;
+  --color-rose-950: #fdf6ec;
+
+  --color-amber-400: var(--dl-gold-bright);
+  --color-amber-500: var(--dl-gold);
+
+  --color-gold: var(--dl-gold);
+  --color-gold-pale: var(--dl-gold-bright);
+  --color-gold-opacity: rgba(214, 170, 69, 0.38);
+
+  --color-bg-dark: var(--dl-ink);
+  --color-bg-mid: var(--dl-ink-mid);
+  --color-bg-light: #423038;
+  --color-text: #faf7f2;
+  --color-text-muted: #d0bfb3;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  background-color: var(--dl-page);
 }
 
 body {
+  overflow-x: clip;
   font-family: var(--font-sans);
-  background-color: #fafaf9;
-  color: #1c1917;
+  background-color: var(--dl-page);
+  color: var(--dl-fg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+  background-image:
+    radial-gradient(
+      48rem 36rem at 12% 18%,
+      color-mix(in srgb, var(--dl-gold) 11%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      40rem 32rem at 92% 8%,
+      color-mix(in srgb, var(--dl-accent) 11%, transparent) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      36rem 40rem at 50% 88%,
+      color-mix(in srgb, #321418 62%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      32rem 28rem at 72% 42%,
+      color-mix(in srgb, #ffffff 6%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      26rem 22rem at 50% 102%,
+      color-mix(in srgb, var(--dl-gold) 5.5%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, #1c0f12 0%, var(--dl-page) 42%, #0e0709 100%);
+  box-shadow: inset 0 0 min(100vw, 180px) rgba(0, 0, 0, 0.4);
+  background-attachment: scroll;
 }
 
-h1, h2, h3, h4, h5, h6 {
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: scroll;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--dl-gold) 32%, transparent);
+  color: var(--dl-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
+  color: var(--dl-fg);
+}
+
+/* Как в макете: serif-заголовки с утилитой font-medium остаются плотнее */
+.font-serif.font-medium {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1.font-serif,
+h2.font-serif,
+h3.font-serif {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+/**
+ * Фирменное золото: лёгкое неоновое свечение (к тексту и иконкам).
+ * Сочетать с text-[var(--dl-gold)] / --dl-gold-bright / color-primary / amber.
+ */
+.dl-text-neon-gold {
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--dl-gold) 32%, transparent),
+    0 0 14px color-mix(in srgb, var(--dl-gold-bright) 17%, transparent),
+    0 1px 1px rgba(0, 0, 0, 0.42);
+}
+
+.dl-text-neon-gold-bright {
+  text-shadow:
+    0 0 8px color-mix(in srgb, var(--dl-gold) 28%, transparent),
+    0 0 17px color-mix(in srgb, var(--dl-gold-bright) 23%, transparent),
+    0 0 1px color-mix(in srgb, var(--dl-gold-bright) 36%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.38);
+}
+
+.dl-icon-neon-gold {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--dl-gold) 42%, transparent))
+    drop-shadow(0 0 6px color-mix(in srgb, var(--dl-gold-bright) 27%, transparent));
+}
+
+/* Неон при hover (футер, моб. меню) — сочетать с hover:text-[var(--dl-gold-bright)] */
+.dl-hover-neon-gold:hover {
+  text-shadow:
+    0 0 8px color-mix(in srgb, var(--dl-gold) 28%, transparent),
+    0 0 17px color-mix(in srgb, var(--dl-gold-bright) 23%, transparent),
+    0 0 1px color-mix(in srgb, var(--dl-gold-bright) 36%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.38);
+}
+
+/* Убираем неон при смене цвета на светлый (напр. телефон в футере) */
+.dl-neon-to-fg:hover {
+  color: var(--dl-fg);
+  text-shadow: none;
+}
+
+/**
+ * Контентные фото: чуть контраст и цвет — без «мыльной» съёмки.
+ */
+.dl-photo {
+  filter: contrast(1.07) saturate(1.1);
+}
+
+.group:hover .dl-photo {
+  filter: contrast(1.09) saturate(1.12);
 }
 
 img {
@@ -52,12 +262,19 @@ button {
   font: inherit;
 }
 
-/* Utility classes */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--dl-container-max);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/**
+ * Страница «О нас»: одна ширина колонки с текстом и блоками (~max-w-4xl), выровнено с подложками.
+ */
+.about-page-content .container {
+  max-width: min(56rem, 100%);
 }
 
 .section {
@@ -70,6 +287,909 @@ button {
 
 .section-lg {
   padding: 7rem 0;
+}
+
+/**
+ * Hero: глубина в том же золотом, что подпись «Аниматоры в Перми» (var(--dl-gold)).
+ */
+.hero-atmosphere {
+  isolation: isolate;
+}
+
+.hero-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(44rem 38rem at 20% 30%, color-mix(in srgb, var(--dl-gold) 8%, transparent) 0%, transparent 48%),
+    radial-gradient(34rem 30rem at 88% 22%, color-mix(in srgb, var(--dl-gold-bright) 5%, transparent) 0%, transparent 50%),
+    radial-gradient(52rem 40rem at 48% 92%, color-mix(in srgb, var(--dl-page) 50%, transparent) 0%, transparent 52%);
+}
+
+/**
+ * Разделитель между секциями/страницами: акцентное золото в центре, к краям растворяется.
+ */
+.gold-fade-divider {
+  height: 2px;
+  width: 100%;
+  flex-shrink: 0;
+  margin: 0;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--dl-gold) 5%, transparent) 6%,
+    color-mix(in srgb, var(--dl-gold) 42%, transparent) 40%,
+    var(--dl-gold-bright) 50%,
+    color-mix(in srgb, var(--dl-gold) 42%, transparent) 60%,
+    color-mix(in srgb, var(--dl-gold) 5%, transparent) 94%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--dl-gold-bright) 22%, transparent),
+    0 0 22px color-mix(in srgb, var(--dl-gold) 12%, transparent);
+}
+
+/**
+ * Лёгкое «неоновое» свечение по теме секции (золото / фиолет / тёплый акцент).
+ */
+.dl-shadow-neon-gold {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 30%, transparent),
+    0 0 20px color-mix(in srgb, var(--dl-gold-bright) 16%, transparent);
+}
+
+.dl-shadow-neon-gold-sm {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 24%, transparent),
+    0 0 16px color-mix(in srgb, var(--dl-gold) 11%, transparent);
+}
+
+.dl-shadow-neon-violet {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 22%, transparent),
+    0 0 22px rgba(150, 95, 195, 0.2);
+}
+
+.dl-shadow-neon-ember {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    0 0 0 1px color-mix(in srgb, var(--dl-accent) 28%, transparent),
+    0 0 18px color-mix(in srgb, var(--dl-accent) 14%, transparent);
+}
+
+.dl-shadow-neon-gold-sm.dl-hover-glow-gold {
+  transition: box-shadow 0.3s ease;
+}
+
+.dl-shadow-neon-gold-sm.dl-hover-glow-gold:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 30%, transparent),
+    0 0 20px color-mix(in srgb, var(--dl-gold-bright) 16%, transparent);
+}
+
+/* Шапка при скролле: лёгкое золотое свечение под бордером */
+.dl-header-neon {
+  box-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.42),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 18%, transparent),
+    0 0 16px color-mix(in srgb, var(--dl-gold) 9%, transparent);
+}
+
+/**
+ * Шапка: на пол шага темнее по базе + на пол шага прозрачнее (стекло над холстом).
+ */
+.header-shell {
+  background-color: color-mix(in srgb, var(--dl-header) 72%, transparent);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+}
+
+.header-shell-scrolled {
+  background-color: color-mix(in srgb, var(--dl-header-scrolled) 76%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/**
+ * Подвал: общая палитра с body (золото / бордо / глубина), но плотнее и темнее якорем внизу.
+ */
+.footer-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--dl-footer);
+  background-image:
+    radial-gradient(
+      44rem 32rem at 12% 0%,
+      color-mix(in srgb, var(--dl-gold) 7%, transparent) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      38rem 30rem at 92% 45%,
+      color-mix(in srgb, var(--dl-accent) 6%, transparent) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      34rem 36rem at 50% 108%,
+      color-mix(in srgb, #2a1214 52%, transparent) 0%,
+      transparent 58%
+    ),
+    linear-gradient(180deg, color-mix(in srgb, var(--dl-footer) 90%, #1a0d10 10%) 0%, var(--dl-footer-deep) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--dl-gold) 10%, transparent),
+    0 -12px 48px rgba(0, 0, 0, 0.28);
+}
+
+.footer-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    36rem 28rem at 22% 35%,
+    rgba(110, 50, 65, 0.09) 0%,
+    transparent 55%
+  );
+}
+
+.footer-atmosphere > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/**
+ * Атмосфера секций — в духе главного блока med_calcul (`.calculatorShell`):
+ * прозрачный тинт, лёгкий backdrop-blur, внешняя тень и кольцо без «линии» под крошками.
+ */
+.section-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .section-atmosphere {
+    /* Как `backdrop-blur-sm` в med_calcul — не размазывать холст в серую кашу */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+      0 22px 56px rgba(0, 0, 0, 0.34),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 9%, transparent);
+  }
+}
+
+.section-atmosphere > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-atmosphere-gold {
+  --dl-veil-tint: color-mix(in srgb, var(--dl-page) 82%, #2c1818 18%);
+  /* Мобилка: ближе к med_calcul `bg-surface/85` — плотнее для читаемости */
+  background-color: color-mix(in srgb, var(--dl-veil-tint) 54%, transparent);
+}
+
+@media (min-width: 768px) {
+  .section-atmosphere-gold {
+    /* Как med_calcul desktop: ~35% surface — холст body хорошо читается сквозь слой */
+    background-color: color-mix(in srgb, var(--dl-veil-tint) 38%, transparent);
+  }
+}
+
+.section-atmosphere-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(46rem 34rem at 0% 0%, color-mix(in srgb, var(--dl-gold) 8%, transparent) 0%, transparent 48%),
+    radial-gradient(38rem 30rem at 100% 100%, color-mix(in srgb, var(--dl-gold-bright) 5%, transparent) 0%, transparent 50%),
+    radial-gradient(36rem 32rem at 78% 12%, color-mix(in srgb, var(--dl-gold) 4%, transparent) 0%, transparent 55%),
+    radial-gradient(28rem 24rem at 30% 85%, rgba(255, 255, 255, 0.025) 0%, transparent 58%);
+}
+
+.section-atmosphere-violet {
+  --dl-veil-tint: color-mix(in srgb, var(--dl-page) 84%, #1c1214 16%);
+  background-color: color-mix(in srgb, var(--dl-veil-tint) 54%, transparent);
+}
+
+@media (min-width: 768px) {
+  .section-atmosphere-violet {
+    background-color: color-mix(in srgb, var(--dl-veil-tint) 38%, transparent);
+  }
+}
+
+.section-atmosphere-violet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(42rem 36rem at 88% 12%, rgba(130, 70, 95, 0.11) 0%, transparent 54%),
+    radial-gradient(34rem 28rem at 12% 88%, color-mix(in srgb, var(--dl-page) 38%, transparent) 0%, transparent 56%);
+}
+
+.section-atmosphere-ember {
+  --dl-veil-tint: color-mix(in srgb, var(--dl-page) 86%, #261014 14%);
+  background-color: color-mix(in srgb, var(--dl-veil-tint) 54%, transparent);
+}
+
+@media (min-width: 768px) {
+  .section-atmosphere-ember {
+    background-color: color-mix(in srgb, var(--dl-veil-tint) 38%, transparent);
+  }
+}
+
+.section-atmosphere-ember::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(40rem 30rem at 50% 0%, rgba(198, 40, 40, 0.1) 0%, transparent 52%),
+    radial-gradient(34rem 28rem at 20% 100%, color-mix(in srgb, var(--dl-gold) 3.5%, transparent) 0%, transparent 55%);
+}
+
+/* CTA: тёмная вуаль (как ink-mid), просвечивает холст; акценты в ::before */
+.section-atmosphere-cta {
+  background-color: color-mix(in srgb, var(--dl-ink-mid) 66%, transparent);
+}
+
+@media (min-width: 768px) {
+  .section-atmosphere-cta {
+    background-color: color-mix(in srgb, var(--dl-ink-mid) 54%, transparent);
+  }
+}
+
+.section-atmosphere-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(50rem 28rem at 50% 0%, color-mix(in srgb, var(--dl-gold) 6%, transparent) 0%, transparent 45%),
+    radial-gradient(38rem 32rem at 0% 20%, rgba(110, 50, 65, 0.1) 0%, transparent 52%),
+    radial-gradient(42rem 36rem at 92% 88%, color-mix(in srgb, var(--dl-gold) 3%, transparent) 0%, transparent 52%);
+}
+
+/**
+ * Карточка формы / контактов — как `.calculatorShell` на главной med_calcul:
+ * лёгкий подъём, стекло (35% surface на md+), тень + inset-блик, линия сверху.
+ */
+.dl-form-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateY(-4px);
+  background-color: color-mix(in srgb, var(--dl-elevated) 68%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .dl-form-panel {
+    background-color: color-mix(in srgb, var(--dl-elevated) 35%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dl-form-panel:hover {
+    border-color: color-mix(in srgb, var(--dl-gold) 24%, transparent);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.42),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 14%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (max-width: 767px) {
+  .dl-form-panel {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-form-panel {
+    transform: none;
+  }
+}
+
+.dl-form-panel::before {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  right: 1.1rem;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--dl-gold-bright) 40%, transparent),
+    transparent
+  );
+  opacity: 0.65;
+}
+
+@media (max-width: 767px) {
+  .dl-form-panel::before {
+    display: none;
+  }
+}
+
+.dl-form-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/**
+ * Галерея: внешняя подложка — прозрачнее формы + лёгкая «живость» (градиенты, без плоского поля).
+ */
+.dl-form-panel.dl-gallery-shell {
+  background-color: transparent;
+  background-image:
+    radial-gradient(120% 85% at 12% -8%, color-mix(in srgb, var(--dl-gold-bright) 16%, transparent) 0%, transparent 52%),
+    radial-gradient(95% 75% at 98% 102%, color-mix(in srgb, var(--dl-accent) 10%, transparent) 0%, transparent 48%),
+    radial-gradient(70% 55% at 48% 38%, rgba(255, 255, 255, 0.05) 0%, transparent 58%),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--dl-elevated) 34%, transparent) 0%,
+      color-mix(in srgb, var(--dl-page) 52%, transparent) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.32),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 768px) {
+  .dl-form-panel.dl-gallery-shell {
+    background-image:
+      radial-gradient(115% 80% at 8% 0%, color-mix(in srgb, var(--dl-gold-bright) 12%, transparent) 0%, transparent 55%),
+      radial-gradient(90% 70% at 100% 95%, color-mix(in srgb, var(--dl-accent) 8%, transparent) 0%, transparent 50%),
+      radial-gradient(65% 50% at 52% 42%, rgba(255, 255, 255, 0.045) 0%, transparent 60%),
+      linear-gradient(
+        172deg,
+        color-mix(in srgb, var(--dl-elevated) 20%, transparent) 0%,
+        color-mix(in srgb, var(--dl-page) 38%, transparent) 100%
+      );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dl-form-panel.dl-gallery-shell:hover {
+    border-color: color-mix(in srgb, var(--dl-gold) 22%, transparent);
+    box-shadow:
+      0 12px 38px rgba(0, 0, 0, 0.34),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 12%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+/**
+ * Блок полей внутри формы — как `CALORIE_FORM_PANEL` в med_calcul.
+ */
+.dl-form-fields-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: color-mix(in srgb, var(--dl-page) 22%, transparent);
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@media (min-width: 640px) {
+  .dl-form-fields-panel {
+    gap: 2rem;
+    padding: 1.25rem;
+  }
+}
+
+/**
+ * Внутренний блок галереи (как .dl-form-fields-panel по виду, но без flex —
+ * иначе grid внутри flex схлопывается по ширине до «полосок»).
+ */
+.dl-gallery-panel-inner {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: transparent;
+  background-image:
+    radial-gradient(100% 120% at 50% -15%, rgba(255, 255, 255, 0.06) 0%, transparent 42%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--dl-page) 11%, transparent) 0%,
+      color-mix(in srgb, var(--dl-page) 18%, transparent) 100%
+    );
+  padding: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 640px) {
+  .dl-gallery-panel-inner {
+    padding: 1.25rem;
+  }
+}
+
+/**
+ * Карточка отзыва: стекло, золотой штрих слева, лёгкий фиолетовый блик — в духе секции отзывов.
+ */
+.dl-review-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid color-mix(in srgb, var(--dl-gold) 44%, transparent);
+  background-color: transparent;
+  background-image:
+    radial-gradient(110% 90% at 100% 0%, rgba(130, 70, 95, 0.1) 0%, transparent 46%),
+    radial-gradient(85% 75% at 0% 100%, color-mix(in srgb, var(--dl-gold) 8%, transparent) 0%, transparent 48%),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--dl-elevated) 38%, transparent) 0%,
+      color-mix(in srgb, var(--dl-surface) 62%, transparent) 100%
+    );
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 9%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-left-color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .dl-review-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dl-review-card:hover {
+    border-color: color-mix(in srgb, var(--dl-gold) 22%, transparent);
+    border-left-color: color-mix(in srgb, var(--dl-gold-bright) 58%, transparent);
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.32),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 14%, transparent),
+      0 0 18px rgba(150, 95, 195, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+.dl-review-card__quote {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--dl-fg-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .dl-review-card__quote {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+.dl-review-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dl-review-card__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--dl-gold-bright);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--dl-gold) 22%, transparent),
+    color-mix(in srgb, var(--dl-muted) 88%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--dl-gold) 26%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/**
+ * Стеклянные карточки в золотой секции (о команде): как отзывы / калькулятор — без фиолетового блика.
+ */
+.dl-glass-card-gold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid color-mix(in srgb, var(--dl-gold) 46%, transparent);
+  background-color: transparent;
+  background-image:
+    radial-gradient(105% 95% at 0% 0%, color-mix(in srgb, var(--dl-gold-bright) 14%, transparent) 0%, transparent 52%),
+    radial-gradient(95% 75% at 100% 100%, color-mix(in srgb, var(--dl-accent) 8%, transparent) 0%, transparent 46%),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--dl-elevated) 38%, transparent) 0%,
+      color-mix(in srgb, var(--dl-surface) 60%, transparent) 100%
+    );
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 9%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-left-color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .dl-glass-card-gold {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dl-glass-card-gold:hover {
+    border-color: color-mix(in srgb, var(--dl-gold) 22%, transparent);
+    border-left-color: color-mix(in srgb, var(--dl-gold-bright) 56%, transparent);
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.32),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 14%, transparent),
+      0 0 22px color-mix(in srgb, var(--dl-gold-bright) 11%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+.dl-glass-card-gold__icon-wrap {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--dl-gold) 22%, transparent),
+    color-mix(in srgb, var(--dl-muted) 88%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--dl-gold) 24%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/** Рядом с текстом: компактнее по высоте */
+.dl-glass-card-gold__icon-wrap--inline {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0;
+}
+
+.dl-team-card__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--dl-gold-bright);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--dl-gold) 24%, transparent),
+    color-mix(in srgb, var(--dl-muted) 88%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--dl-gold) 28%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+/** Компактные плитки статистики (без левого штриха) */
+.dl-stat-tile-gold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: transparent;
+  background-image:
+    radial-gradient(110% 100% at 50% 0%, color-mix(in srgb, var(--dl-gold) 8%, transparent) 0%, transparent 50%),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--dl-elevated) 34%, transparent) 0%,
+      color-mix(in srgb, var(--dl-surface) 56%, transparent) 100%
+    );
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.26),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@media (min-width: 768px) {
+  .dl-stat-tile-gold {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+/** Рамка для контентного фото в блоке «история» */
+.dl-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, var(--dl-page) 42%, transparent);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.26),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/**
+ * Карточки услуг: стекло + глубина без «тяжёлого» неона; hover — лёгкий подъём.
+ */
+.dl-service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: color-mix(in srgb, var(--dl-elevated) 52%, transparent);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--dl-gold) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .dl-service-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dl-service-card:hover {
+    border-color: color-mix(in srgb, var(--dl-gold) 24%, transparent);
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.36),
+      0 0 0 1px color-mix(in srgb, var(--dl-gold) 15%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-service-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .dl-service-card:hover {
+    transform: none;
+  }
+}
+
+.dl-service-card__media {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dl-service-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    color-mix(in srgb, var(--dl-page) 55%, transparent) 100%
+  );
+}
+
+/**
+ * Компактная карточка «почему мы»: строка иконка + текст, без высокой шапки.
+ */
+.dl-service-card.dl-service-card--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  height: auto;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .dl-service-card.dl-service-card--horizontal:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.dl-service-card__inline-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--dl-gold-bright);
+}
+
+.dl-service-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.2rem 1.35rem 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--dl-page) 38%, transparent);
+}
+
+@media (min-width: 640px) {
+  .dl-service-card__body {
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+}
+
+.dl-service-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dl-service-card__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--dl-gold) 40%, transparent);
+  background: color-mix(in srgb, var(--dl-gold) 10%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dl-gold-bright);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.dl-service-card__cta:hover {
+  background: color-mix(in srgb, var(--dl-gold) 18%, transparent);
+  border-color: color-mix(in srgb, var(--dl-gold-bright) 45%, transparent);
+  color: var(--dl-fg);
+}
+
+/* Как в med_calcul: убираем стрелки у number в форме заявки */
+input[type='number'].input-no-spin::-webkit-outer-spin-button,
+input[type='number'].input-no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'].input-no-spin {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/**
+ * Галерея: на lg+ фиксированные строки — ячейки с row-span заполняются по высоте;
+ * next/image fill: прямой родитель img — position: relative + явная высота (как .dl-service-card__media).
+ */
+.gallery-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .gallery-grid {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    min-height: min(72vh, 720px);
+  }
+}
+
+/* Плитки внутри .dl-gallery-panel-inner: тонкая рамка, без «второй тяжёлой» подложки */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 0.75rem;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: color-mix(in srgb, var(--dl-page) 18%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@media (min-width: 1024px) {
+  .gallery-item {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.gallery-item__media {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Глобальное img { height: auto } не должно ломать fill */
+.gallery-item__media img {
+  max-width: none;
+  object-fit: cover;
 }
 
 .btn {
@@ -86,26 +1206,40 @@ button {
 }
 
 .btn-primary {
-  background-color: #991b1b;
-  color: #ffffff;
+  background-color: var(--dl-accent);
+  color: var(--dl-on-accent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 22px rgba(198, 40, 40, 0.48),
+    0 0 16px color-mix(in srgb, var(--dl-accent) 30%, transparent);
 }
 
 .btn-primary:hover {
-  background-color: #b91c1c;
+  background-color: var(--dl-accent-hover);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 2px 26px rgba(198, 40, 40, 0.55),
+    0 0 22px color-mix(in srgb, var(--dl-accent) 36%, transparent);
 }
 
 .btn-outline {
-  border: 1.5px solid #d6d3d1;
-  color: #1c1917;
+  border: 1.5px solid color-mix(in srgb, var(--dl-gold) 88%, transparent);
+  color: var(--dl-gold-bright);
   background-color: transparent;
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--dl-gold) 17%, transparent),
+    inset 0 1px 0 rgba(255, 248, 240, 0.06);
 }
 
 .btn-outline:hover {
-  background-color: #f5f5f4;
-  border-color: #1c1917;
+  background-color: var(--dl-gold-soft);
+  border-color: var(--dl-gold-bright);
+  color: #fff8ee;
+  box-shadow:
+    0 0 17px color-mix(in srgb, var(--dl-gold-bright) 25%, transparent),
+    inset 0 1px 0 rgba(255, 248, 240, 0.08);
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

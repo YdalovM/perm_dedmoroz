@@ -19,55 +19,47 @@ const features = [
 
 export default function ServicesPage() {
   return (
-    <section className="section-lg">
+    <section className="section-lg section-atmosphere section-atmosphere-gold">
       <div className="container">
         {/* Header */}
-        <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+        <div className="max-w-3xl mb-16">
+          <p className="text-sm font-medium text-[var(--color-primary)] dl-text-neon-gold mb-4 tracking-wide uppercase">
             Каталог программ
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
             Наши программы
           </h1>
-          <p className="text-lg text-[var(--color-muted)]">
+          <p className="text-lg text-[var(--color-muted)] text-pretty">
             Выберите идеальную программу для вашего праздника. 
             Каждое представление создано с душой и адаптируется под возраст детей.
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="mb-16 grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {SERVICES_CARD.map((service, index) => (
-            <article
-              key={index}
-              className="group bg-white rounded-xl overflow-hidden border border-[var(--color-border)] hover:shadow-lg transition-all duration-300"
-            >
-              {/* Image */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-secondary)]">
+            <article key={index} className="group relative dl-service-card">
+              <div className="relative dl-service-card__media bg-[var(--color-secondary)]">
                 <Image
                   src={service.logo_path}
                   alt={service.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-medium mb-2">
+              <div className="dl-service-card__body">
+                <h3 className="font-serif text-xl font-medium tracking-tight text-stone-900">
                   {service.title}
                 </h3>
-                <p className="text-sm text-[var(--color-muted)] mb-4 leading-relaxed">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">
                   {service.subtitle}
                 </p>
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
-                  <p className="text-lg font-medium">
+                <div className="dl-service-card__footer">
+                  <p className="font-serif text-lg text-[var(--dl-gold-bright)]">
                     {service.price}
                   </p>
-                  <Link
-                    href="/contacts"
-                    className="text-sm font-medium text-[var(--color-primary)] hover:underline"
-                  >
+                  <Link href="/contacts" className="dl-service-card__cta">
                     Заказать
                   </Link>
                 </div>
@@ -76,22 +68,37 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Features */}
-        <div className="bg-white rounded-2xl p-8 sm:p-12">
-          <h2 className="font-serif text-2xl font-medium mb-8 text-center">
+        {/* Features — компактные строки: иконка + текст, без высокой шапки */}
+        <div>
+          <h2 className="mb-6 text-center font-serif text-xl font-medium text-stone-900 sm:text-2xl">
             Почему выбирают нас
           </h2>
-          <div className="grid sm:grid-cols-3 gap-8">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {features.map((feature, index) => (
-              <div key={index} className="text-center">
-                <div className="w-12 h-12 rounded-full bg-[var(--color-secondary)] flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-6 h-6 text-[var(--color-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <article
+                key={index}
+                className="group relative dl-service-card dl-service-card--horizontal"
+              >
+                <div className="dl-service-card__inline-icon" aria-hidden>
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-medium mb-2">{feature.title}</h3>
-                <p className="text-sm text-[var(--color-muted)]">{feature.description}</p>
-              </div>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <h3 className="font-serif text-sm font-semibold leading-snug text-stone-900">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-snug text-[var(--color-muted)]">
+                    {feature.description}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>

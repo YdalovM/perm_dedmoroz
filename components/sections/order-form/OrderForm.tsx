@@ -2,20 +2,15 @@
 
 import React, { useState } from 'react'
 
+import { siteContent } from '@/content/site'
+import {
+  orderFormFieldErrors,
+  orderFormSchema,
+  type OrderFormInput,
+} from '@/lib/order-form-schema'
 import { ORDER_API_URL } from '@/lib/site'
 
-interface OrderFormData {
-  clientName: string
-  clientPhone: string
-  clientEmail: string
-  eventType: string
-  eventDate: string
-  eventTime: string
-  guestCount: number
-  childAge?: number
-  eventAddress: string
-  specialRequests: string
-}
+const { contact, cta } = siteContent
 
 const eventTypes = [
   { value: 'birthday', label: 'День рождения' },
@@ -26,7 +21,8 @@ const eventTypes = [
   { value: 'other', label: 'Другое' },
 ]
 
-const emptyForm: OrderFormData = {
+/** Пустое состояние до выбора типа: `eventType` в UI — `''`, zod отсекает при отправке. */
+const emptyForm = {
   clientName: '',
   clientPhone: '',
   clientEmail: '',
@@ -37,10 +33,13 @@ const emptyForm: OrderFormData = {
   childAge: undefined,
   eventAddress: '',
   specialRequests: '',
-}
+} as unknown as OrderFormInput
 
 export default function OrderForm() {
-  const [formData, setFormData] = useState<OrderFormData>(emptyForm)
+  const [formData, setFormData] = useState<OrderFormInput>(emptyForm)
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<keyof OrderFormInput, string>>
+  >({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
@@ -48,6 +47,12 @@ export default function OrderForm() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value, type } = e.target
+    const key = name as keyof OrderFormInput
+    setFieldErrors((prev) => {
+      const next = { ...prev }
+      delete next[key]
+      return next
+    })
     setFormData((prev) => ({
       ...prev,
       [name]: type === 'number' ? Number(value) : value,
@@ -56,12 +61,20 @@ export default function OrderForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
     setSubmitStatus('idle')
+    setFieldErrors({})
+
+    const parsed = orderFormSchema.safeParse(formData)
+    if (!parsed.success) {
+      setFieldErrors(orderFormFieldErrors(parsed.error))
+      return
+    }
+
+    setIsSubmitting(true)
 
     try {
       const payload = Object.fromEntries(
-        Object.entries(formData).filter(([, v]) => v !== '' && v !== undefined && v !== null)
+        Object.entries(parsed.data).filter(([, v]) => v !== '' && v !== undefined && v !== null)
       )
 
       const response = await fetch(ORDER_API_URL, {
@@ -73,6 +86,7 @@ export default function OrderForm() {
       if (response.ok) {
         setSubmitStatus('success')
         setFormData(emptyForm)
+        setFieldErrors({})
       } else {
         setSubmitStatus('error')
       }
@@ -84,34 +98,41 @@ export default function OrderForm() {
   }
 
   const inputClasses =
-    'w-full px-4 py-3 rounded-lg border border-stone-200 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-800/20 focus:border-rose-800 transition-colors'
-  const labelClasses = 'block text-sm font-medium text-stone-700 mb-2'
+    'input-no-spin min-h-[48px] w-full rounded-lg border border-[var(--dl-border)]/90 bg-[color-mix(in_srgb,var(--dl-page)_42%,transparent)] px-3 py-3 text-base text-stone-900 placeholder:text-stone-400 transition-colors ' +
+    'focus:border-[var(--dl-gold)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dl-gold)]/25 sm:min-h-[44px] sm:text-sm'
+  const labelClasses = 'mb-1.5 block text-sm font-medium text-stone-600'
+  const sectionTitleClasses =
+    'font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500'
 
   return (
-    <section className="section-lg">
+    <section className="section-lg section-atmosphere section-atmosphere-ember">
       <div className="container">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <p className="text-sm font-medium text-[var(--dl-gold)] dl-text-neon-gold mb-4 tracking-wide uppercase">
             Оформление заявки
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
             Заказать праздник
           </h1>
-          <p className="text-lg text-stone-500">
+          <p className="text-lg text-stone-500 text-pretty">
             Заполните форму, и мы свяжемся с вами в течение часа для уточнения деталей
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 sm:p-10 shadow-sm">
-            {/* Contact Info */}
-            <div className="mb-8">
-              <h3 className="font-serif text-xl font-medium mb-6">Контактные данные</h3>
-              <div className="grid sm:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="dl-form-panel min-w-0 rounded-2xl p-4 transition-[border-color,box-shadow] duration-300 sm:p-5 md:p-8"
+          >
+            <div className="dl-form-fields-panel">
+              {/* Contact Info */}
+              <div>
+                <h3 className={`${sectionTitleClasses} mb-4`}>Контактные данные</h3>
+                <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="clientName" className={labelClasses}>
-                    Ваше имя <span className="text-rose-800">*</span>
+                    Ваше имя <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
                   </label>
                   <input
                     type="text"
@@ -123,10 +144,13 @@ export default function OrderForm() {
                     placeholder="Как к вам обращаться?"
                     className={inputClasses}
                   />
+                  {fieldErrors.clientName && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.clientName}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="clientPhone" className={labelClasses}>
-                    Телефон <span className="text-rose-800">*</span>
+                    Телефон <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
                   </label>
                   <input
                     type="tel"
@@ -138,17 +162,20 @@ export default function OrderForm() {
                     placeholder="+7 (900) 123-45-67"
                     className={inputClasses}
                   />
+                  {fieldErrors.clientPhone && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.clientPhone}</p>
+                  )}
+                </div>
                 </div>
               </div>
-            </div>
 
-            {/* Event Details */}
-            <div className="mb-8">
-              <h3 className="font-serif text-xl font-medium mb-6">Детали мероприятия</h3>
-              <div className="grid sm:grid-cols-2 gap-6">
+              {/* Event Details */}
+              <div>
+                <h3 className={`${sectionTitleClasses} mb-4`}>Детали мероприятия</h3>
+                <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="eventType" className={labelClasses}>
-                    Тип мероприятия <span className="text-rose-800">*</span>
+                    Тип мероприятия <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
                   </label>
                   <select
                     id="eventType"
@@ -165,10 +192,13 @@ export default function OrderForm() {
                       </option>
                     ))}
                   </select>
+                  {fieldErrors.eventType && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.eventType}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="eventDate" className={labelClasses}>
-                    Дата <span className="text-rose-800">*</span>
+                    Дата <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
                   </label>
                   <input
                     type="date"
@@ -180,10 +210,13 @@ export default function OrderForm() {
                     min={new Date().toISOString().split('T')[0]}
                     className={inputClasses}
                   />
+                  {fieldErrors.eventDate && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.eventDate}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="eventTime" className={labelClasses}>
-                    Время начала <span className="text-rose-800">*</span>
+                    Время начала <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
                   </label>
                   <input
                     type="time"
@@ -194,6 +227,9 @@ export default function OrderForm() {
                     required
                     className={inputClasses}
                   />
+                  {fieldErrors.eventTime && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.eventTime}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="guestCount" className={labelClasses}>
@@ -209,14 +245,17 @@ export default function OrderForm() {
                     max="100"
                     className={inputClasses}
                   />
+                  {fieldErrors.guestCount && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.guestCount}</p>
+                  )}
+                </div>
                 </div>
               </div>
-            </div>
 
-            {/* Address */}
-            <div className="mb-8">
-              <label htmlFor="eventAddress" className={labelClasses}>
-                Адрес проведения <span className="text-rose-800">*</span>
+              {/* Address */}
+              <div>
+                <label htmlFor="eventAddress" className={labelClasses}>
+                Адрес проведения <span className="text-[var(--dl-gold)] dl-text-neon-gold">*</span>
               </label>
               <input
                 type="text"
@@ -228,11 +267,14 @@ export default function OrderForm() {
                 placeholder="г. Пермь, ул. Ленина, д. 1"
                 className={inputClasses}
               />
-            </div>
+                {fieldErrors.eventAddress && (
+                  <p className="mt-1 text-xs text-red-600">{fieldErrors.eventAddress}</p>
+                )}
+              </div>
 
-            {/* Special Requests */}
-            <div className="mb-8">
-              <label htmlFor="specialRequests" className={labelClasses}>
+              {/* Special Requests */}
+              <div>
+                <label htmlFor="specialRequests" className={labelClasses}>
                 Особые пожелания
               </label>
               <textarea
@@ -244,10 +286,14 @@ export default function OrderForm() {
                 placeholder="Расскажите о ваших пожеланиях к программе..."
                 className={inputClasses}
               />
+                {fieldErrors.specialRequests && (
+                  <p className="mt-1 text-xs text-red-600">{fieldErrors.specialRequests}</p>
+                )}
+              </div>
             </div>
 
             {/* Submit */}
-            <div className="space-y-4">
+            <div className="mt-6 space-y-4">
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -265,8 +311,8 @@ export default function OrderForm() {
               {submitStatus === 'error' && (
                 <div className="p-4 rounded-lg bg-red-50 text-red-800 text-center">
                   Произошла ошибка. Позвоните нам:{' '}
-                  <a href="tel:+79058620690" className="underline">
-                    +7 905 862-06-90
+                  <a href={`tel:${contact.phoneTel}`} className="underline">
+                    {contact.phoneDisplay}
                   </a>
                 </div>
               )}
@@ -277,16 +323,16 @@ export default function OrderForm() {
           <div className="mt-8 text-center">
             <p className="text-stone-500 mb-4">Или свяжитесь напрямую:</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="tel:+79058620690" className="btn btn-outline">
-                +7 905 862-06-90
+              <a href={`tel:${contact.phoneTel}`} className="btn btn-outline">
+                {contact.phoneDisplay}
               </a>
               <a
-                href="https://vk.com/duetsnigirevs"
+                href={contact.vkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-rose-800 hover:underline"
+                className="text-[var(--dl-gold)] dl-text-neon-gold hover:underline"
               >
-                Написать ВКонтакте
+                {cta.writeVk}
               </a>
             </div>
           </div>

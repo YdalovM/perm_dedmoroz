@@ -1,4 +1,7 @@
 import Image from 'next/image'
+import { siteContent } from '@/content/site'
+
+const { contact } = siteContent
 
 const galleryImages = [
   { id: 1, src: '/album/photo1.webp', alt: 'Дед Мороз и Снегурочка - новогодняя программа', title: 'Новогодняя пара' },
@@ -11,62 +14,78 @@ const galleryImages = [
   { id: 8, src: '/album/photo8.webp', alt: 'Снегурочка в белом костюме', title: 'Зимняя сказка' },
 ]
 
+/** Раскладка 4×3: крупная ячейка слева, четыре справа, нижний ряд — два + широкий кадр (без «дыры») */
+const GALLERY_LG_PLACEMENT: string[] = [
+  'lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-1',
+  'lg:col-start-3 lg:row-start-1',
+  'lg:col-start-4 lg:row-start-1',
+  'lg:col-start-3 lg:row-start-2',
+  'lg:col-start-4 lg:row-start-2',
+  'lg:col-start-1 lg:row-start-3',
+  'lg:col-start-2 lg:row-start-3',
+  'lg:col-start-3 lg:col-span-2 lg:row-start-3',
+]
+
 export default function Gallery() {
   return (
-    <section className="section-lg">
+    <section className="section-lg section-atmosphere section-atmosphere-ember">
       <div className="container">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-medium text-[var(--color-primary)] mb-4 tracking-wide uppercase">
+        <div className="mx-auto mb-12 max-w-3xl text-center lg:mb-14">
+          <p className="mb-4 text-sm font-medium uppercase tracking-wide text-[var(--dl-gold)] dl-text-neon-gold">
             Галерея
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6">
+          <h2 className="mb-6 font-serif text-3xl font-medium text-stone-900 sm:text-4xl lg:text-5xl">
             Наши праздники
-          </h1>
-          <p className="text-lg text-[var(--color-muted)]">
+          </h2>
+          <p className="text-pretty text-lg text-stone-500">
             Посмотрите, как проходят наши мероприятия — море улыбок и радости
           </p>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {galleryImages.map((image, index) => (
-            <div
-              key={image.id}
-              className={`group relative overflow-hidden rounded-xl bg-[var(--color-secondary)] ${
-                index === 0 || index === 5 ? 'col-span-2 row-span-2' : ''
-              }`}
-            >
-              <div className={`relative ${index === 0 || index === 5 ? 'aspect-square' : 'aspect-[4/3]'}`}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-white text-sm font-medium">{image.title}</p>
-                  </div>
-                </div>
+        <div className="mx-auto max-w-6xl">
+          <div className="dl-form-panel dl-gallery-shell min-w-0 rounded-2xl p-4 transition-[border-color,box-shadow] duration-300 sm:p-5 md:p-8">
+            <div className="dl-gallery-panel-inner">
+              <div className="gallery-grid w-full min-w-0">
+                {galleryImages.map((image, index) => (
+                  <article
+                    key={image.id}
+                    className={`gallery-item group ${GALLERY_LG_PLACEMENT[index] ?? ''}`}
+                  >
+                    <div className="relative h-full min-h-0 w-full gallery-item__media">
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="(max-width: 1023px) 50vw, 25vw"
+                        className="object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div
+                      className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+                      aria-hidden
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 z-[2] p-3 sm:p-4">
+                      <p className="text-sm font-medium leading-snug text-white drop-shadow-md">
+                        {image.title}
+                      </p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* CTA */}
-        <div className="mt-12 text-center">
-          <p className="text-[var(--color-muted)] mb-4">Хотите увидеть больше фото?</p>
-          <a
-            href="https://vk.com/duetsnigirevs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline"
-          >
-            Смотреть все в ВКонтакте
-          </a>
+            <div className="mt-8 border-t border-[var(--dl-border)]/80 pt-8 text-center">
+              <p className="mb-4 text-stone-500">Хотите увидеть больше фото?</p>
+              <a
+                href={contact.vkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                Смотреть все в ВКонтакте
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 export { Button } from './Button'
 export { default as Divider } from './Divider/Divider'
+export { GoldFadeDivider } from './GoldFadeDivider'
 export { ScrollProgress } from './ScrollProgress'
 export { SectionDivider } from './SectionDivider'
 export { default as PageTransition } from './PageTransition'
