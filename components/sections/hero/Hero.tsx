@@ -8,15 +8,15 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
           <div className="order-2 lg:order-1">
-            <p className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
+            <h1 className="text-sm font-medium text-rose-800 mb-4 tracking-wide uppercase">
               Аниматоры в Перми
-            </p>
+            </h1>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-6 text-stone-900">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-6 text-stone-900">
               Создаем праздники,
               <br />
               <span className="text-stone-500">которые помнят</span>
-            </h1>
+            </h2>
 
             <p className="text-lg text-stone-600 leading-relaxed mb-8 max-w-lg">
               Дуэт Снигиревых — профессиональные аниматоры с 11-летним опытом.
