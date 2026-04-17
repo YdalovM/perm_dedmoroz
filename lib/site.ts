@@ -17,8 +17,13 @@ export function getSiteUrl(): string {
 
 /**
  * Создание заказа — только бэкенд (Railway/Nest). На static hosting нет POST /api/orders на домене сайта.
- * При сборке можно задать NEXT_PUBLIC_ORDER_API_URL в панели хостинга.
+ * В разработке по умолчанию ходим в локальный API на `localhost:3001`.
+ * В проде задайте `NEXT_PUBLIC_ORDER_API_URL` в панели хостинга.
  */
+const defaultOrderApiUrl =
+  process.env.NODE_ENV === 'development'
+    ? 'http://localhost:3001/api/orders'
+    : 'https://permdedmoroz-production.up.railway.app/api/orders'
+
 export const ORDER_API_URL =
-  process.env.NEXT_PUBLIC_ORDER_API_URL ??
-  'https://permdedmoroz-production.up.railway.app/api/orders'
+  process.env.NEXT_PUBLIC_ORDER_API_URL?.trim() || defaultOrderApiUrl

@@ -1,29 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-
-const services = [
-  {
-    id: 1,
-    title: 'Новогодние программы',
-    description: 'Дед Мороз и Снегурочка с интерактивной программой, играми и подарками',
-    price: 'от 3 000',
-    image: '/album/photo7.webp',
-  },
-  {
-    id: 2,
-    title: 'Детские дни рождения',
-    description: 'Яркий праздник с любимыми персонажами, конкурсами и сюрпризами',
-    price: 'от 5 000',
-    image: '/album/photo5.webp',
-  },
-  {
-    id: 3,
-    title: 'Масленичные гуляния',
-    description: 'Народные забавы, хороводы, блины и проводы зимы в русских традициях',
-    price: 'от 9 500',
-    image: '/album/photo2.webp',
-  },
-]
+import { featuredServices, getServiceOrderHref } from '@/content/services'
 
 export default function Services() {
   return (
@@ -43,30 +20,64 @@ export default function Services() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
-          {services.map((service) => (
+          {featuredServices.map((service) => (
             <article key={service.id} className="group relative dl-service-card">
-              <div className="relative dl-service-card__media">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
+              {service.href ? (
+                <Link
+                  href={service.href}
+                  className="relative block dl-service-card__media focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dl-gold)]/35"
+                  aria-label={`${service.title}: открыть страницу программы`}
+                >
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </Link>
+              ) : (
+                <div className="relative dl-service-card__media">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
               <div className="dl-service-card__body">
                 <h3 className="font-serif text-xl font-medium tracking-tight text-stone-900">
-                  {service.title}
+                  {service.href ? (
+                    <Link
+                      href={service.href}
+                      className="transition-colors hover:text-[var(--dl-gold-bright)]"
+                    >
+                      {service.title}
+                    </Link>
+                  ) : (
+                    service.title
+                  )}
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-500">
-                  {service.description}
+                  {service.homeDescription}
                 </p>
-                <div className="dl-service-card__footer">
+                <div className="dl-service-card__footer items-start">
                   <p className="font-serif text-lg text-[var(--dl-gold-bright)]">
-                    {service.price}{' '}
-                    <span className="text-xs font-sans font-normal text-stone-500">руб.</span>
+                    {service.price}
                   </p>
-                  <Link href="/contacts" className="dl-service-card__cta">
+                </div>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {service.href ? (
+                    <Link
+                      href={service.href}
+                      className="rounded-full border border-[var(--dl-border)] px-4 py-2 text-sm text-stone-700 transition-colors hover:border-[var(--dl-gold)]/50 hover:text-[var(--dl-gold-bright)]"
+                    >
+                      Узнать о программе
+                    </Link>
+                  ) : null}
+                  <Link href={getServiceOrderHref(service)} className="dl-service-card__cta">
                     Заказать
                   </Link>
                 </div>

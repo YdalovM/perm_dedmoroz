@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { Suspense } from 'react'
 import { PageLayout } from '@/components/layout'
 import OrderForm from '@/components/sections/order-form/OrderForm'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -27,7 +28,9 @@ export default function ContactsPage() {
             { name: 'Контакты', path: '/contacts' },
           ]}
         />
-        <OrderForm />
+        <Suspense fallback={null}>
+          <OrderForm />
+        </Suspense>
       </div>
     </PageLayout>
   )

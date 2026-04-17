@@ -76,13 +76,13 @@ export const siteContent = {
     { href: '/contacts', label: 'Контакты' },
   ] as const,
 
-  /** Блок «Услуги» в футере (список без ссылок). */
+  /** Блок «Услуги» в футере. */
   footerServices: [
-    'Новогодние программы',
-    'Дни рождения',
-    'Корпоративы',
-    'Масленица',
-    'Выпускные',
+    { label: 'Новогодние программы', href: undefined },
+    { label: 'Дни рождения', href: '/services/animatory-na-den-rozhdeniya-v-permi' },
+    { label: 'Корпоративы', href: undefined },
+    { label: 'Масленица', href: undefined },
+    { label: 'Выпускные', href: undefined },
   ] as const,
 
   footer: {

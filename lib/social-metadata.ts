@@ -8,8 +8,8 @@ import { getSiteUrl } from '@/lib/site'
 export function buildSocialMetadata(opts: {
   titleSegment: string
   description: string
-  /** Путь без домена: '/', '/about', … */
-  path: '/' | '/about' | '/contacts' | '/services' | '/gallery'
+  /** Путь без домена: '/', '/about', '/services/slug', … */
+  path: string
 }): Pick<Metadata, 'openGraph' | 'twitter'> {
   const siteUrl = getSiteUrl()
   const fullTitle = `${opts.titleSegment} | ${siteContent.shortName}`
