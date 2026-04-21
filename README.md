@@ -1,5 +1,7 @@
 # Next.js Modern Web Application
 
+картошка
+
 Современное веб-приложение на Next.js с TypeScript, Tailwind CSS и полным набором инструментов для разработки.
 
 ## 🚀 Технологический стек
