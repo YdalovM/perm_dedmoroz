@@ -67,14 +67,15 @@ export const allServices: ServiceItem[] = [
     price: 'от 6 000 руб.',
     catalogSubtitle: 'Современное светящееся шоу с интерактивом и фотозоной',
     homeDescription: 'Современное светящееся шоу с интерактивом и фотозоной',
+    href: '/services/',
   },
 ]
 
-export const featuredServices = allServices.filter((service) =>
+export const featuredServices = allServices.filter(service =>
   ['new-year', 'birthday', 'maslenitsa'].includes(service.id)
 )
 
-export const birthdayService = allServices.find((service) => service.id === 'birthday')
+export const birthdayService = allServices.find(service => service.id === 'birthday')
 
 export function getServiceOrderHref(service: Pick<ServiceItem, 'title' | 'eventType'>) {
   return buildContactsOrderHref({
