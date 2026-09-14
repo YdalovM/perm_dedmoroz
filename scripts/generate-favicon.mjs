@@ -1,5 +1,5 @@
 /**
- * Собирает public/favicon.ico (PNG внутри ICO) из public/duet_logo.png — для /favicon.ico и поисковиков.
+ * Собирает public/favicon.ico (PNG внутри ICO) из public/duet_logo.png - для /favicon.ico и поисковиков.
  */
 import fs from 'fs'
 import path from 'path'
@@ -34,21 +34,18 @@ function pngToIco(pngBuffer, size) {
 
 async function main() {
   if (!fs.existsSync(logoPath)) {
-    console.warn('[generate-favicon] Нет public/duet_logo.png — пропуск.')
+    console.warn('[generate-favicon] Нет public/duet_logo.png - пропуск.')
     return
   }
 
   const size = 48
-  const pngBuffer = await sharp(logoPath)
-    .resize(size, size, { fit: 'cover' })
-    .png()
-    .toBuffer()
+  const pngBuffer = await sharp(logoPath).resize(size, size, { fit: 'cover' }).png().toBuffer()
 
   fs.writeFileSync(outPath, pngToIco(pngBuffer, size))
   console.log('[generate-favicon]', path.relative(root, outPath))
 }
 
-main().catch((err) => {
+main().catch(err => {
   console.error('[generate-favicon]', err)
   process.exit(1)
 })

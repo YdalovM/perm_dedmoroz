@@ -1,6 +1,6 @@
 /**
  * Отбор 500 приоритетных запросов из data/seo-wordstat-queries.txt
- * Без брендовых запросов; приоритет — «аниматоры», Дед Мороз/Снегурочка, Пермь/край.
+ * Без брендовых запросов; приоритет - «аниматоры», Дед Мороз/Снегурочка, Пермь/край.
  * Запуск: node scripts/pick-top-queries.mjs
  */
 import { readFileSync, writeFileSync } from 'fs'
@@ -37,9 +37,10 @@ const STRONG_GEO = [
   'кунгурский район',
 ]
 
-const COMMERCIAL = /заказать|вызвать|нанять|аренда|стоимость|цены|сколько стоит|сколько стоят|недорого|дешево|телефон|на дом/
+const COMMERCIAL =
+  /заказать|вызвать|нанять|аренда|стоимость|цены|сколько стоит|сколько стоят|недорого|дешево|телефон|на дом/
 
-/** Не продвигаем бренд в общем SEO-ядре — мало узнаваемых запросов */
+/** Не продвигаем бренд в общем SEO-ядре - мало узнаваемых запросов */
 const BRAND = /снигирев/i
 
 const LOW_QUALITY = /снигиревых аниматоры/
@@ -61,7 +62,7 @@ function isPermFocused(line) {
 
 function lineEndsStrongGeo(line) {
   const l = line.toLowerCase().trim()
-  return STRONG_GEO.some((g) => l.endsWith(' ' + g) || l.endsWith(' в ' + g))
+  return STRONG_GEO.some(g => l.endsWith(' ' + g) || l.endsWith(' в ' + g))
 }
 
 function isGenericQuery(line) {
@@ -93,14 +94,22 @@ function score(line) {
   if (/дед мороз и снегурочк/.test(l)) s += 5
   if (/дед мороз|снегурочк/.test(l)) s += 7
   if (hasAnimatorIntent(line)) s += 9
-  if (/новогодн|ёлк|елк|утренник|новый год|маслениц|организац|поздравление от деда|елка в (саду|школе)/i.test(l))
+  if (
+    /новогодн|ёлк|елк|утренник|новый год|маслениц|организац|поздравление от деда|елка в (саду|школе)/i.test(
+      l
+    )
+  )
     s += 5
-  if (/выпускной|квест|ростов|неонов|экспресс|корпоратив|детск|праздник|шоу|тематическ/.test(l)) s += 4
+  if (/выпускной|квест|ростов|неонов|экспресс|корпоратив|детск|праздник|шоу|тематическ/.test(l))
+    s += 4
   if (isPermFocused(line)) s += 6
   else if (lineEndsStrongGeo(line)) s += 2
   if (hasPermCity(line) || /в перми(\s|$)/i.test(line)) s += 6
   if (/в перми(\s|$)/i.test(line)) s += 4
-  if (isGenericQuery(line) && (hasAnimatorIntent(line) || /дед мороз|снегурочк|детск|праздник/.test(l)))
+  if (
+    isGenericQuery(line) &&
+    (hasAnimatorIntent(line) || /дед мороз|снегурочк|детск|праздник/.test(l))
+  )
     s += 5
   if (l.startsWith('агентство ')) s -= 4
   return s
@@ -136,7 +145,10 @@ function main() {
   const raw = readFileSync(src, 'utf8')
   const seenFile = new Set()
   const unique = []
-  for (const line of raw.split(/\r?\n/).map((x) => x.trim()).filter(Boolean)) {
+  for (const line of raw
+    .split(/\r?\n/)
+    .map(x => x.trim())
+    .filter(Boolean)) {
     if (seenFile.has(line)) continue
     seenFile.add(line)
     if (score(line) <= -100) continue
@@ -149,34 +161,33 @@ function main() {
   const caps = [
     {
       max: 220,
-      pred: (l) => isPermFocused(l) && hasAnimatorIntent(l),
+      pred: l => isPermFocused(l) && hasAnimatorIntent(l),
     },
     {
       max: 120,
-      pred: (l) =>
-        isPermFocused(l) && /дед мороз|снегурочк/i.test(l) && !hasAnimatorIntent(l),
+      pred: l => isPermFocused(l) && /дед мороз|снегурочк/i.test(l) && !hasAnimatorIntent(l),
     },
     {
       max: 90,
-      pred: (l) =>
+      pred: l =>
         isPermFocused(l) &&
         /новогодн|ёлк|елк|утренник|новый год|маслениц|организац|поздравление от деда|елка в (саду|школе)/i.test(
-          l,
+          l
         ),
     },
     {
       max: 50,
-      pred: (l) =>
+      pred: l =>
         isPermFocused(l) &&
         /выпускной|квест|ростов|неонов|экспресс|корпоратив для детей|детский праздник|праздник в детском саду|праздник в школе|праздник на дому|шоу для детей|тематическ/i.test(
-          l,
+          l
         ) &&
         !hasAnimatorIntent(l) &&
         !/дед мороз|снегурочк/i.test(l),
     },
     {
       max: 40,
-      pred: (l) =>
+      pred: l =>
         !isPermFocused(l) &&
         lineEndsStrongGeo(l) &&
         (/дед мороз|снегурочк|новогодн|детск/i.test(l) || hasAnimatorIntent(l)),
@@ -190,7 +201,7 @@ function main() {
   }
 
   if (used.size < TARGET) {
-    const filler = sortByScoreDesc(unique.filter((l) => !used.has(l)))
+    const filler = sortByScoreDesc(unique.filter(l => !used.has(l)))
     picked.push(...takeFrom(filler, used, TARGET - used.size, TARGET))
   }
 

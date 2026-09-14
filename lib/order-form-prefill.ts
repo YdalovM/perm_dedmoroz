@@ -1,9 +1,11 @@
 export type OrderEventType =
   | 'birthday'
+  | 'childrens-parties'
   | 'new-year'
   | 'corporate'
   | 'maslenitsa'
   | 'graduation'
+  | 'fairy-tale'
   | 'other'
 
 type SearchParamsLike = {
@@ -12,17 +14,16 @@ type SearchParamsLike = {
 
 const validEventTypes = new Set<OrderEventType>([
   'birthday',
+  'childrens-parties',
   'new-year',
   'corporate',
   'maslenitsa',
   'graduation',
+  'fairy-tale',
   'other',
 ])
 
-export function buildContactsOrderHref(opts: {
-  serviceName?: string
-  eventType?: OrderEventType
-}) {
+export function buildContactsOrderHref(opts: { serviceName?: string; eventType?: OrderEventType }) {
   const params = new URLSearchParams()
 
   if (opts.eventType) {

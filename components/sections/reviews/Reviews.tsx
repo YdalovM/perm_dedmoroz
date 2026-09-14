@@ -40,7 +40,7 @@ export default function Reviews() {
           </p>
         </div>
 
-        {/* Reviews Grid: две колонки до xl — шире текст; без выравнивания по высоте */}
+        {/* Reviews Grid: две колонки до xl - шире текст; без выравнивания по высоте */}
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-3">
           {reviews.map((review) => (
             <article

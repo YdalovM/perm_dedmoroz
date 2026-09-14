@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { featuredServices, getServiceOrderHref } from '@/content/services'
+import { aboutContent } from '@/content/about'
+import { allServices, featuredServices, getServiceOrderHref } from '@/content/services'
 
 export default function Services() {
   return (
@@ -14,8 +15,7 @@ export default function Services() {
             Выберите своё волшебство
           </h2>
           <p className="text-pretty text-lg text-stone-500">
-            Каждая программа создана с любовью и вниманием к деталям.
-            Профессиональные костюмы, интересные сценарии, индивидуальный подход.
+            {aboutContent.programsLine}
           </p>
         </div>
 
@@ -60,9 +60,6 @@ export default function Services() {
                     service.title
                   )}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-500">
-                  {service.homeDescription}
-                </p>
                 <div className="dl-service-card__footer items-start">
                   <p className="font-serif text-lg text-[var(--dl-gold-bright)]">
                     {service.price}
@@ -90,7 +87,7 @@ export default function Services() {
           <Link href="/services" className="btn btn-outline">
             Смотреть все программы
           </Link>
-          <p className="mt-3 text-sm text-stone-500">Ещё 3 программы в каталоге</p>
+          <p className="mt-3 text-sm text-stone-500">Ещё {allServices.length - featuredServices.length} программы в каталоге</p>
         </div>
       </div>
     </section>

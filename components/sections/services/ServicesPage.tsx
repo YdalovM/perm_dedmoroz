@@ -12,7 +12,7 @@ const features = [
     description: 'Адаптируем под возраст и пожелания',
   },
   {
-    title: '11 лет опыта',
+    title: 'Опыт 11 лет',
     description: 'Более 1000 проведенных праздников',
   },
 ]
@@ -30,8 +30,8 @@ export default function ServicesPage() {
             Наши программы
           </h1>
           <p className="text-lg text-[var(--color-muted)] text-pretty">
-            Выберите идеальную программу для вашего праздника. 
-            Каждое представление создано с душой и адаптируется под возраст детей.
+            Выберите программу для дома, сада, школы, корпоратива или улицы.
+            Семейный дуэт Снигиревых - 11 лет, тысячи выездов.
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Features — компактные строки: иконка + текст, без высокой шапки */}
+        {/* Features - компактные строки: иконка + текст, без высокой шапки */}
         <div>
           <h2 className="mb-6 text-center font-serif text-xl font-medium text-stone-900 sm:text-2xl">
             Почему выбирают нас

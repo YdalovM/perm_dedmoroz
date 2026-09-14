@@ -1,6 +1,6 @@
 /**
  * Husky не нужен в CI/деплое (нет git или HUSKY=0).
- * Локально: есть .git и git в PATH — ставим хуки как обычно.
+ * Локально: есть .git и git в PATH - ставим хуки как обычно.
  */
 import { existsSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
@@ -16,7 +16,7 @@ if (!existsSync(path.join(process.cwd(), '.git'))) {
 
 const git = spawnSync('git', ['--version'], { stdio: 'ignore' })
 if (git.status !== 0) {
-  console.log('[prepare] git недоступен — husky пропущен (норма для деплоя)')
+  console.log('[prepare] git недоступен - husky пропущен (норма для деплоя)')
   process.exit(0)
 }
 

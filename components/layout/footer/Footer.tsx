@@ -30,18 +30,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerServices.map((service) => (
                 <li key={service.label}>
-                  {service.href ? (
-                    <Link
-                      href={service.href}
-                      className="text-sm text-[var(--dl-fg-muted)] hover:text-[var(--dl-gold-bright)] transition-colors dl-hover-neon-gold"
-                    >
-                      {service.label}
-                    </Link>
-                  ) : (
-                    <span className="text-sm text-[var(--dl-fg-muted)] cursor-default">
-                      {service.label}
-                    </span>
-                  )}
+                  <Link
+                    href={service.href}
+                    className="text-sm text-[var(--dl-fg-muted)] hover:text-[var(--dl-gold-bright)] transition-colors dl-hover-neon-gold"
+                  >
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>

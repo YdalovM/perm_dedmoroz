@@ -1,3 +1,4 @@
+import { allServices } from '@/content/services'
 import { siteContent } from '@/content/site'
 import { getSiteUrl } from '@/lib/site'
 
@@ -36,33 +37,15 @@ export function getOrganizationSchema() {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: siteContent.offerCatalogName,
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Детский день рождения',
-          description:
-            'Анимационная программа для детского дня рождения с играми, конкурсами и подарками',
-        },
+    itemListElement: allServices.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: service.title,
+        description: service.catalogSubtitle,
+        url: service.href ? `${getSiteUrl()}${service.href}` : `${getSiteUrl()}/services`,
       },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Новогодняя программа',
-          description: 'Дед Мороз и Снегурочка на дом с новогодней программой и подарками',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Корпоративные мероприятия',
-          description: 'Организация корпоративных праздников и тимбилдингов',
-        },
-      },
-    ],
+    })),
   },
   aggregateRating: {
     '@type': 'AggregateRating',
@@ -91,14 +74,17 @@ export const serviceSchema = (service: {
   description: string
   price?: string
   duration?: string
+  path?: string
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: service.name,
   description: service.description,
+  url: service.path ? `${getSiteUrl()}${service.path}` : getSiteUrl(),
   provider: {
     '@type': 'LocalBusiness',
     name: siteContent.shortName,
+    url: getSiteUrl(),
   },
   areaServed: {
     '@type': 'City',
@@ -109,5 +95,6 @@ export const serviceSchema = (service: {
     price: service.price,
     priceCurrency: 'RUB',
     availability: 'https://schema.org/InStock',
+    url: service.path ? `${getSiteUrl()}${service.path}` : getSiteUrl(),
   },
 })

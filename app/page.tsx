@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Hero, Services, Reviews, Contacts } from '@/components/sections'
+import { Hero, AboutPreview, Services, Reviews, Contacts } from '@/components/sections'
 import { PageLayout } from '@/components/layout'
 import { GoldFadeDivider } from '@/components/ui'
 import { siteContent } from '@/content/site'
@@ -21,6 +21,8 @@ export default function Home() {
   return (
     <PageLayout>
       <Hero />
+      <GoldFadeDivider />
+      <AboutPreview />
       <GoldFadeDivider />
       <Services />
       <GoldFadeDivider />

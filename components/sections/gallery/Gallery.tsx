@@ -4,17 +4,17 @@ import { siteContent } from '@/content/site'
 const { contact } = siteContent
 
 const galleryImages = [
-  { id: 1, src: '/album/photo1.webp', alt: 'Дед Мороз и Снегурочка - новогодняя программа', title: 'Новогодняя пара' },
-  { id: 2, src: '/album/photo2.webp', alt: 'Масленичная программа в русском костюме', title: 'Масленица' },
-  { id: 3, src: '/album/photo3.webp', alt: 'Снегурочка - праздничное поздравление', title: 'Новогоднее поздравление' },
-  { id: 4, src: '/album/photo4.webp', alt: 'Дед Мороз и Снегурочка у елки', title: 'Чтение писем' },
-  { id: 5, src: '/album/photo5.webp', alt: 'Детская программа с медведем', title: 'Детский праздник' },
-  { id: 6, src: '/album/photo6.webp', alt: 'Праздничное мероприятие', title: 'Праздничная программа' },
-  { id: 7, src: '/album/photo7.webp', alt: 'Новогодние поздравления', title: 'Поздравления' },
-  { id: 8, src: '/album/photo8.webp', alt: 'Снегурочка в белом костюме', title: 'Зимняя сказка' },
+  { id: 1, src: '/album/photo1.webp', alt: 'Дед Мороз и Снегурочка - новогодняя программа' },
+  { id: 2, src: '/album/photo2.webp', alt: 'Масленичная программа в русском костюме' },
+  { id: 3, src: '/album/photo3.webp', alt: 'Снегурочка - праздничное поздравление' },
+  { id: 4, src: '/album/photo4.webp', alt: 'Дед Мороз и Снегурочка у елки' },
+  { id: 5, src: '/album/photo5.webp', alt: 'Детская программа с медведем' },
+  { id: 6, src: '/album/photo6.webp', alt: 'Праздничное мероприятие' },
+  { id: 7, src: '/album/photo7.webp', alt: 'Новогодние поздравления' },
+  { id: 8, src: '/album/photo8.webp', alt: 'Снегурочка в белом костюме' },
 ]
 
-/** Раскладка 4×3: крупная ячейка слева, четыре справа, нижний ряд — два + широкий кадр (без «дыры») */
+/** Раскладка 4×3: крупная ячейка слева, четыре справа, нижний ряд - два + широкий кадр (без «дыры») */
 const GALLERY_LG_PLACEMENT: string[] = [
   'lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-1',
   'lg:col-start-3 lg:row-start-1',
@@ -38,7 +38,7 @@ export default function Gallery() {
             Наши праздники
           </h2>
           <p className="text-pretty text-lg text-stone-500">
-            Посмотрите, как проходят наши мероприятия — море улыбок и радости
+            Посмотрите, как проходят наши мероприятия - море улыбок и радости
           </p>
         </div>
 
@@ -59,15 +59,6 @@ export default function Gallery() {
                         sizes="(max-width: 1023px) 50vw, 25vw"
                         className="object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                    </div>
-                    <div
-                      className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/15 to-transparent"
-                      aria-hidden
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 z-[2] p-3 sm:p-4">
-                      <p className="text-sm font-medium leading-snug text-white drop-shadow-md">
-                        {image.title}
-                      </p>
                     </div>
                   </article>
                 ))}

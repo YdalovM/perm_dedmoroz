@@ -2,23 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://prazdnikiperm.ru/</loc>
-    <lastmod>2026-03-20</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://prazdnikiperm.ru/contacts</loc>
+    <loc>https://prazdnikiperm.ru/services</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/novogodnie-prazdniki</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/maslenechnye-gulania</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/animatory-na-den-rozhdeniya-v-permi</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/prazdniki-dla-detei</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/foto-and-timbilding</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/services/korporativy</loc>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prazdnikiperm.ru/about</loc>
+    <lastmod>2026-08-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prazdnikiperm.ru/gallery</loc>
-    <priority>0.8</priority>
+    <lastmod>2026-08-30</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prazdnikiperm.ru/services</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://prazdnikiperm.ru/about</loc>
+    <loc>https://prazdnikiperm.ru/contacts</loc>
+    <lastmod>2026-08-30</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

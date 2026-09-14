@@ -3,7 +3,7 @@ import { resolveYandexMetrikaCounterId } from '@/lib/yandex-metrika-counter'
 
 /**
  * Яндекс.Метрика: `NEXT_PUBLIC_YM_COUNTER_ID` или резерв из `lib/yandex-metrika-counter.ts`.
- * `lazyOnload` — не конкурирует с критическим рендером первого экрана.
+ * `lazyOnload` - не конкурирует с критическим рендером первого экрана.
  */
 export function YandexMetrika() {
   const counterId = resolveYandexMetrikaCounterId()

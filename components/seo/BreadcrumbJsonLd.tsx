@@ -16,7 +16,7 @@ function toAbsoluteUrl(siteBase: string, path: string): string {
 
 /**
  * JSON-LD `BreadcrumbList` для SEO. Для видимых крошек + SEO используйте `Breadcrumbs`
- * (`components/seo/Breadcrumbs.tsx`) — один массив `items` на оба варианта.
+ * (`components/seo/Breadcrumbs.tsx`) - один массив `items` на оба варианта.
  */
 export function BreadcrumbJsonLd({ items }: { items: BreadcrumbJsonLdItem[] }) {
   const siteUrl = getSiteUrl()

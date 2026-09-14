@@ -1,46 +1,28 @@
 import Image from 'next/image'
+import { aboutContent } from '@/content/about'
 import { siteContent } from '@/content/site'
 
-const { shortName, contact, cta } = siteContent
+const { contact, cta } = siteContent
 
 const stats = [
-  { number: '1000+', label: 'Праздников' },
+  { number: '1000+', label: 'Выездов' },
   { number: '5.0', label: 'Рейтинг' },
   { number: '11', label: 'Лет опыта' },
-  { number: '15+', label: 'Программ' },
-]
-
-const features = [
-  {
-    title: 'Авторские программы',
-    description: 'Каждая программа разработана с учетом возраста детей и особенностей мероприятия',
-  },
-  {
-    title: 'Профессиональные костюмы',
-    description: 'Качественные костюмы от известных производителей, регулярно обновляемые',
-  },
-  {
-    title: 'Живое общение',
-    description: 'Импровизируем и адаптируемся под каждую аудиторию',
-  },
-  {
-    title: 'Индивидуальный подход',
-    description: 'Учитываем все пожелания, создавая уникальный праздник',
-  },
+  { number: '200+', label: 'Гостей на улице' },
 ]
 
 const team = [
   {
-    name: 'Александр Снигирев',
+    name: 'Павел Снигирев',
     role: 'Ведущий аниматор, Дед Мороз',
     description: '11 лет опыта в событийной сфере. Специализируется на новогодних программах и корпоративных мероприятиях.',
-    initials: 'АС',
+    initials: 'ПС',
   },
   {
-    name: 'Елена Снигирева',
+    name: 'Юлия Снигирева',
     role: 'Ведущий аниматор, Снегурочка',
     description: 'Педагог по образованию. Создает теплую атмосферу и находит общий язык с самыми застенчивыми детьми.',
-    initials: 'ЕС',
+    initials: 'ЮС',
   },
 ]
 
@@ -54,11 +36,9 @@ export default function Team() {
             О нас
           </p>
           <h1 className="mb-6 font-serif text-3xl font-medium sm:text-4xl lg:text-5xl">
-            {shortName}
+            {aboutContent.duo}
           </h1>
-          <p className="text-pretty text-lg text-stone-500">
-            Профессиональные аниматоры, которые искренне любят свое дело
-          </p>
+          <p className="text-pretty text-lg text-stone-500">{aboutContent.tagline}</p>
         </div>
 
         {/* Stats */}
@@ -77,21 +57,20 @@ export default function Team() {
         <div className="mb-20 grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="mb-6 font-serif text-2xl font-medium text-stone-900 sm:text-3xl">Наша история</h2>
-            <div className="space-y-4 text-stone-500">
-              <p>
-                Все началось с простой мечты — дарить детям настоящую радость. В 2014 году мы провели свой первый
-                праздник, и с тех пор каждое мероприятие стало для нас особенным.
-              </p>
-              <p>
-                За годы работы мы собрали уникальную коллекцию костюмов, разработали авторские программы и создали
-                команду профессионалов, которые искренне любят свое дело.
-              </p>
+            <div className="max-w-prose space-y-4 text-pretty text-stone-500">
+              {aboutContent.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>{aboutContent.vocation}</p>
+              <p>{aboutContent.effects}</p>
+              <p>{aboutContent.coverage}</p>
+              <p>{aboutContent.mission}</p>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden dl-media-frame">
             <Image
               src="/album/photo4.webp"
-              alt={shortName}
+              alt={aboutContent.duo}
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover dl-photo"
@@ -103,34 +82,22 @@ export default function Team() {
         <div className="mb-20">
           <div className="mb-10 text-center">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">Преимущества</p>
-            <h2 className="font-serif text-2xl font-medium text-stone-900 sm:text-3xl">Что нас отличает</h2>
+            <h2 className="font-serif text-2xl font-medium text-stone-900 sm:text-3xl">
+              {aboutContent.lovesTitle}
+            </h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 md:gap-8">
-            {features.map((feature, index) => (
+            {aboutContent.loves.map((feature) => (
               <div
-                key={index}
+                key={feature.text}
                 className="dl-glass-card-gold flex h-full items-start gap-3 p-4 sm:p-5"
               >
-                <div
-                  className="dl-glass-card-gold__icon-wrap dl-glass-card-gold__icon-wrap--inline shrink-0"
-                  aria-hidden
-                >
-                  <svg
-                    className="h-4 w-4 text-amber-500 dl-icon-neon-gold"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="mb-1 text-sm font-medium leading-snug text-stone-900 sm:text-base">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm leading-snug text-stone-500">{feature.description}</p>
-                </div>
+                <span className="shrink-0 text-lg" aria-hidden>
+                  {feature.emoji}
+                </span>
+                <p className="min-w-0 flex-1 text-sm leading-snug text-stone-500 sm:text-base">
+                  {feature.text}
+                </p>
               </div>
             ))}
           </div>
@@ -160,14 +127,17 @@ export default function Team() {
           </div>
         </div>
 
-        {/* CTA — та же подложка, что у галереи / формы */}
+        {/* CTA - та же подложка, что у галереи / формы */}
         <div className="dl-form-panel dl-gallery-shell min-w-0 rounded-2xl p-6 text-center transition-[border-color,box-shadow] duration-300 sm:p-8 md:p-10">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">Связь</p>
           <h2 className="mb-4 font-serif text-2xl font-medium text-stone-900 sm:text-3xl">
             Готовы создать незабываемый праздник?
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-pretty text-stone-500">
-            Свяжитесь с нами любым удобным способом
+            {aboutContent.phoneNote}{' '}
+            <a href={`tel:${contact.phoneTel}`} className="text-[var(--dl-gold-bright)] hover:underline">
+              {contact.phoneDisplay}
+            </a>
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href={`tel:${contact.phoneTel}`} className="btn btn-primary">

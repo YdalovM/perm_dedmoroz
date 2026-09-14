@@ -64,7 +64,7 @@ export default function ReviewsPage() {
           </p>
         </div>
 
-        {/* Reviews Grid: две колонки до xl — шире текст */}
+        {/* Reviews Grid: две колонки до xl - шире текст */}
         <div className="mb-16 grid items-start gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-3">
           {allReviews.map((review) => (
             <article

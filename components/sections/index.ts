@@ -1,4 +1,5 @@
 export { default as Hero } from './hero/Hero'
+export { default as AboutPreview } from './about/AboutPreview'
 export { default as Services } from './services/Services'
 export { default as ServicesPage } from './services/ServicesPage'
 export { default as Gallery } from './gallery/Gallery'

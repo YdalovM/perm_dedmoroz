@@ -9,7 +9,7 @@ type Props = {
 
 /**
  * Видимые хлебные крошки + JSON-LD `BreadcrumbList` (один источник данных).
- * На новых внутренних страницах — передавайте цепочку от главной.
+ * На новых внутренних страницах - передавайте цепочку от главной.
  */
 export function Breadcrumbs({ items }: Props) {
   if (items.length === 0) return null

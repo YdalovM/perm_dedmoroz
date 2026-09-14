@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { aboutContent } from '@/content/about'
 import { siteContent } from '@/content/site'
 
-const { shortName, contact, cta } = siteContent
+const { contact } = siteContent
 
 export default function Hero() {
   return (
@@ -11,25 +12,21 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="order-2 lg:order-1">
             <p className="text-sm font-semibold text-[var(--dl-gold)] dl-text-neon-gold mb-4 tracking-wide uppercase">
-              ❄ Аниматоры в Перми ❄
+              {aboutContent.agency}
             </p>
 
-            <h2 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.12] mb-6 text-balance text-stone-900">
-              Создаём{' '}
-              <span className="text-[var(--dl-gold-bright)] dl-text-neon-gold-bright">Волшебство</span>{' '}
-              <span className="text-stone-700">на вашем празднике</span>
-            </h2>
+            <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.12] mb-6 text-balance text-stone-900">
+              {aboutContent.duo}
+            </h1>
 
             <p className="text-lg text-stone-500 leading-relaxed mb-8 max-w-xl text-pretty">
-              {shortName} — профессиональные аниматоры с 11-летним опытом.
-              Дед Мороз и Снегурочка, детские дни рождения, корпоративы и
-              тематические программы.
+              {aboutContent.heroLine}
             </p>
 
             <div className="flex items-center gap-8 mb-10">
               <div>
                 <p className="text-3xl font-serif font-medium text-[var(--dl-gold-bright)] dl-text-neon-gold-bright">1000+</p>
-                <p className="text-sm text-stone-500">праздников</p>
+                <p className="text-sm text-stone-500">выездов</p>
               </div>
               <div className="w-px h-12 bg-[var(--dl-border)]" />
               <div>
@@ -58,7 +55,7 @@ export default function Hero() {
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--dl-border)] dl-shadow-neon-gold ring-1 ring-[var(--dl-gold)]/22">
                 <Image
                   src="/album/photo7.webp"
-                  alt={`Дед Мороз и Снегурочка - ${shortName}`}
+                  alt={`Дед Мороз и Снегурочка - ${aboutContent.duo}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover dl-photo"
@@ -81,10 +78,8 @@ export default function Hero() {
                 <p className="text-sm text-stone-600 leading-snug">
                   «Лучший праздник для наших детей!»
                 </p>
-                <p className="text-xs text-stone-400 mt-2">— Анна П.</p>
+                <p className="text-xs text-stone-400 mt-2">- Анна П.</p>
               </div>
-
-              <div className="absolute -top-4 -right-4 -z-10 h-24 w-24 rounded-full border-2 border-[var(--dl-gold)]/38" />
             </div>
           </div>
         </div>

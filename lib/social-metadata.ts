@@ -3,7 +3,7 @@ import { siteContent } from '@/content/site'
 import { getSiteUrl } from '@/lib/site'
 
 /**
- * Open Graph + Twitter Card из тех же title/description, что в странице (сегмент title — до шаблона «| …»).
+ * Open Graph + Twitter Card из тех же title/description, что в странице (сегмент title - до шаблона «| …»).
  */
 export function buildSocialMetadata(opts: {
   titleSegment: string

@@ -1,6 +1,6 @@
 /**
  * Опционально: JPEG/PNG в public/album → WebP (до сборки).
- * Если в album только .webp — шаг ничего не делает (тишина в логах).
+ * Если в album только .webp - шаг ничего не делает (тишина в логах).
  * Ручной запуск: yarn optimize-images
  */
 import fs from 'fs'
@@ -15,11 +15,11 @@ const SOURCE_RE = /\.(jpe?g|png)$/i
 
 async function main() {
   if (!fs.existsSync(albumDir)) {
-    console.warn('[optimize-images] Нет папки public/album — пропуск.')
+    console.warn('[optimize-images] Нет папки public/album - пропуск.')
     return
   }
 
-  const files = fs.readdirSync(albumDir).filter((f) => SOURCE_RE.test(f))
+  const files = fs.readdirSync(albumDir).filter(f => SOURCE_RE.test(f))
   if (files.length === 0) {
     return
   }
@@ -39,7 +39,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+main().catch(err => {
   console.error('[optimize-images]', err)
   process.exit(1)
 })

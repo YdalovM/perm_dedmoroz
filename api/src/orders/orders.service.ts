@@ -41,7 +41,7 @@ export class OrdersService {
     const chatId = cleanEnvValue(process.env.MAX_CHAT_ID)
 
     if (!token || !chatId) {
-      this.logger.warn('MAX_BOT_TOKEN или MAX_CHAT_ID не заданы — уведомление пропущено')
+      this.logger.warn('MAX_BOT_TOKEN или MAX_CHAT_ID не заданы - уведомление пропущено')
       return
     }
 
@@ -52,7 +52,7 @@ export class OrdersService {
 
     const eventDate = order.eventDate
       ? new Date(order.eventDate).toLocaleDateString('ru-RU')
-      : '—'
+      : '-'
 
     const text = [
       '📋 Новая заявка с сайта!',
@@ -68,7 +68,7 @@ export class OrdersService {
       .filter(Boolean)
       .join('\n')
 
-    // Как в рабочем curl к /updates: токен без префикса Bearer. Нужен Bearer — MAX_USE_BEARER_AUTH=1
+    // Как в рабочем curl к /updates: токен без префикса Bearer. Нужен Bearer - MAX_USE_BEARER_AUTH=1
     const useBearer = process.env.MAX_USE_BEARER_AUTH === '1'
     const bare = token.replace(/^bearer\s+/i, '')
     const authorization = useBearer || /^bearer\s+/i.test(token) ? `Bearer ${bare}` : token
