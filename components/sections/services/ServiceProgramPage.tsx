@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PageLayout } from '@/components/layout'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
-import { GoldFadeDivider } from '@/components/ui'
+import { GoldFadeDivider, MaxWriteButton } from '@/components/ui'
 import type { ServicePageContent } from '@/content/service-pages'
 import { siteContent } from '@/content/site'
 import { serviceSchema } from '@/lib/structured-data'
@@ -268,6 +268,7 @@ export function ServiceProgramPage({ content }: { content: ServicePageContent })
                   >
                     {siteContent.cta.writeVk}
                   </a>
+                  <MaxWriteButton />
                 </div>
               </div>
             </div>

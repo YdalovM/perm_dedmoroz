@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { MaxWriteButton } from '@/components/ui'
 import { siteContent } from '@/content/site'
 
 const { shortName, footerServices, navLinks, footer, contact, developerCredit } =
@@ -83,6 +84,7 @@ export default function Footer() {
                 </svg>
                 {contact.vkLabel}
               </a>
+              <MaxWriteButton variant="link" />
               <p className="text-sm text-[var(--dl-fg-subtle)]">
                 {contact.city}
               </p>

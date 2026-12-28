@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { MaxWriteButton } from '@/components/ui'
 import { aboutContent } from '@/content/about'
 import { siteContent } from '@/content/site'
 
@@ -151,6 +152,7 @@ export default function Team() {
             >
               {cta.writeVk}
             </a>
+            <MaxWriteButton />
           </div>
         </div>
       </div>

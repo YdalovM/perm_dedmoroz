@@ -52,9 +52,25 @@ export default function Hero() {
 
           <div className="order-1 lg:order-2">
             <div className="relative">
+              <svg
+                className="pointer-events-none absolute -top-12 -right-10 -z-10 h-36 w-36 text-[var(--dl-gold-bright)] opacity-90"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden
+              >
+                <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                  <path d="M32 6v52M10.4 18.5l43.2 27M10.4 45.5l43.2-27" />
+                  <path d="M32 14.5 27.5 10M32 14.5 36.5 10M32 49.5 27.5 54M32 49.5 36.5 54" />
+                  <path d="M16.8 22.2 11.2 21.4M16.8 22.2 15.2 16.8M47.2 41.8 52.8 42.6M47.2 41.8 48.8 47.2" />
+                  <path d="M16.8 41.8 11.2 42.6M16.8 41.8 15.2 47.2M47.2 22.2 52.8 21.4M47.2 22.2 48.8 16.8" />
+                  <path d="M32 22.5 28.8 19.2M32 22.5 35.2 19.2M32 41.5 28.8 44.8M32 41.5 35.2 44.8" />
+                  <path d="M23.6 27.4 19.6 26.2M23.6 27.4 22.2 23.4M40.4 36.6 44.4 37.8M40.4 36.6 41.8 40.6" />
+                  <path d="M23.6 36.6 19.6 37.8M23.6 36.6 22.2 40.6M40.4 27.4 44.4 26.2M40.4 27.4 41.8 23.4" />
+                </g>
+              </svg>
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--dl-border)] dl-shadow-neon-gold ring-1 ring-[var(--dl-gold)]/22">
                 <Image
-                  src="/album/photo7.webp"
+                  src="/album/photo21.webp"
                   alt={`Дед Мороз и Снегурочка - ${aboutContent.duo}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 
+import { MaxWriteButton } from '@/components/ui'
 import { siteContent } from '@/content/site'
 import { getOrderFormPrefill } from '@/lib/order-form-prefill'
 import {
@@ -856,6 +857,7 @@ export default function OrderForm() {
               >
                 {cta.writeVk}
               </a>
+              <MaxWriteButton variant="inline" />
             </div>
           </div>
         </div>

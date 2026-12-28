@@ -1,4 +1,5 @@
 export { Button } from './Button'
+export { MaxWriteButton } from './MaxWriteButton'
 export { default as Divider } from './Divider/Divider'
 export { GoldFadeDivider } from './GoldFadeDivider'
 export { ScrollProgress } from './ScrollProgress'

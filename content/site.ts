@@ -101,6 +101,8 @@ export const siteContent = {
     email: 'info@prazdnikiperm.ru',
     vkUrl: 'https://vk.com/duetsnigirevs',
     vkLabel: 'ВКонтакте',
+    maxUrl: 'https://max.ru/',
+    maxLabel: 'Max',
     city: 'г. Пермь',
   },
 
@@ -108,6 +110,7 @@ export const siteContent = {
     order: 'Заказать',
     orderParty: 'Заказать праздник',
     writeVk: 'Написать ВКонтакте',
+    writeMax: 'Написать в Max',
   },
 
   /** Текст для JSON-LD Organization (LocalBusiness). */

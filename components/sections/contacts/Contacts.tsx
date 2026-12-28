@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { MaxWriteButton } from '@/components/ui'
 import { siteContent } from '@/content/site'
 
 const { contact } = siteContent
@@ -93,7 +94,7 @@ export default function Contacts() {
               href={contact.vkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mb-6 flex items-center gap-4 rounded-xl bg-[var(--dl-muted)] p-4 transition-colors hover:bg-stone-300"
+              className="mb-4 flex items-center gap-4 rounded-xl bg-[var(--dl-muted)] p-4 transition-colors hover:bg-stone-300"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0077FF]">
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -105,6 +106,8 @@ export default function Contacts() {
                 <p className="font-medium text-stone-900">duetsnigirevs</p>
               </div>
             </a>
+
+            <MaxWriteButton variant="card" />
 
             {/* Divider */}
             <div className="relative my-6">

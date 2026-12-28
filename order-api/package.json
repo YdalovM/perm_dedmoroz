@@ -1,0 +1,9 @@
+{
+  "name": "prazdniki-perm-order-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Бесплатный приём заявок с сайта и отправка в Max",
+  "scripts": {
+    "start": "node local-server.mjs"
+  }
+}

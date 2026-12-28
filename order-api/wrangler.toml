@@ -1,0 +1,6 @@
+name = "prazdniki-perm-orders"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MAX_CHAT_ID = "-73228851292836"

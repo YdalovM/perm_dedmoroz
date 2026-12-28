@@ -14,6 +14,20 @@ const galleryImages = [
   { id: 8, src: '/album/photo8.webp', alt: 'Снегурочка в белом костюме' },
 ]
 
+const moreGalleryImages = [
+  { id: 10, src: '/album/photo10.webp', alt: 'Дед Мороз и Снегурочка в праздничных костюмах' },
+  { id: 11, src: '/album/photo11.webp', alt: 'Дуэт Снигиревых с гостями на празднике' },
+  { id: 12, src: '/album/photo12.webp', alt: 'Снегурочка и Дед Мороз у новогодней елки' },
+  { id: 13, src: '/album/photo13.webp', alt: 'Снегурочка на праздничной фотозоне' },
+  { id: 14, src: '/album/photo14.webp', alt: 'Дети с подарками после новогоднего праздника' },
+  { id: 15, src: '/album/photo15.webp', alt: 'Снегурочка ведет уличную программу' },
+  { id: 16, src: '/album/photo16.webp', alt: 'Уличный новогодний праздник во дворе' },
+  { id: 17, src: '/album/photo17.webp', alt: 'Снегурочка и Дед Мороз на уличной елке' },
+  { id: 18, src: '/album/photo18.webp', alt: 'Дед Мороз и Снегурочка с ребенком на празднике' },
+  { id: 19, src: '/album/photo19.webp', alt: 'Дед Мороз ведет уличное поздравление' },
+  { id: 20, src: '/album/photo20.webp', alt: 'Дед Мороз и Снегурочка с новогодним подарком' },
+]
+
 /** Раскладка 4×3: крупная ячейка слева, четыре справа, нижний ряд - два + широкий кадр (без «дыры») */
 const GALLERY_LG_PLACEMENT: string[] = [
   'lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-1',
@@ -58,6 +72,22 @@ export default function Gallery() {
                         fill
                         sizes="(max-width: 1023px) 50vw, 25vw"
                         className="object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="gallery-grid gallery-grid--more mt-3 w-full min-w-0 sm:mt-4">
+                {moreGalleryImages.map(image => (
+                  <article key={image.id} className="gallery-item group">
+                    <div className="relative h-full min-h-0 w-full gallery-item__media">
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="(max-width: 1023px) 50vw, 25vw"
+                        className="object-cover object-top dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
                   </article>

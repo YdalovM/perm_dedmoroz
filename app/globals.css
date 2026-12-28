@@ -1420,6 +1420,16 @@ input[type='number'].input-no-spin {
     grid-template-rows: repeat(3, minmax(0, 1fr));
     min-height: min(72vh, 720px);
   }
+
+  .gallery-grid--more {
+    grid-template-rows: none;
+    min-height: 0;
+  }
+
+  .gallery-grid--more .gallery-item {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
 }
 
 /* Плитки внутри .dl-gallery-panel-inner: тонкая рамка, без «второй тяжёлой» подложки */
