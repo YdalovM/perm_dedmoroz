@@ -381,6 +381,12 @@ export const fairyTaleServicePage = {
   photos: [
     { src: '/album/photo23.webp', alt: 'Девичник за общим столом' },
     { src: '/album/photo29.webp', alt: 'Участницы девичника' },
+    { src: '/album/photo37.webp', alt: 'Девичник в деревянном доме' },
+    { src: '/album/photo35.webp', alt: 'Тост на девичнике' },
+    { src: '/album/photo36.webp', alt: 'Стол на девичнике' },
+    { src: '/album/photo40.webp', alt: 'Девичник в чане' },
+    { src: '/album/photo38.webp', alt: 'Отдых в чане на девичнике' },
+    { src: '/album/photo39.webp', alt: 'Участницы девичника в чане' },
     { src: '/album/photo30.webp', alt: 'Фотодень у белого автомобиля' },
     { src: '/album/photo31.webp', alt: 'Фотодень в красном платье' },
     { src: '/album/photo32.webp', alt: 'Фотодень у открытой двери автомобиля' },
