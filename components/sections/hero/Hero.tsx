@@ -50,10 +50,10 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="order-1 lg:order-2">
+          <div className="order-1 pt-16 pr-8 lg:order-2 lg:pt-0 lg:pr-0">
             <div className="relative">
               <svg
-                className="pointer-events-none absolute -top-12 -right-10 -z-10 h-36 w-36 text-[var(--dl-gold-bright)] opacity-90"
+                className="pointer-events-none absolute -top-16 -right-8 -z-10 h-48 w-48 text-[var(--dl-gold-bright)] opacity-90 lg:-top-24 lg:-right-20 lg:h-64 lg:w-64"
                 viewBox="0 0 64 64"
                 fill="none"
                 aria-hidden
