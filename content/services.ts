@@ -31,7 +31,7 @@ export const allServices: ServiceItem[] = [
   {
     id: 'fairy-tale',
     title: 'Девичники и фотодни',
-    image: '/album/photo4.webp',
+    image: '/album/photo23.webp',
     price: 'по запросу',
     catalogSubtitle: 'Авторские девичники для мам и девушек и фотодни в красивых локациях',
     homeDescription: 'Воскресные девичники и фотодни: локация, стол, тема и фото каждой',
@@ -63,7 +63,7 @@ export const allServices: ServiceItem[] = [
   {
     id: 'birthday',
     title: 'Школьные мероприятия',
-    image: '/album/photo3.webp',
+    image: '/album/photo25.webp',
     price: 'от 17 000 руб.',
     catalogSubtitle: 'Выпускные и окончание четверти или года',
     homeDescription: 'Выпускные и окончание четверти или года',
@@ -73,7 +73,7 @@ export const allServices: ServiceItem[] = [
   {
     id: 'corporate',
     title: 'Выездные корпоративы',
-    image: '/album/photo3.webp',
+    image: '/album/photo24.webp',
     price: 'по запросу',
     catalogSubtitle: 'Тимбилдинг без «верёвочек»: ведущий, музыка, фотограф',
     homeDescription: 'Выездной тимбилдинг без «верёвочек» и нытья',

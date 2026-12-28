@@ -18,6 +18,7 @@ export function ServiceProgramPage({ content }: { content: ServicePageContent })
     stats,
     booking,
     review,
+    photos,
     path,
     orderHref,
   } = content
@@ -95,6 +96,40 @@ export function ServiceProgramPage({ content }: { content: ServicePageContent })
         </section>
 
         <GoldFadeDivider />
+
+        {photos?.length ? (
+          <>
+            <section className="section-lg section-atmosphere section-atmosphere-ember">
+              <div className="container">
+                <div className="mb-8 max-w-3xl">
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
+                    Фото
+                  </p>
+                  <h2 className="font-serif text-2xl font-medium text-stone-900 sm:text-3xl">
+                    Как это проходит
+                  </h2>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {photos.map(photo => (
+                    <div
+                      key={photo.src}
+                      className="dl-media-frame relative aspect-[4/3] overflow-hidden"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        className="dl-photo object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+            <GoldFadeDivider />
+          </>
+        ) : null}
 
         <section className="section-lg section-atmosphere section-atmosphere-violet">
           <div className="container">

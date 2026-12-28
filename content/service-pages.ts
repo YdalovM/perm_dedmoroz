@@ -34,6 +34,7 @@ export type ServicePageContent = {
     price: string
     image: { src: string; alt: string; position?: 'center' | 'top' }
   }
+  photos?: readonly { src: string; alt: string }[]
   overview: {
     title: string
     paragraphs: readonly string[]
@@ -111,8 +112,9 @@ export const birthdayServicePage = {
     description: 'Выпускные и окончание четверти или года.',
     price: 'от 17 000 руб.',
     image: {
-      src: '/album/photo5.webp',
-      alt: 'Школьные мероприятия в Перми',
+      src: '/album/photo25.webp',
+      alt: 'Школьный праздник с Дедом Морозом и Снегурочкой',
+      position: 'top',
     },
   },
   overview: {
@@ -371,10 +373,19 @@ export const fairyTaleServicePage = {
       'Ресурсный отдых, новое окружение, вдохновение и женское общение. Девичники по воскресеньям в разных локациях и фотодни для тех, кто любит съёмку.',
     price: 'по запросу',
     image: {
-      src: '/album/photo5.webp',
-      alt: 'Девичники и фотодни',
+      src: '/album/photo23.webp',
+      alt: 'Девичник в уютной локации',
+      position: 'top',
     },
   },
+  photos: [
+    { src: '/album/photo23.webp', alt: 'Девичник за общим столом' },
+    { src: '/album/photo29.webp', alt: 'Участницы девичника' },
+    { src: '/album/photo30.webp', alt: 'Фотодень у белого автомобиля' },
+    { src: '/album/photo31.webp', alt: 'Фотодень в красном платье' },
+    { src: '/album/photo32.webp', alt: 'Фотодень у открытой двери автомобиля' },
+    { src: '/album/photo33.webp', alt: 'Фотодень в белом платье' },
+  ],
   overview: {
     title: 'Авторские девичники и фотодни',
     paragraphs: [] as const,
@@ -456,8 +467,9 @@ export const corporateServicePage = {
       'Корпоратив, с которого не захочется сбежать после второго тоста: выездной тимбилдинг без «верёвочек» и нытья.',
     price: 'по запросу',
     image: {
-      src: '/album/photo5.webp',
-      alt: 'Выездные корпоративные мероприятия в Перми',
+      src: '/album/photo24.webp',
+      alt: 'Новогодний корпоратив с Дедом Морозом и Снегурочкой',
+      position: 'top',
     },
   },
   overview: {
@@ -540,10 +552,18 @@ export const newYearServicePage = {
       'Домой, в сад, в школу, на корпоратив и на улицу: от мини-поздравления на 10 минут до сказки со спецэффектами и уличного гуляния.',
     price: 'от 3 000 руб.',
     image: {
-      src: '/album/photo5.webp',
-      alt: 'Новогодние выезды Деда Мороза и Снегурочки',
+      src: '/album/photo34.webp',
+      alt: 'Дед Мороз и Снегурочка с новогодним подарком',
+      position: 'top',
     },
   },
+  photos: [
+    { src: '/album/photo25.webp', alt: 'Выезд Деда Мороза и Снегурочки в школу' },
+    { src: '/album/photo24.webp', alt: 'Новогодний корпоратив' },
+    { src: '/album/photo28.webp', alt: 'Гости корпоратива с Дедом Морозом и Снегурочкой' },
+    { src: '/album/photo26.webp', alt: 'Уличный новогодний праздник во дворе' },
+    { src: '/album/photo27.webp', alt: 'Уличная новогодняя программа для детей' },
+  ],
   overview: {
     title: 'Новогодние выезды Деда Мороза и Снегурочки',
     paragraphs: [] as const,
