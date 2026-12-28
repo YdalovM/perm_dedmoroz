@@ -4,6 +4,7 @@ export type ServiceItem = {
   id: string
   title: string
   image: string
+  imagePosition?: 'center' | 'top'
   price: string
   catalogSubtitle: string
   homeDescription: string
@@ -51,6 +52,7 @@ export const allServices: ServiceItem[] = [
     id: 'maslenitsa',
     title: 'Масленичные гуляния',
     image: '/album/photo9.png',
+    imagePosition: 'top',
     price: '12 000 руб.',
     catalogSubtitle: 'Забавы, состязания, традиции и сжигание чучела на вашей территории',
     homeDescription: 'Масленичное гуляние по русским традициям — около 50 минут, два-три персонажа',

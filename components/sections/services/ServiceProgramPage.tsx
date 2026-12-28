@@ -85,7 +85,9 @@ export function ServiceProgramPage({ content }: { content: ServicePageContent })
                   fill
                   priority
                   sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="dl-photo h-full scale-110 object-cover"
+                  className={`dl-photo h-full object-cover ${
+                    hero.image.position === 'top' ? 'object-top' : 'scale-110'
+                  }`}
                 />
               </div>
             </div>

@@ -33,7 +33,9 @@ export default function Services() {
                     alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                      service.imagePosition === 'top' ? 'object-top' : ''
+                    }`}
                   />
                 </Link>
               ) : (
@@ -43,7 +45,9 @@ export default function Services() {
                     alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`z-0 object-cover dl-photo transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                      service.imagePosition === 'top' ? 'object-top' : ''
+                    }`}
                   />
                 </div>
               )}

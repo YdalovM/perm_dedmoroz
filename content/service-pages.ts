@@ -32,7 +32,7 @@ export type ServicePageContent = {
     title: string
     description: string
     price: string
-    image: { src: string; alt: string }
+    image: { src: string; alt: string; position?: 'center' | 'top' }
   }
   overview: {
     title: string
@@ -304,6 +304,7 @@ export const maslenitsaServicePage = {
     image: {
       src: '/album/photo9.png',
       alt: 'Масленичные гуляния в Перми',
+      position: 'top',
     },
   },
   overview: {
