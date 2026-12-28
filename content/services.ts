@@ -4,7 +4,7 @@ export type ServiceItem = {
   id: string
   title: string
   image: string
-  imagePosition?: 'center' | 'top'
+  imagePosition?: string
   price: string
   catalogSubtitle: string
   homeDescription: string
@@ -19,7 +19,8 @@ export const allServices: ServiceItem[] = [
   {
     id: 'new-year',
     title: 'Новогодние выезды Деда Мороза и Снегурочки',
-    image: '/album/photo7.webp',
+    image: '/album/photo22.webp',
+    imagePosition: 'center 22%',
     price: 'от 3 000 руб.',
     catalogSubtitle: 'Мини-программа, шоу со спецэффектами, корпоратив, школы и улица',
     homeDescription:
