@@ -6,7 +6,7 @@ import { siteContent } from '@/content/site'
 import { getSiteUrl } from '@/lib/site'
 import { buildSocialMetadata } from '@/lib/social-metadata'
 
-const { title, description } = siteContent.pages.home
+const { title, titleSegment, description } = siteContent.pages.home
 
 export const metadata: Metadata = {
   title,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${getSiteUrl()}/`,
   },
-  ...buildSocialMetadata({ titleSegment: title, description, path: '/' }),
+  ...buildSocialMetadata({ titleSegment, description, path: '/' }),
 }
 
 export default function Home() {

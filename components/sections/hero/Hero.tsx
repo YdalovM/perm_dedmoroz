@@ -16,7 +16,7 @@ export default function Hero() {
             </p>
 
             <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.12] mb-6 text-balance text-stone-900">
-              {aboutContent.duo}
+              {aboutContent.heroTitle}
             </h1>
 
             <p className="text-lg text-stone-500 leading-relaxed mb-8 max-w-xl text-pretty">
